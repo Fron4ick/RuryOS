@@ -97,10 +97,12 @@ evidence = ["development/test-reports/2026-12-08-migration-preview.md", "develop
 [tasks.M03-T04]
 title = "Разметка накопителя"
 section = "4.4"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = ["M03-T03"]
+files = ["installer/preflight/install_plan.py", "installer/preflight/INSTALL-PLAN.md", "tests/test_install_plan.py"]
+evidence = ["development/test-reports/2026-12-08-storage-layout.md"]
 
 [tasks.M03-T05]
 title = "Автономность"

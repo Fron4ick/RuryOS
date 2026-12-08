@@ -21,6 +21,41 @@ class InstallPlanTests(unittest.TestCase):
         self.report = {"platform":"linux", "schema_version":1,
                        "sections":{"block_devices":{"status":"ok","items":self.rows}}}
 
+    def test_storage_layout_from_spec(self):
+        layout = install.plan(self.report, "clean", "block-1")["storage_layout"]
+        self.assertEqual(layout["bootloader"], "limine")
+        self.assertEqual(layout["fs_name"], "btrfs")
+        self.assertEqual(layout["partitions"][0], {"mountpoint": "/boot", "size_gib": 4,
+                                                  "fs_name": "vfat", "type": "boot"})
+        self.assertEqual(layout["partitions"][-1]["encryption"], "LUKS2")
+        self.assertIn("/@home", [s["subvolume"] for s in layout["subvolumes"]])
+        self.assertIn("/.snapshots", [s["mountpoint"] for s in layout["subvolumes"]])
+        self.assertEqual([s["snapshots"] for s in layout["subvolumes"] if s["mountpoint"] == "/var/lib/containers"],
+                         [False])
+        self.assertEqual(sum(p["size_gib"] for p in layout["partitions"]), 32)
+        self.assertFalse(layout["hibernation_candidate"])
+
+    def test_swap_and_size_guards(self):
+        with_swap = install.plan(self.report, "clean", "block-1", swap_gib=8)["storage_layout"]
+        self.assertEqual(with_swap["partitions"][1]["type"], "swap")
+        self.assertEqual(with_swap["partitions"][1]["size_gib"], 8)
+        self.assertTrue(with_swap["hibernation_candidate"])
+        self.assertEqual(sum(p["size_gib"] for p in with_swap["partitions"]), 32)
+        for swap in (0, -1):
+            with self.assertRaises(ValueError):
+                install.plan(self.report, "clean", "block-1", swap_gib=swap)
+        tiny = dict(self.disk, size_bytes=3 * 2**30)
+        self.report["sections"]["block_devices"]["items"] = [tiny, self.part, self.other]
+        with self.assertRaises(ValueError):
+            install.plan(self.report, "clean", "block-1")
+
+    def test_dual_layout_uses_free_extent(self):
+        last = dict(self.part, ref="block-4", start_sector=12 * 2097152)
+        self.rows.append(last)
+        layout = install.plan(self.report, "dual", "block-1", space=8)["storage_layout"]
+        self.assertEqual(sum(p["size_gib"] for p in layout["partitions"]), 8)
+        self.assertEqual(layout["partitions"][0]["type"], "boot")
+
     def test_clean_and_second(self):
         clean = install.plan(self.report, "clean", "block-1")
         self.assertEqual(clean["existing"][0]["action"], "replace")

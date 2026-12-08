@@ -75,7 +75,44 @@ def dual_extent(disk, children, requested, layout):
     raise ValueError("Подтверждённого свободного интервала запрошенного размера нет")
 
 
-def plan(report, mode, target, keep=None, space=None, layout=None):
+def storage_layout(capacity_bytes, swap_gib=None):
+    """Preview the EFI/LUKS2/Btrfs layout required by section 4.4 of the spec."""
+    if capacity_bytes <= 0:
+        raise ValueError("Неизвестный объём под систему")
+    esp_gib = 4  # CachyOS headless example uses a 4G /boot partition for two kernels.
+    root_gib = capacity_bytes // 2**30 - esp_gib - (swap_gib or 0)
+    if swap_gib is not None and (type(swap_gib) is not int or swap_gib <= 0):
+        raise ValueError("Размер swap задаётся целым числом GiB")
+    if root_gib < 1:
+        raise ValueError("Для выбранного размера не хватает места под корень")
+    partitions = [{"mountpoint": "/boot", "size_gib": esp_gib, "fs_name": "vfat", "type": "boot"}]
+    if swap_gib is not None:
+        partitions.append({"mountpoint": "[SWAP]", "size_gib": swap_gib, "fs_name": "swap", "type": "swap"})
+    partitions.append({"mountpoint": "/", "size_gib": root_gib, "fs_name": "btrfs", "type": "root",
+                       "encryption": "LUKS2"})
+    return {
+        "bootloader": "limine",
+        "fs_name": "btrfs",
+        "mount_opts": "compress=zstd,noatime",
+        "partitions": partitions,
+        "subvolumes": [
+            {"subvolume": "/@", "mountpoint": "/"},
+            {"subvolume": "/@home", "mountpoint": "/home"},
+            {"subvolume": "/@root", "mountpoint": "/root"},
+            {"subvolume": "/@srv", "mountpoint": "/srv"},
+            {"subvolume": "/@cache", "mountpoint": "/var/cache"},
+            {"subvolume": "/@tmp", "mountpoint": "/var/tmp"},
+            {"subvolume": "/@log", "mountpoint": "/var/log"},
+            {"subvolume": "/@snapshots", "mountpoint": "/.snapshots"},
+            {"subvolume": "/@containers", "mountpoint": "/var/lib/containers", "snapshots": False},
+            {"subvolume": "/@vm", "mountpoint": "/var/lib/libvirt/images", "snapshots": False},
+        ],
+        "hibernation_candidate": swap_gib is not None,
+        "requires_hardware_test": True,
+    }
+
+
+def plan(report, mode, target, keep=None, space=None, layout=None, swap_gib=None):
     rows, chains = checked_inventory(report)
     disks = {k: v for k, v in rows.items() if v["type"] == "disk"}
     if target not in disks or mode not in ("clean", "dual", "second"):
@@ -106,8 +143,12 @@ def plan(report, mode, target, keep=None, space=None, layout=None):
         if type(space) is not int or space <= 0:
             raise ValueError("Задайте требуемое свободное место через --space-gib")
         result["free_extent"] = dual_extent(disk, children, space, layout)
+        capacity = result["free_extent"]["sector_count"] * result["free_extent"]["sector_bytes"]
     elif space is not None or layout is not None:
         raise ValueError("Геометрия свободного места применяется только для dual")
+    else:
+        capacity = disk["size_bytes"]
+    result["storage_layout"] = storage_layout(capacity, swap_gib)
     return result
 
 
@@ -118,12 +159,13 @@ def main():
     parser.add_argument("--target")
     parser.add_argument("--keep")
     parser.add_argument("--space-gib", type=int)
+    parser.add_argument("--swap-gib", type=int, help="Дисковый swap для гибернации; только после аппаратной проверки")
     parser.add_argument("--layout", type=Path, help="Дополнительный JSON sfdisk для свободного места в начале или конце GPT")
     args = parser.parse_args()
     try:
         report = json.loads(args.report.read_text(encoding="utf-8-sig"))
         if args.mode == "list":
-            if any(v is not None for v in (args.target, args.keep, args.space_gib, args.layout)):
+            if any(v is not None for v in (args.target, args.keep, args.space_gib, args.swap_gib, args.layout)):
                 parser.error("list принимает только путь отчёта")
             rows, chains = checked_inventory(report)
             for ref, row in rows.items():
@@ -132,7 +174,7 @@ def main():
                           "children:", ", ".join(k for k in rows if k != ref and ref in chains[k]) or "—")
             return
         layout = json.loads(args.layout.read_text(encoding="utf-8-sig")) if args.layout else None
-        print(json.dumps(plan(report, args.mode, args.target, args.keep, args.space_gib, layout),
+        print(json.dumps(plan(report, args.mode, args.target, args.keep, args.space_gib, layout, args.swap_gib),
                          ensure_ascii=False, indent=2))
     except (OSError, ValueError, TypeError, KeyError) as err:
         parser.exit(1, f"Невозможно построить план: {err}\n")
