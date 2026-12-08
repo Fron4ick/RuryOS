@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RuryOS · Состояние разработки</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.5 system-ui,sans-serif}body{max-width:85rem;margin:auto;padding:1.5rem}header{border-bottom:3px solid #718acc}
+h1{font-size:2rem;margin:.5rem 0}h2{font-size:1.35rem;margin-top:2rem}section{overflow:auto}summary{cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92em}th,td{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #8886}
+pre{white-space:pre-wrap}input{font:inherit;padding:.45rem;max-width:100%}td:nth-child(4){white-space:pre-line}details{margin:.5rem 0}
+</style>
+<header><h1>RuryOS</h1><p>Состояние разработки · ТЗ 1.1</p></header>
+<h2>Приёмка</h2><pre>@@PROGRESS@@</pre><h2>Очередь работ</h2><pre>@@NEXT@@</pre>
+<h2>Дорожная карта</h2><section>@@ROADMAP@@</section>
+<h2>Доска задач</h2>@@BOARD@@
+<h2>Зависимости и блокировки</h2><details><summary>Дерево зависимостей задач</summary><ul>@@GRAPH@@</ul></details><section>@@TASKS@@</section>
+<h2>Материалы проекта</h2><details open><summary>Сессии</summary><ul>@@SESSIONS@@</ul></details>
+<details><summary>Исследования</summary><ul>@@RESEARCH@@</ul></details><details><summary>Архитектурные решения</summary><ul>@@DECISIONS@@</ul></details>
+<details><summary>Проверки</summary><ul>@@TESTS@@</ul></details><a href="../CHANGELOG.md">История изменений</a>
+<h2>Матрица требований</h2><label>Поиск по тексту, ID или статусу <input type="search" id="query"></label>
+<p id="count" aria-live="polite"></p><section id="matrix">@@MATRIX@@</section>
+<script>
+const rows = [...document.querySelectorAll('#matrix tbody tr')];
+const query = document.querySelector('#query');
+function filterRequirements() {
+    const term = query.value.trim().toLocaleLowerCase('ru');
+    let shown = 0;
+    for (const row of rows) {
+        row.hidden = !row.textContent.toLocaleLowerCase('ru').includes(term);
+        if (!row.hidden) shown++;
+    }
+    document.querySelector('#count').textContent = 'Показано ' + shown + ' из ' + rows.length;
+}
+query.addEventListener('input', filterRequirements);
+filterRequirements();
+</script></html>

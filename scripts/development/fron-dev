@@ -1,0 +1,4 @@
+#!/usr/bin/env python3
+from fron_dev import run
+
+raise SystemExit(run())

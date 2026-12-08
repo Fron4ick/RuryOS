@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+fron-audit-*/
+hardware-report.json
+hardware-report.html
+migration-preview.json
+*.iso
+*.qcow2
+*.vhdx
+.env

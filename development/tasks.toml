@@ -1,0 +1,723 @@
+schema = 1
+
+[milestones]
+M00 = "Организация проекта и системы управления разработкой"
+M01 = "Исследование аппаратной платформы"
+M02 = "Диагностика и миграция с Windows"
+M03 = "Автоматизированная установка CachyOS"
+M04 = "Драйверы и аппаратная интеграция"
+M05 = "Отказоустойчивость и восстановление"
+M06 = "Производительность и энергопотребление"
+M07 = "Приложения и файловая совместимость"
+M08 = "Терминальное окружение"
+M09 = "Среды программирования"
+M10 = "Мультимедийная система и mpv"
+M11 = "Fron Core и Fron CLI"
+M12 = "Fron Hub"
+M13 = "Интеграция нейросетей"
+M14 = "Wiki и документация"
+M15 = "Автоматизированное тестирование"
+M16 = "Тестирование на физическом оборудовании"
+M17 = "Оптимизация и бенчмарки"
+M18 = "Подготовка стабильного релиза"
+
+[tasks.M00-T01]
+title = "Концепция проекта"
+section = "1"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M01-T01]
+title = "Обязательное предварительное исследование"
+section = "2"
+status = "IN_PROGRESS"
+weight = 3
+dimension = "implementation"
+depends = []
+files = ["development/research/2026-12-08-platform.md", "installer/preflight/release_check.py", "tests/test_release_check.py"]
+evidence = ["development/test-reports/2026-12-08-release-wsl.md"]
+
+[tasks.M01-T02]
+title = "Аппаратная платформа"
+section = "2.1"
+status = "IN_PROGRESS"
+weight = 3
+dimension = "implementation"
+depends = []
+files = ["development/research/2026-12-08-platform.md"]
+
+[tasks.M02-T01]
+title = "Аппаратный аудит"
+section = "2.2"
+status = "IN_PROGRESS"
+weight = 5
+dimension = "implementation"
+depends = []
+files = ["migration/windows/Export-FronHardware.ps1", "tests/test_windows_audit.ps1", "installer/preflight/linux_audit.py", "tests/test_linux_audit.py"]
+evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/test-reports/2026-12-08-linux-audit.md", "development/test-reports/2026-12-08-platform-probes.md", "development/test-reports/2026-12-08-display-storage-sleep.md", "development/test-reports/2026-12-08-migration-preview.md"]
+
+[tasks.M03-T01]
+title = "Архитектура операционной системы"
+section = "3"
+status = "BACKLOG"
+weight = 5
+dimension = "implementation"
+depends = []
+
+[tasks.M03-T02]
+title = "Основные требования"
+section = "4.1"
+status = "BACKLOG"
+weight = 5
+dimension = "implementation"
+depends = ["M03-T01"]
+
+[tasks.M03-T03]
+title = "Режимы установки"
+section = "4.2"
+status = "IN_PROGRESS"
+weight = 5
+dimension = "implementation"
+depends = ["M03-T02"]
+files = ["installer/preflight/install_plan.py", "installer/preflight/linux_audit.py", "tests/test_install_plan.py", "installer/preflight/INSTALL-PLAN.md"]
+evidence = ["development/test-reports/2026-12-08-plan-keys.md"]
+
+[tasks.M02-T02]
+title = "Миграция с Windows"
+section = "4.3"
+status = "IN_PROGRESS"
+weight = 5
+dimension = "implementation"
+depends = ["M02-T01"]
+files = ["migration/windows/plan_migration.py", "tests/test_migration_plan.py", "migration/windows/migration_backup.py", "tests/test_migration_backup.py", "migration/windows/export_profiles.py", "tests/test_profile_export.py", "migration/windows/wsl_backup.py", "tests/test_wsl_backup.py", "migration/windows/PROFILE-MIGRATION.md", "migration/windows/key_transfer.py", "migration/windows/KEY-TRANSFER.md", "tests/test_key_transfer.py", "migration/windows/check_bookmarks.py"]
+evidence = ["development/test-reports/2026-12-08-migration-preview.md", "development/test-reports/2026-12-08-restore.md", "development/test-reports/2026-12-08-profiles-wsl.md", "development/test-reports/2026-12-08-plan-keys.md", "development/test-reports/2026-12-08-release-wsl.md", "development/test-reports/2026-12-08-bookmarks-progress.md"]
+
+[tasks.M03-T04]
+title = "Разметка накопителя"
+section = "4.4"
+status = "BACKLOG"
+weight = 5
+dimension = "implementation"
+depends = ["M03-T03"]
+
+[tasks.M03-T05]
+title = "Автономность"
+section = "4.5"
+status = "BACKLOG"
+weight = 5
+dimension = "implementation"
+depends = ["M03-T02"]
+
+[tasks.M04-T01]
+title = "Графическая подсистема"
+section = "5.1"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = ["M03-T01"]
+
+[tasks.M04-T02]
+title = "Поддержка ноутбука"
+section = "5.2"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M04-T03]
+title = "Прошивки"
+section = "5.3"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M06-T01]
+title = "Производительность и энергопотребление"
+section = "6"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M07-T01]
+title = "Универсальная поддержка накопителей"
+section = "7"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M07-T02]
+title = "Файловые системы"
+section = "7.1"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M07-T03]
+title = "Внешние устройства"
+section = "7.2"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M07-T04]
+title = "Поддержка файловых форматов"
+section = "8"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M07-T05]
+title = "Обязательный комплект пользовательских приложений"
+section = "9"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M10-T01]
+title = "Мультимедийная система и конфигурация mpv"
+section = "10"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M10-T02]
+title = "Компоненты"
+section = "10.1"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M10-T03]
+title = "Интерфейс проигрывателя"
+section = "10.2"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M10-T04]
+title = "Профили изображения"
+section = "10.3"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M10-T05]
+title = "Горячие клавиши"
+section = "10.4"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M10-T06]
+title = "Технические требования"
+section = "10.5"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M08-T01]
+title = "Современное терминальное окружение"
+section = "11"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M09-T01]
+title = "Общие инструменты"
+section = "12.1"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M09-T02]
+title = "Python"
+section = "12.2"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M09-T03]
+title = "Rust"
+section = "12.3"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M09-T04]
+title = "C и C++"
+section = "12.4"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M09-T05]
+title = "C# и .NET"
+section = "12.5"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M09-T06]
+title = "JavaScript, TypeScript и веб-разработка"
+section = "12.6"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M09-T07]
+title = "Java, Kotlin и Android"
+section = "12.7"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M09-T08]
+title = "Дополнительные языки"
+section = "12.8"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M09-T09]
+title = "Базы данных"
+section = "12.9"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M09-T10]
+title = "Контейнеризация и виртуализация"
+section = "12.10"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M09-T11]
+title = "Сетевые инструменты"
+section = "12.11"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M13-T01]
+title = "Нейросети и GPU-вычисления"
+section = "13"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M12-T01]
+title = "Назначение"
+section = "14.1"
+status = "BACKLOG"
+weight = 5
+dimension = "implementation"
+depends = []
+
+[tasks.M12-T02]
+title = "Технологический стек"
+section = "14.2"
+status = "BACKLOG"
+weight = 5
+dimension = "implementation"
+depends = []
+
+[tasks.M12-T03]
+title = "Интерфейс"
+section = "14.3"
+status = "BACKLOG"
+weight = 5
+dimension = "implementation"
+depends = []
+
+[tasks.M12-T04]
+title = "Разделы приложения"
+section = "14.4"
+status = "BACKLOG"
+weight = 5
+dimension = "implementation"
+depends = []
+
+[tasks.M12-T05]
+title = "Управление системой"
+section = "14.5"
+status = "BACKLOG"
+weight = 5
+dimension = "implementation"
+depends = ["M11-T01"]
+
+[tasks.M12-T06]
+title = "Требования к производительности Fron Hub"
+section = "14.6"
+status = "BACKLOG"
+weight = 5
+dimension = "implementation"
+depends = []
+
+[tasks.M13-T02]
+title = "Режимы работы"
+section = "15.1"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M13-T03]
+title = "Поддерживаемые провайдеры"
+section = "15.2"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = ["M13-T02"]
+
+[tasks.M13-T04]
+title = "Возможности помощника"
+section = "15.3"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M13-T05]
+title = "Безопасность"
+section = "15.4"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M12-T07]
+title = "Интеграция Fron Hub в COSMIC"
+section = "16"
+status = "BACKLOG"
+weight = 5
+dimension = "implementation"
+depends = []
+
+[tasks.M07-T06]
+title = "Резервные и перспективные инструменты"
+section = "17"
+status = "BACKLOG"
+weight = 3
+dimension = "implementation"
+depends = []
+
+[tasks.M05-T01]
+title = "Надёжность и восстановление"
+section = "18"
+status = "BACKLOG"
+weight = 5
+dimension = "implementation"
+depends = []
+
+[tasks.M05-T02]
+title = "Обновления и обслуживание"
+section = "19"
+status = "BACKLOG"
+weight = 5
+dimension = "implementation"
+depends = []
+
+[tasks.M11-T01]
+title = "Конфигурация и воспроизводимость"
+section = "20"
+status = "BACKLOG"
+weight = 5
+dimension = "implementation"
+depends = []
+
+[tasks.M00-T02]
+title = "Структура репозитория"
+section = "21"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M15-T01]
+title = "Автоматические тесты"
+section = "22.1"
+status = "BACKLOG"
+weight = 3
+dimension = "testing"
+depends = []
+
+[tasks.M16-T01]
+title = "Аппаратные тесты"
+section = "22.2"
+status = "HARDWARE_PENDING"
+weight = 5
+dimension = "hardware"
+depends = ["M03-T02","M04-T01"]
+blocker = "Требуются целевой GA63H и загрузка подготовленной системы."
+
+[tasks.M17-T01]
+title = "Измерение производительности"
+section = "23"
+status = "BACKLOG"
+weight = 3
+dimension = "testing"
+depends = []
+
+[tasks.M18-T01]
+title = "Критерии приёмки"
+section = "24"
+status = "BACKLOG"
+weight = 5
+dimension = "release"
+depends = ["M15-T01","M16-T01","M17-T01"]
+
+[tasks.M18-T02]
+title = "Итоговые материалы"
+section = "25"
+status = "BACKLOG"
+weight = 5
+dimension = "release"
+depends = ["M18-T01"]
+
+[tasks.M00-T03]
+title = "Порядок выполнения работ"
+section = "26"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M14-T01]
+title = "Основные источники документации"
+section = "27"
+status = "BACKLOG"
+weight = 3
+dimension = "documentation"
+depends = []
+
+[tasks.M18-T03]
+title = "Главное требование"
+section = "28"
+status = "BACKLOG"
+weight = 5
+dimension = "release"
+depends = []
+
+[tasks.M00-T04]
+title = "Основополагающий принцип"
+section = "29.1"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M00-T05]
+title = "Иерархия задач"
+section = "30.1"
+status = "IN_PROGRESS"
+weight = 1
+dimension = "documentation"
+depends = []
+files = ["development/requirements.toml"]
+
+[tasks.M00-T06]
+title = "Основные этапы"
+section = "30.2"
+status = "VERIFIED"
+weight = 1
+dimension = "documentation"
+depends = []
+files = ["ROADMAP.md","development/tasks.toml"]
+evidence = ["development/test-reports/2026-12-08-bootstrap.md"]
+
+[tasks.M00-T07]
+title = "Документация процесса разработки"
+section = "31"
+status = "IN_PROGRESS"
+weight = 1
+dimension = "documentation"
+depends = []
+files = ["AGENTS.md"]
+
+[tasks.M00-T08]
+title = "Назначение основных файлов"
+section = "31.1"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M00-T09]
+title = "Обязательное ведение дневника"
+section = "32.1"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M00-T10]
+title = "Содержание записи"
+section = "32.2"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M00-T11]
+title = "Управление состоянием задач"
+section = "33"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M00-T12]
+title = "Управление ресурсами рабочей сессии"
+section = "34.1"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M00-T13]
+title = "Распределение бюджета сессии"
+section = "34.2"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M00-T14]
+title = "Контрольные точки"
+section = "34.3"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M00-T15]
+title = "Экономия контекста"
+section = "34.4"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M00-T16]
+title = "Файл HANDOFF.md"
+section = "35.1"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M00-T17]
+title = "Начало новой сессии"
+section = "35.2"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M00-T18]
+title = "Документирование архитектурных решений"
+section = "36"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M00-T19]
+title = "Матрица трассируемости"
+section = "37.1"
+status = "IN_PROGRESS"
+weight = 1
+dimension = "documentation"
+depends = []
+files = ["scripts/development/fron_dev.py"]
+
+[tasks.M00-T20]
+title = "Расчёт прогресса"
+section = "37.2"
+status = "IN_PROGRESS"
+weight = 1
+dimension = "documentation"
+depends = []
+files = ["scripts/development/fron_dev.py", "tests/test_fron_dev.py"]
+evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md"]
+
+[tasks.M00-T21]
+title = "Правила работы с Git"
+section = "38"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M00-T22]
+title = "Автоматизация управления разработкой"
+section = "39"
+status = "VERIFIED"
+weight = 1
+dimension = "implementation"
+depends = []
+files = ["scripts/development/fron_dev.py","tests/test_fron_dev.py"]
+evidence = ["development/test-reports/2026-12-08-bootstrap.md"]
+
+[tasks.M00-T23]
+title = "Визуализация процесса разработки"
+section = "40"
+status = "IN_PROGRESS"
+weight = 1
+dimension = "implementation"
+depends = []
+files = ["scripts/development/fron_dev.py", "tests/test_fron_dev.py"]
+evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md"]
+
+[tasks.M00-T24]
+title = "Правила для нейроагентов"
+section = "41"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M00-T25]
+title = "Завершение рабочей сессии"
+section = "42"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
+
+[tasks.M00-T26]
+title = "Итоговое требование к организации проекта"
+section = "43"
+status = "BACKLOG"
+weight = 1
+dimension = "documentation"
+depends = []
