@@ -79,6 +79,17 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("3/8 (37.5%)", out.getvalue())
         self.assertIn("<td>3/8 (37.5%)</td>", dev.report(self.reg))
 
+    def test_dashboard_lists_issues_and_versions(self):
+        self.reg.tasks["M01-T01"].update(status="HARDWARE_PENDING", blocker="Нужен целевой ноутбук")
+        self.reg.tasks["M01-T02"]["status"] = "ACCEPTED"
+        doc = dev.report(self.reg)
+        self.assertIn("Известные ошибки и ограничения", doc)
+        self.assertIn("Нужен целевой ноутбук", doc)
+        self.assertNotIn("M01-T02", [row[0] for row in dev.known_issues(self.reg.tasks)])
+        self.assertIn("История версий", doc)
+        for entry in dev.changelog_entries(ROOT):
+            self.assertIn(entry, doc)
+
     def test_dashboard_links_and_escaping(self):
         class Links(html.parser.HTMLParser):
             def handle_starttag(parser, tag, attrs):

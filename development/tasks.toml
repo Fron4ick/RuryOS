@@ -695,8 +695,8 @@ status = "IN_PROGRESS"
 weight = 1
 dimension = "implementation"
 depends = []
-files = ["scripts/development/fron_dev.py", "tests/test_fron_dev.py"]
-evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md"]
+files = ["scripts/development/fron_dev.py", "tests/test_fron_dev.py", "scripts/development/dashboard.html.in"]
+evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md", "development/test-reports/2026-12-08-dashboard-issues-versions.md"]
 
 [tasks.M00-T24]
 title = "Правила для нейроагентов"

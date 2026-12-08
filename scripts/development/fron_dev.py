@@ -163,6 +163,25 @@ def show_tasks(reg, keys):
     return "\n".join(f"{k}  {reg.tasks[k]['status']:16} {reg.tasks[k]['title']}" for k in keys)
 
 
+ISSUE_STATUSES = {"BLOCKED", "HARDWARE_PENDING", "NEEDS_REWORK"}
+
+
+def changelog_entries(root):
+    """Version-history headings from CHANGELOG.md, in the order they are written."""
+    entries = []
+    for line in (root / "CHANGELOG.md").read_text(encoding="utf-8").splitlines():
+        heading = re.match(r"^## (.+?)\s*$", line)
+        if heading:
+            entries.append(heading[1])
+    return entries
+
+
+def known_issues(tasks):
+    """Open limitations derived from task statuses and recorded blockers."""
+    return [(key, task["title"], task["status"], task.get("blocker", ""))
+            for key, task in tasks.items() if task["status"] in ISSUE_STATUSES]
+
+
 def report(reg):
     esc = html.escape
 
@@ -198,6 +217,8 @@ def report(reg):
         "MATRIX": table(["ID", "Задача", "Строка", "Пункт ТЗ", "Статус задачи", "Файлы", "Проверка"],
                         ((rid,k,start,body,reg.tasks[k]["status"],", ".join(reg.tasks[k].get("files",[])),
                           ", ".join(reg.tasks[k].get("evidence",[]))) for rid,k,start,end,body in reg.rows())),
+        "ISSUES": table(["Задача", "Название", "Статус", "Ограничение"], known_issues(reg.tasks)),
+        "VERSIONS": "".join(f"<li>{esc(entry)}</li>" for entry in changelog_entries(reg.root)),
     }
     template = (Path(__file__).with_name("dashboard.html.in")).read_text(encoding="utf-8")
     return re.sub(r"@@([A-Z]+)@@", lambda m: parts[m[1]], template)

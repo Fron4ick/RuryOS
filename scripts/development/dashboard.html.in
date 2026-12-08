@@ -12,6 +12,8 @@ pre{white-space:pre-wrap}input{font:inherit;padding:.45rem;max-width:100%}td:nth
 <h2>Дорожная карта</h2><section>@@ROADMAP@@</section>
 <h2>Доска задач</h2>@@BOARD@@
 <h2>Зависимости и блокировки</h2><details><summary>Дерево зависимостей задач</summary><ul>@@GRAPH@@</ul></details><section>@@TASKS@@</section>
+<h2>Известные ошибки и ограничения</h2><section>@@ISSUES@@</section>
+<h2>История версий</h2><ul>@@VERSIONS@@</ul>
 <h2>Материалы проекта</h2><details open><summary>Сессии</summary><ul>@@SESSIONS@@</ul></details>
 <details><summary>Исследования</summary><ul>@@RESEARCH@@</ul></details><details><summary>Архитектурные решения</summary><ul>@@DECISIONS@@</ul></details>
 <details><summary>Проверки</summary><ul>@@TESTS@@</ul></details><a href="../CHANGELOG.md">История изменений</a>
