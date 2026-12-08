@@ -182,6 +182,12 @@ def known_issues(tasks):
             for key, task in tasks.items() if task["status"] in ISSUE_STATUSES]
 
 
+def automatic_tests(task):
+    """Test files declared for a task, from its implementation file list."""
+    return [path for path in task.get("files", [])
+            if "tests" in Path(path).parts or Path(path).name.startswith("test_")]
+
+
 def report(reg):
     esc = html.escape
 
@@ -214,9 +220,14 @@ def report(reg):
         "ROADMAP": table(["Этап", "Название", "Принято / задач", "Принятый вес"], reg.milestone_progress()),
         "TASKS": table(["Задача", "Название", "Статус", "Зависит от", "Блокировка"],
                        ((k,t["title"],t["status"],", ".join(t["depends"]),t.get("blocker","")) for k,t in reg.tasks.items())),
-        "MATRIX": table(["ID", "Задача", "Строка", "Пункт ТЗ", "Статус задачи", "Файлы", "Проверка"],
-                        ((rid,k,start,body,reg.tasks[k]["status"],", ".join(reg.tasks[k].get("files",[])),
-                          ", ".join(reg.tasks[k].get("evidence",[]))) for rid,k,start,end,body in reg.rows())),
+        "MATRIX": table(["ID", "Раздел", "Задача", "Строка", "Пункт ТЗ", "Компонент", "Файлы", "Тесты",
+                         "Ручная проверка", "Статус", "Ограничение"],
+                        ((rid, reg.tasks[k]["section"], k, start, body, reg.milestones[k[:3]],
+                          ", ".join(reg.tasks[k].get("files", [])),
+                          ", ".join(automatic_tests(reg.tasks[k])),
+                          ", ".join(reg.tasks[k].get("evidence", [])),
+                          reg.tasks[k]["status"], reg.tasks[k].get("blocker", ""))
+                         for rid,k,start,end,body in reg.rows())),
         "ISSUES": table(["Задача", "Название", "Статус", "Ограничение"], known_issues(reg.tasks)),
         "VERSIONS": "".join(f"<li>{esc(entry)}</li>" for entry in changelog_entries(reg.root)),
     }

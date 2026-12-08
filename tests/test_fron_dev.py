@@ -79,6 +79,16 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("3/8 (37.5%)", out.getvalue())
         self.assertIn("<td>3/8 (37.5%)</td>", dev.report(self.reg))
 
+    def test_matrix_columns_cover_traceability(self):
+        self.reg.tasks["M01-T01"].update(status="HARDWARE_PENDING", blocker="Нужен целевой ноутбук")
+        doc = dev.report(self.reg)
+        for header in ("Компонент", "Тесты", "Ручная проверка", "Ограничение", "Раздел"):
+            self.assertIn(f"<th>{header}</th>", doc)
+        self.assertIn("<td>Нужен целевой ноутбук</td>", doc)
+        self.assertIn("tests/test_release_check.py", doc)
+        self.assertEqual(dev.automatic_tests(self.reg.tasks["M01-T01"]), ["tests/test_release_check.py"])
+        self.assertEqual(dev.automatic_tests(self.reg.tasks["M00-T01"]), [])
+
     def test_dashboard_lists_issues_and_versions(self):
         self.reg.tasks["M01-T01"].update(status="HARDWARE_PENDING", blocker="Нужен целевой ноутбук")
         self.reg.tasks["M01-T02"]["status"] = "ACCEPTED"

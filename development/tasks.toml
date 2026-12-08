@@ -658,7 +658,8 @@ status = "IN_PROGRESS"
 weight = 1
 dimension = "documentation"
 depends = []
-files = ["scripts/development/fron_dev.py"]
+files = ["scripts/development/fron_dev.py", "scripts/development/dashboard.html.in", "tests/test_fron_dev.py"]
+evidence = ["development/test-reports/2026-12-08-traceability-matrix.md"]
 
 [tasks.M00-T20]
 title = "Расчёт прогресса"
