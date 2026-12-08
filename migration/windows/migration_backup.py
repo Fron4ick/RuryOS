@@ -102,6 +102,7 @@ def snapshot(root):
         raise ValueError("Source contains a link, offline item or excluded root; review the preview")
     paths = [root / name for name in preview["directories"]]
     paths.extend(root / f["path"] for f in preview["files"])
+    indexed_modes = {}
     admins, replacements = worktree_layout(root, preview["projects"])
     for entry in preview["projects"]:
         project = root / entry["path"]
@@ -124,6 +125,8 @@ def snapshot(root):
                 continue
             mode, filename = record.split(b"\t", 1)
             path = project / os.fsdecode(filename)
+            if os.name == "nt" and mode.endswith(b" 0"):
+                indexed_modes[path] = mode.split()[0] == b"100755"
             if mode.startswith((b"160000 ", b"120000 ")) or any(
                     parent.relative_to(root).as_posix() in excluded
                     for parent in (path, *path.parents) if parent.is_relative_to(root)):
@@ -152,7 +155,7 @@ def snapshot(root):
             raise ValueError("Case-insensitive path collision")
         seen.add(name.casefold())
         inventory[name] = file_signature(info)
-    return inventory, excluded, replacements
+    return inventory, excluded, replacements, indexed_modes
 
 
 def transfer(reader, writer=None):
@@ -207,6 +210,8 @@ def read_archive(path, target=None, compare=False):
                 continue
             if row["kind"] != "file":
                 raise ValueError("Invalid entry type")
+            if type(row.get("executable")) is not bool:
+                raise ValueError(f"Invalid executable flag: {name}")
             blob = f"data/{index}"
             expected.append(blob)
             with archive.open(blob) as reader:
@@ -220,6 +225,8 @@ def read_archive(path, target=None, compare=False):
             if size != row["size"] or digest != row["sha256"]:
                 raise ValueError(f"Content verification failed: {name}")
             if compare:
+                if os.name != "nt" and bool(dest.stat().st_mode & stat.S_IXUSR) != row["executable"]:
+                    raise ValueError(f"Restored executable flag differs: {name}")
                 with dest.open("rb") as restored:
                     if transfer(restored) != (size, digest):
                         raise ValueError(f"Restored content differs: {name}")
@@ -234,7 +241,7 @@ def backup(root, output):
     root = root.absolute()
     if not root.is_dir() or output.resolve().is_relative_to(root.resolve()) or os.path.lexists(output):
         raise ValueError("Choose a source folder and a new archive outside it")
-    before, excluded, replacements = snapshot(root)
+    before, excluded, replacements, indexed_modes = snapshot(root)
     with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         tmp = Path(temp) / "backup.zip"
         entries = []
@@ -252,9 +259,9 @@ def backup(root, output):
                 if replacement is None and size != signature[1]:
                     raise ValueError("Source changed during backup")
                 entries.append({"path": name, "kind": "file", "size": size,
-                                "sha256": digest, "executable": bool(mode & 0o111)})
+                                "sha256": digest, "executable": indexed_modes.get(root / name, bool(mode & 0o111))})
             archive.writestr("manifest.json", json.dumps({"version": 1, "entries": entries, "excluded": excluded}))
-        if snapshot(root) != (before, excluded, replacements):
+        if snapshot(root) != (before, excluded, replacements, indexed_modes):
             raise ValueError("Source changed during backup; retry with applications closed")
         read_archive(tmp)
         if os.name == "nt":

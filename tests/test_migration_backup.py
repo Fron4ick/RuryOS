@@ -128,6 +128,15 @@ class BackupTests(unittest.TestCase):
             migration.backup(family, self.archive)
         self.assertFalse(self.archive.exists())
 
+    def test_executable_script_survives_transfer(self):
+        import worktree_transfer_probe as probe
+        import hashlib
+        probe.create(self.archive)
+        checksum = hashlib.sha256(self.archive.read_bytes()).hexdigest()
+        probe.verify(self.archive, checksum)
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            probe.verify(self.archive, "0" * 64)
+
     def test_tracked_exclusion(self):
         self.repo()
         (self.src / ".venv").mkdir()
