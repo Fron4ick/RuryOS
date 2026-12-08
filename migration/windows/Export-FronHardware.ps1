@@ -32,16 +32,39 @@ $parent = [IO.Path]::GetDirectoryName($target)
 if (-not [IO.Directory]::Exists($parent)) { throw 'Parent directory does not exist.' }
 
 Read-Section 'platform' {
-    Get-CimInstance Win32_ComputerSystem -Property Manufacturer,Model,TotalPhysicalMemory |
-        Select-Object Manufacturer,Model,TotalPhysicalMemory
+    try {
+        $system = Get-CimInstance Win32_ComputerSystem -Property Manufacturer,Model,TotalPhysicalMemory
+        if (-not $system) { throw 'No computer system' }
+        $system | Select-Object Manufacturer,Model,TotalPhysicalMemory
+    } catch {
+        $info = Get-ItemProperty -LiteralPath 'HKLM:\HARDWARE\DESCRIPTION\System\BIOS' -Name SystemProductName
+        if ([string]::IsNullOrWhiteSpace($info.SystemProductName)) { throw 'No system model' }
+        [pscustomobject]@{
+            Model = $info.SystemProductName
+            Manufacturer = Get-ItemPropertyValue -LiteralPath $info.PSPath -Name SystemManufacturer -ErrorAction SilentlyContinue
+            TotalPhysicalMemory = $null
+            source = 'registry'
+        }
+    }
 }
 Read-Section 'board' {
     Get-CimInstance Win32_BaseBoard -Property Manufacturer,Product,Version |
         Select-Object Manufacturer,Product,Version
 }
 Read-Section 'bios' {
-    Get-CimInstance Win32_BIOS -Property Manufacturer,SMBIOSBIOSVersion |
-        Select-Object Manufacturer,SMBIOSBIOSVersion
+    try {
+        $bios = Get-CimInstance Win32_BIOS -Property Manufacturer,SMBIOSBIOSVersion
+        if (-not $bios) { throw 'No BIOS' }
+        $bios | Select-Object Manufacturer,SMBIOSBIOSVersion
+    } catch {
+        $info = Get-ItemProperty -LiteralPath 'HKLM:\HARDWARE\DESCRIPTION\System\BIOS' -Name BIOSVersion
+        if ([string]::IsNullOrWhiteSpace($info.BIOSVersion)) { throw 'No BIOS version' }
+        [pscustomobject]@{
+            SMBIOSBIOSVersion = $info.BIOSVersion
+            Manufacturer = Get-ItemPropertyValue -LiteralPath $info.PSPath -Name BIOSVendor -ErrorAction SilentlyContinue
+            source = 'registry'
+        }
+    }
 }
 Read-Section 'windows' {
     Get-CimInstance Win32_OperatingSystem -Property Caption,Version,BuildNumber,OSArchitecture |

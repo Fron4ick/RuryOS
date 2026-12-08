@@ -21,6 +21,28 @@ class InstallPlanTests(unittest.TestCase):
         self.report = {"platform":"linux", "schema_version":1,
                        "sections":{"block_devices":{"status":"ok","items":self.rows}}}
 
+    def test_resume_only_for_matching_preview(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            journal = Path(tmp) / "journal.json"
+            report = Path(tmp) / "report.json"
+            report.write_text(json.dumps(self.report))
+            cmd = [sys.executable, install.__file__, str(report), "clean", "--target", "block-1",
+                   "--journal", str(journal)]
+            subprocess.run(cmd, check=True, capture_output=True)
+            book = install.Journal.load(journal)
+            self.assertTrue(book.data["dry_run"])
+            with self.assertRaises(ValueError):
+                book.set("review", "DONE")
+            book.set("target", "DONE")
+            saved = journal.read_bytes()
+            subprocess.run(cmd, check=True, capture_output=True)
+            self.assertEqual(journal.read_bytes(), saved)
+            self.assertNotEqual(subprocess.run(cmd + ["--swap-gib", "4"], capture_output=True).returncode, 0)
+            self.part["start_sector"] += 2048
+            report.write_text(json.dumps(self.report))
+            self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
+            self.assertEqual(journal.read_bytes(), saved)
+
     def test_storage_layout_from_spec(self):
         layout = install.plan(self.report, "clean", "block-1")["storage_layout"]
         self.assertEqual(layout["bootloader"], "limine")

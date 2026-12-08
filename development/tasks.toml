@@ -56,7 +56,7 @@ weight = 5
 dimension = "implementation"
 depends = []
 files = ["migration/windows/Export-FronHardware.ps1", "tests/test_windows_audit.ps1", "installer/preflight/linux_audit.py", "tests/test_linux_audit.py"]
-evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/test-reports/2026-12-08-linux-audit.md", "development/test-reports/2026-12-08-platform-probes.md", "development/test-reports/2026-12-08-display-storage-sleep.md", "development/test-reports/2026-12-08-migration-preview.md"]
+evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/test-reports/2026-12-08-linux-audit.md", "development/test-reports/2026-12-08-platform-probes.md", "development/test-reports/2026-12-08-display-storage-sleep.md", "development/test-reports/2026-12-08-migration-preview.md", "development/sessions/20261208-1848-EKT-18-windows-ps51.md", "development/sessions/20261208-1850-EKT-19-windows-host.md", "development/sessions/20261208-1939-EKT-21-windows-firmware.md"]
 
 [tasks.M03-T01]
 title = "Архитектура операционной системы"
@@ -92,7 +92,7 @@ weight = 5
 dimension = "implementation"
 depends = ["M02-T01"]
 files = ["migration/windows/plan_migration.py", "tests/test_migration_plan.py", "migration/windows/migration_backup.py", "tests/test_migration_backup.py", "migration/windows/export_profiles.py", "tests/test_profile_export.py", "migration/windows/wsl_backup.py", "tests/test_wsl_backup.py", "migration/windows/PROFILE-MIGRATION.md", "migration/windows/key_transfer.py", "migration/windows/KEY-TRANSFER.md", "tests/test_key_transfer.py", "migration/windows/check_bookmarks.py"]
-evidence = ["development/test-reports/2026-12-08-migration-preview.md", "development/test-reports/2026-12-08-restore.md", "development/test-reports/2026-12-08-profiles-wsl.md", "development/test-reports/2026-12-08-plan-keys.md", "development/test-reports/2026-12-08-release-wsl.md", "development/test-reports/2026-12-08-bookmarks-progress.md"]
+evidence = ["development/test-reports/2026-12-08-migration-preview.md", "development/test-reports/2026-12-08-restore.md", "development/test-reports/2026-12-08-profiles-wsl.md", "development/test-reports/2026-12-08-plan-keys.md", "development/test-reports/2026-12-08-release-wsl.md", "development/test-reports/2026-12-08-bookmarks-progress.md", "development/sessions/20261209-0430-EKT-24-worktree-migration.md"]
 
 [tasks.M03-T04]
 title = "Разметка накопителя"
@@ -111,8 +111,8 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = ["M03-T02"]
-files = ["installer/preflight/install_journal.py", "installer/preflight/INSTALL-JOURNAL.md", "tests/test_install_journal.py"]
-evidence = ["development/test-reports/2026-12-08-install-journal.md"]
+files = ["installer/preflight/install_journal.py", "installer/preflight/INSTALL-JOURNAL.md", "tests/test_install_journal.py", "installer/preflight/install_plan.py", "tests/test_install_plan.py", "installer/preflight/offline_kit.py", "tests/test_offline_kit.py"]
+evidence = ["development/test-reports/2026-12-08-install-journal.md", "development/sessions/20261208-1628-EKT-15-preview-journal.md", "development/sessions/20261208-1633-EKT-16-package-signatures.md", "development/sessions/20261208-1636-EKT-17-offline-kit.md"]
 
 [tasks.M04-T01]
 title = "Графическая подсистема"
@@ -551,12 +551,12 @@ files = ["development/requirements.toml"]
 [tasks.M00-T06]
 title = "Основные этапы"
 section = "30.2"
-status = "VERIFIED"
+status = "ACCEPTED"
 weight = 1
 dimension = "documentation"
 depends = []
-files = ["ROADMAP.md","development/tasks.toml"]
-evidence = ["development/test-reports/2026-12-08-bootstrap.md"]
+files = ["ROADMAP.md","development/tasks.toml","tests/test_fron_dev.py"]
+evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/sessions/20261208-1949-EKT-22-roadmap-acceptance.md"]
 
 [tasks.M00-T07]
 title = "Документация процесса разработки"
@@ -668,12 +668,12 @@ evidence = ["development/test-reports/2026-12-08-traceability-matrix.md"]
 [tasks.M00-T20]
 title = "Расчёт прогресса"
 section = "37.2"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 1
 dimension = "documentation"
 depends = []
 files = ["scripts/development/fron_dev.py", "tests/test_fron_dev.py"]
-evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md"]
+evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md", "development/sessions/20261208-1956-EKT-23-development-tools.md"]
 
 [tasks.M00-T21]
 title = "Правила работы с Git"
@@ -686,12 +686,12 @@ depends = []
 [tasks.M00-T22]
 title = "Автоматизация управления разработкой"
 section = "39"
-status = "VERIFIED"
+status = "ACCEPTED"
 weight = 1
 dimension = "implementation"
 depends = []
 files = ["scripts/development/fron_dev.py","tests/test_fron_dev.py"]
-evidence = ["development/test-reports/2026-12-08-bootstrap.md"]
+evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/sessions/20261208-1956-EKT-23-development-tools.md"]
 
 [tasks.M00-T23]
 title = "Визуализация процесса разработки"
@@ -701,7 +701,7 @@ weight = 1
 dimension = "implementation"
 depends = []
 files = ["scripts/development/fron_dev.py", "tests/test_fron_dev.py", "scripts/development/dashboard.html.in"]
-evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md", "development/test-reports/2026-12-08-dashboard-issues-versions.md"]
+evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md", "development/test-reports/2026-12-08-dashboard-issues-versions.md", "development/sessions/20261208-1929-EKT-20-dashboard.md", "development/sessions/20261208-1956-EKT-23-development-tools.md"]
 
 [tasks.M00-T24]
 title = "Правила для нейроагентов"

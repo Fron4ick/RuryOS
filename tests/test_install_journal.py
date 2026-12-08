@@ -1,9 +1,11 @@
+import hashlib
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "installer/preflight"))
 import install_journal as journal
@@ -39,6 +41,39 @@ class JournalTests(unittest.TestCase):
         reloaded = journal.Journal.load(self.path)
         self.assertEqual(reloaded.data["stages"]["partition"]["status"], "DONE")
         self.assertEqual(reloaded.data["stages"]["partition"]["attempts"], 1)
+
+    def test_package_batch_retry_invalidates_review(self):
+        stages = {"signatures": {}, "review": {"depends": ["signatures"]}}
+        book = journal.Journal.create(self.path, stages, dry_run=True, preview_digest="a" * 64)
+        packages = [self.path.parent / name for name in ("alpha.pkg.tar.zst", "beta.pkg.tar.zst")]
+        for package in packages:
+            package.write_bytes(package.name.encode())
+            package.with_name(package.name + ".sig").write_bytes(b"fixture-signature")
+
+        def verify(cmd, **kwargs):
+            self.assertEqual(cmd[:2], ["/usr/bin/pacman-key", "--verify"])
+            self.assertEqual(Path(cmd[2]).read_bytes(), b"fixture-signature")
+            self.assertIn(Path(cmd[3]).read_bytes(), [p.read_bytes() for p in packages])
+
+        with patch.object(journal.subprocess, "run", side_effect=verify) as run:
+            journal.verify_packages(book, packages)
+            self.assertEqual(run.call_count, 2)
+        entries = book.data["stages"]["signatures"]["detail"]["packages"]
+        self.assertEqual(entries[1]["sha256"], hashlib.sha256(packages[1].read_bytes()).hexdigest())
+        book.set("review", "DONE")
+        with patch.object(journal.subprocess, "run", side_effect=[None, subprocess.CalledProcessError(1, "verify")]):
+            with self.assertRaises(subprocess.CalledProcessError):
+                journal.verify_packages(book, packages)
+        saved = journal.Journal.load(self.path).data["stages"]
+        self.assertEqual(saved["signatures"]["status"], "FAILED")
+        self.assertEqual(saved["signatures"]["detail"], {})
+        self.assertEqual(saved["review"]["status"], "PENDING")
+        packages[0].with_name(packages[0].name + ".sig").unlink()
+        with self.assertRaises(ValueError):
+            journal.verify_packages(book, packages)
+        reply = subprocess.run([sys.executable, journal.__file__, "set", str(self.path), "signatures", "DONE"],
+                               capture_output=True)
+        self.assertNotEqual(reply.returncode, 0)
 
     def test_dependency_guard(self):
         book = journal.Journal.create(self.path, STAGES)

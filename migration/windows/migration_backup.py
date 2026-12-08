@@ -2,6 +2,7 @@
 import argparse
 import ctypes
 import hashlib
+import io
 import json
 import ntpath
 import os
@@ -33,6 +34,65 @@ def safe_name(name):
     return name
 
 
+def worktree_layout(root, projects):
+    """Pair administrative directories and checkouts without following external pointers."""
+    checkouts = {root / entry["path"] / ".git" for entry in projects if entry["metadata"] != "directory"}
+    admins = {}
+    replacements = {}
+
+    def pointer(path, prefix=""):
+        info = path.lstat()
+        if redirected(info) or not stat.S_ISREG(info.st_mode) or info.st_size > 32768:
+            raise ValueError("Invalid worktree pointer")
+        line = os.fsdecode(path.read_bytes()).rstrip("\r\n")
+        if not line.startswith(prefix) or not line[len(prefix):]:
+            raise ValueError("Invalid worktree pointer")
+        return Path(os.path.abspath(path.parent / line[len(prefix):]))
+
+    def relative_link(path, destination, prefix=""):
+        relative = Path(os.path.relpath(destination, path.parent)).as_posix()
+        replacements[path] = os.fsencode(prefix + relative + "\n")
+
+    for entry in projects:
+        if entry["metadata"] != "directory":
+            continue
+        common = root / entry["path"] / ".git"
+        registry = common / "worktrees"
+        if not os.path.lexists(registry):
+            continue
+        if redirected(registry.lstat()) or not registry.is_dir():
+            raise ValueError("Invalid worktree registry")
+        registered = list(registry.iterdir())
+        if not registered:
+            continue
+        for admin in registered:
+            if redirected(admin.lstat()) or not admin.is_dir():
+                raise ValueError("Invalid worktree administration directory")
+            marker = pointer(admin / "gitdir")
+            if marker not in checkouts or marker in admins or pointer(marker, "gitdir: ") != admin:
+                raise ValueError("Select a common parent containing all linked worktrees")
+            if pointer(admin / "commondir") != common or (admin / "config.worktree").exists():
+                raise ValueError("Unsupported worktree metadata or per-worktree configuration")
+            admins[marker] = admin
+            relative_link(marker, admin, "gitdir: ")
+            relative_link(admin / "gitdir", marker)
+            relative_link(admin / "commondir", common)
+
+        config = common / "config"
+        if redirected(config.lstat()) or not config.is_file():
+            raise ValueError("Unsupported worktree configuration")
+        with tempfile.TemporaryDirectory() as temp:
+            copy = Path(temp) / "config"
+            copy.write_bytes(config.read_bytes())
+            for key, value in (("core.repositoryformatversion", "1"), ("extensions.relativeWorktrees", "true")):
+                subprocess.run(["git", "config", "--file", str(copy), key, value],
+                               check=True, capture_output=True, timeout=60)
+            replacements[config] = copy.read_bytes()
+    if admins.keys() != checkouts:
+        raise ValueError("Select a common parent containing all linked worktrees")
+    return admins, replacements
+
+
 def snapshot(root):
     preview = inspect_root(root)
     if preview["issues"]:
@@ -42,11 +102,12 @@ def snapshot(root):
         raise ValueError("Source contains a link, offline item or excluded root; review the preview")
     paths = [root / name for name in preview["directories"]]
     paths.extend(root / f["path"] for f in preview["files"])
+    admins, replacements = worktree_layout(root, preview["projects"])
     for entry in preview["projects"]:
         project = root / entry["path"]
         gitdir = project / ".git"
-        if entry["metadata"] != "directory" or any(os.path.lexists(gitdir / flag) for flag in (
-                "worktrees", "commondir", "modules", "objects/info/alternates", "shallow")):
+        if gitdir not in admins and any(os.path.lexists(gitdir / flag) for flag in (
+                "config.worktree", "commondir", "modules", "objects/info/alternates", "shallow")):
             raise ValueError("Linked worktree, submodule or non-standalone Git repository; archive not created")
         def git(*args):
             env = {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_")}
@@ -67,6 +128,9 @@ def snapshot(root):
                     parent.relative_to(root).as_posix() in excluded
                     for parent in (path, *path.parents) if parent.is_relative_to(root)):
                 raise ValueError("Tracked item conflicts with exclusions or requires special handling")
+        if gitdir in admins:
+            paths.append(gitdir)
+            continue
         pending = [gitdir]
         while pending:
             path = pending.pop()
@@ -88,7 +152,7 @@ def snapshot(root):
             raise ValueError("Case-insensitive path collision")
         seen.add(name.casefold())
         inventory[name] = file_signature(info)
-    return inventory, excluded
+    return inventory, excluded, replacements
 
 
 def transfer(reader, writer=None):
@@ -167,9 +231,10 @@ def read_archive(path, target=None, compare=False):
 
 
 def backup(root, output):
+    root = root.absolute()
     if not root.is_dir() or output.resolve().is_relative_to(root.resolve()) or os.path.lexists(output):
         raise ValueError("Choose a source folder and a new archive outside it")
-    before, excluded = snapshot(root)
+    before, excluded, replacements = snapshot(root)
     with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         tmp = Path(temp) / "backup.zip"
         entries = []
@@ -182,13 +247,14 @@ def backup(root, output):
                 with (root / name).open("rb") as reader, archive.open(f"data/{index}", "w", force_zip64=True) as writer:
                     if file_signature(os.fstat(reader.fileno())) != signature:
                         raise ValueError("Source file changed before copying")
-                    size, digest = transfer(reader, writer)
-                if size != signature[1]:
+                    replacement = replacements.get(root / name)
+                    size, digest = transfer(reader if replacement is None else io.BytesIO(replacement), writer)
+                if replacement is None and size != signature[1]:
                     raise ValueError("Source changed during backup")
                 entries.append({"path": name, "kind": "file", "size": size,
                                 "sha256": digest, "executable": bool(mode & 0o111)})
             archive.writestr("manifest.json", json.dumps({"version": 1, "entries": entries, "excluded": excluded}))
-        if snapshot(root) != (before, excluded):
+        if snapshot(root) != (before, excluded, replacements):
             raise ValueError("Source changed during backup; retry with applications closed")
         read_archive(tmp)
         if os.name == "nt":

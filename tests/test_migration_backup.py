@@ -1,4 +1,5 @@
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -63,6 +64,69 @@ class BackupTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "worktree"):
                 migration.backup(root, self.archive)
             self.assertFalse(self.archive.exists())
+
+    def test_portable_worktree_family(self):
+        self.repo()
+        family = self.base / "family"
+        family.mkdir()
+        main = self.src.rename(family / "main")
+        branch = family / "ветка feature"
+        detached = family / "detached"
+        self.git(main, "worktree", "add", "-b", "feature", str(branch))
+        self.git(main, "worktree", "add", "--relative-paths", "--detach", str(detached))
+        self.git(main, "worktree", "lock", "--reason", "maintenance", str(detached))
+        (branch / "note").write_bytes(b"branch index")
+        self.git(branch, "add", "note")
+        (branch / "note").write_bytes(b"branch working copy")
+        (detached / "extra").write_bytes(b"untracked")
+        def state(tree):
+            return [self.git(tree, *cmd) for cmd in (
+                ("rev-parse", "HEAD"), ("rev-parse", "--abbrev-ref", "HEAD"),
+                ("show", ":note"), ("status", "--porcelain=v1", "--untracked-files=all"))]
+        expected = {tree.name: state(tree) for tree in (main, branch, detached)}
+        pointers = {p: p.read_bytes() for p in (branch / ".git", detached / ".git", main / ".git/config")}
+        def cli(*args):
+            subprocess.run([sys.executable, migration.__file__, *args], check=True, capture_output=True)
+
+        cli("backup", family, self.archive)
+        for path, data in pointers.items():
+            self.assertEqual(path.read_bytes(), data)
+        family.rename(self.base / "offline source")
+        moved = self.base / "transferred.zip"
+        shutil.copyfile(self.archive, moved)
+        cli("verify", moved)
+        cli("restore", moved, self.dest)
+        cli("compare", moved, self.dest)
+        for name, original in expected.items():
+            self.assertEqual(state(self.dest / name), original)
+            self.git(self.dest / name, "fsck", "--full")
+        self.assertEqual((self.dest / branch.name / "note").read_bytes(), b"branch working copy")
+        self.assertEqual((self.dest / detached.name / "extra").read_bytes(), b"untracked")
+        listing = self.git(self.dest / main.name, "worktree", "list", "--porcelain")
+        self.assertIn(b"locked maintenance", listing)
+        self.assertEqual(listing.count(b"worktree "), 3)
+        self.assertNotIn(b"prunable", listing)
+
+    def test_worktree_mismatched_reverse_pointer_refuses_archive(self):
+        self.repo()
+        family = self.base / "family"
+        family.mkdir()
+        main = self.src.rename(family / "main")
+        linked = family / "linked"
+        self.git(main, "worktree", "add", "--detach", str(linked))
+        reverse = main / ".git/worktrees/linked/gitdir"
+        original = reverse.read_bytes()
+        reverse.write_bytes(str(main / ".git").encode() + b"\n")
+        with self.assertRaisesRegex(ValueError, "worktree"):
+            migration.backup(family, self.archive)
+        self.assertFalse(self.archive.exists())
+        reverse.write_bytes(original)
+        (linked / "node_modules").mkdir()
+        (linked / "node_modules/tracked").touch()
+        self.git(linked, "add", "-f", "node_modules/tracked")
+        with self.assertRaisesRegex(ValueError, "Tracked"):
+            migration.backup(family, self.archive)
+        self.assertFalse(self.archive.exists())
 
     def test_tracked_exclusion(self):
         self.repo()

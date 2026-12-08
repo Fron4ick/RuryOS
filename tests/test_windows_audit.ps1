@@ -12,6 +12,11 @@ function Get-CimInstance($ClassName, $Property, $Namespace) {
         Win32_EncryptableVolume { throw 'PRIVATE-ERROR' }
     }
 }
+function Get-ItemProperty($LiteralPath, $Name) {
+    if ($LiteralPath -ne 'HKLM:\HARDWARE\DESCRIPTION\System\BIOS') { throw 'Unexpected path' }
+    [pscustomobject]@{SystemProductName='Fixture A16';BIOSVersion='F02';PSPath=$LiteralPath;SerialNumber='PRIVATE-ID'}
+}
+function Get-ItemPropertyValue($LiteralPath,$Name,$ErrorAction) { 'Fixture vendor' }
 function Get-Disk { [pscustomobject]@{Number=0;Model='Test disk';Size=1024;SerialNumber='PRIVATE-DISK'} }
 function Get-Partition { @() }
 function Get-PhysicalDisk {
@@ -34,6 +39,8 @@ try {
     $json = [IO.File]::ReadAllText((Join-Path $root 'hardware-report.json'))
     $page = [IO.File]::ReadAllText((Join-Path $root 'hardware-report.html'))
     $s = ($json | ConvertFrom-Json).sections
+    if ($s.platform.items[0].Model -ne 'Fixture A16' -or $null -ne $s.platform.items[0].TotalPhysicalMemory -or $s.platform.items[0].source -ne 'registry') { throw 'Wrong platform fallback' }
+    if ($s.bios.items[0].SMBIOSBIOSVersion -ne 'F02' -or $s.bios.items[0].Manufacturer -ne 'Fixture vendor') { throw 'Wrong BIOS fallback' }
     if ($s.batteries.status -ne 'ok' -or $s.batteries.items[0].EstimatedChargeRemaining -ne 0) { throw 'Wrong battery inventory' }
     if ($s.batteries.items[0].PowerManagementSupported -isnot [bool] -or $s.batteries.items[0].PowerManagementSupported) { throw 'Lost power capability' }
     if ($s.cpu_features.status -eq 'ok') {

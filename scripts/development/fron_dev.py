@@ -155,7 +155,9 @@ class Registry:
         result = ["Принятый вес проекта: " + self.accepted_weight(self.tasks.values())]
         for dim, name in DIMENSIONS.items():
             result.append(name + ": " + self.accepted_weight(t for t in self.tasks.values() if t["dimension"] == dim))
-        result.append(f"Пункты ТЗ в принятых задачах: {sum(len(self.requirements[k]) for k,t in self.tasks.items() if t['status'] == 'ACCEPTED')}/{sum(map(len,self.requirements.values()))}")
+        total = sum(map(len, self.requirements.values()))
+        accepted = sum(len(self.requirements[k]) for k, t in self.tasks.items() if t["status"] == "ACCEPTED")
+        result.append(f"Пункты ТЗ в принятых задачах: {accepted}/{total} ({accepted / total:.1%})")
         return "\n".join(result)
 
 
@@ -179,7 +181,7 @@ def changelog_entries(root):
 def known_issues(tasks):
     """Open limitations derived from task statuses and recorded blockers."""
     return [(key, task["title"], task["status"], task.get("blocker", ""))
-            for key, task in tasks.items() if task["status"] in ISSUE_STATUSES]
+            for key, task in tasks.items() if task["status"] in ISSUE_STATUSES or task.get("blocker")]
 
 
 def automatic_tests(task):
@@ -203,6 +205,15 @@ def report(reg):
         paths = sorted((reg.root / "development" / folder).glob("*.md"))
         return "".join(f'<li><a href="{esc(folder)}/{esc(p.name)}">{esc(p.stem)}</a></li>' for p in paths)
 
+    sessions = []
+    for path in sorted((reg.root / "development/sessions").glob("*.md"), reverse=True):
+        content = path.read_text(encoding="utf-8").strip().split("\n\n", 1)
+        title = content[0].lstrip("# ").strip()
+        body = content[1] if len(content) > 1 else ""
+        paragraphs = "".join(f"<p>{esc(part)}</p>" for part in body.split("\n\n"))
+        sessions.append(f'<details><summary>{esc(title)}</summary>{paragraphs}'
+                        f'<a href="sessions/{esc(path.name)}">Открыть протокол</a></details>')
+
     def table(headers, rows):
         head = "".join(f"<th>{esc(h)}</th>" for h in headers)
         body = "".join("<tr>" + "".join(f"<td>{esc(str(c))}</td>" for c in row) + "</tr>" for row in rows)
@@ -211,10 +222,11 @@ def report(reg):
     board = []
     for status in sorted({t["status"] for t in reg.tasks.values()}):
         cards = "".join(f"<li>{esc(k)} · {esc(t['title'])}</li>" for k,t in reg.tasks.items() if t["status"] == status)
-        board.append(f"<details><summary>{esc(status)}</summary><ul>{cards}</ul></details>")
+        board.append(f"<details open><summary>{esc(status)} · {sum(t['status'] == status for t in reg.tasks.values())}</summary><ul>{cards}</ul></details>")
     parts = {
         "PROGRESS": esc(reg.progress()), "NEXT": esc(show_tasks(reg, reg.upcoming())),
-        "BOARD": "".join(board), "SESSIONS": links("sessions"), "DECISIONS": links("decisions"),
+        "BOARD": "".join(board), "SESSIONS": "".join(sessions), "SESSIONCOUNT": str(len(sessions)),
+        "TASKCOUNT": str(len(reg.tasks)), "STAGECOUNT": str(len(reg.milestones)), "DECISIONS": links("decisions"),
         "GRAPH": "".join(dependencies(k) for k,t in reg.tasks.items() if t["depends"]),
         "TESTS": links("test-reports"), "RESEARCH": links("research"),
         "ROADMAP": table(["Этап", "Название", "Принято / задач", "Принятый вес"], reg.milestone_progress()),
@@ -253,7 +265,10 @@ def main(argv=None):
         return 0
     reg = Registry(ROOT)
     if cmd == "validate":
-        print("OK · Реестры, текст ТЗ, ссылки на доказательства и граф зависимостей согласованы.")
+        dashboard = ROOT / "development/dashboard.html"
+        if not dashboard.exists() or dashboard.read_text(encoding="utf-8") != report(reg):
+            raise ValueError("Дашборд устарел. Выполните fron-dev report, затем validate.")
+        print("OK · Дашборд актуален. Реестры, текст ТЗ, ссылки на доказательства и граф зависимостей согласованы.")
     elif cmd == "status":
         print(reg.summary())
     elif cmd == "tasks":
@@ -273,11 +288,17 @@ def main(argv=None):
     elif cmd == "next":
         print(show_tasks(reg, reg.upcoming()) or "Доступных задач нет")
     elif cmd in {"context", "handoff"}:
-        print((ROOT / "PROJECT_STATE.md").read_text(encoding="utf-8").strip())
-        print((ROOT / "HANDOFF.md").read_text(encoding="utf-8").strip())
-        print("\nТекущая очередь\n" + show_tasks(reg, reg.upcoming()))
-        if cmd == "handoff":
-            print("\nБлокировки\n" + "\n".join(f"{k} {t['blocker']}" for k,t in reg.tasks.items() if t.get("blocker")))
+        print(reg.summary())
+        sessions = sorted((ROOT / "development/sessions").glob("*.md"))
+        if sessions:
+            print("Последняя сессия:", sessions[-1].relative_to(ROOT).as_posix())
+        for name in ("PROJECT_STATE.md", "HANDOFF.md") if cmd == "handoff" else ("HANDOFF.md",):
+            paragraphs = (ROOT / name).read_text(encoding="utf-8").strip().split("\n\n")
+            print(name, paragraphs[1] if len(paragraphs) > 1 else paragraphs[0], sep="\n")
+        print("\nТекущая очередь\n" + (show_tasks(reg, reg.upcoming()) or "Доступных задач нет"))
+        print("\nБлокировки")
+        for key, _, status, reason in known_issues(reg.tasks):
+            print(key, status, reason)
     elif cmd == "coverage":
         print(f"Пунктов исходного текста с привязкой к задаче: {sum(map(len, reg.requirements.values()))}")
         if args.matrix:

@@ -5,9 +5,12 @@ This module stores progress only. It never touches disks, packages or
 credentials; a future backend calls it before and after each stage.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -67,7 +70,7 @@ class Journal:
         self.data = data
 
     @classmethod
-    def create(cls, path, stages, dry_run=False):
+    def create(cls, path, stages, dry_run=False, *, preview_digest=None):
         ordered = order(stages)
         data = {"schema_version": 1, "dry_run": bool(dry_run), "created_utc": _now(), "updated_utc": _now(),
                 "order": ordered, "stages": {name: {"description": stages[name].get("description", ""),
@@ -75,7 +78,9 @@ class Journal:
                                                     "status": "PENDING", "attempts": 0, "updated_utc": _now(),
                                                     "detail": {}} for name in ordered}}
         journal = cls(path, data)
-        journal.save()
+        if preview_digest is not None:
+            data["preview_sha256"] = preview_digest
+        journal.save(create=True)
         return journal
 
     @classmethod
@@ -87,13 +92,18 @@ class Journal:
             raise ValueError("Порядок этапов журнала рассогласован")
         return cls(Path(path), data)
 
-    def save(self):
+    def save(self, create=False):
         self.data["updated_utc"] = _now()
         with tempfile.NamedTemporaryFile(dir=self.path.parent, delete=False, suffix=".tmp") as handle:
             temporary = Path(handle.name)
         try:
             temporary.write_text(json.dumps(self.data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            os.replace(temporary, self.path)
+            if not create:
+                os.replace(temporary, self.path)
+            elif os.name == "nt":
+                temporary.rename(self.path)
+            else:
+                os.link(temporary, self.path)
         finally:
             temporary.unlink(missing_ok=True)
 
@@ -103,9 +113,10 @@ class Journal:
         if status not in STATUSES:
             raise ValueError(f"Неизвестный статус {status}")
         stage = self.data["stages"][name]
-        if status == "RUNNING":
-            if not all(self.data["stages"][dep]["status"] in FINISHED for dep in stage["depends"]):
+        if status in {"RUNNING", "DONE"}:
+            if not all(self.data["stages"][dep]["status"] == "DONE" for dep in stage["depends"]):
                 raise ValueError(f"Зависимости этапа {name} ещё не завершены")
+        if status == "RUNNING":
             stage["attempts"] += 1
         stage["status"] = status
         stage["detail"] = redact(detail or {})
@@ -149,6 +160,39 @@ class Journal:
         return "\n".join(lines)
 
 
+def verify_packages(journal, packages):
+    if not journal.data.get("preview_sha256") or journal.data.get("dry_run") is not True:
+        raise ValueError("Требуется журнал предпросмотра установки")
+    journal.rerun("signatures")
+    journal.set("signatures", "RUNNING")
+    verified = {}
+    try:
+        if not packages:
+            raise ValueError("Список пакетов пуст")
+        with tempfile.TemporaryDirectory() as work:
+            staged = Path(work) / "package"
+            signature = Path(work) / "package.sig"
+            for package in packages:
+                if package.name in verified or not package.is_file():
+                    raise ValueError("Повторяющееся имя пакета или отсутствующий файл")
+                source_sig = package.with_name(package.name + ".sig")
+                if not source_sig.is_file():
+                    raise ValueError(f"Отсутствует подпись для {package.name}")
+                shutil.copyfile(package, staged)
+                shutil.copyfile(source_sig, signature)
+                subprocess.run(["/usr/bin/pacman-key", "--verify", str(signature), str(staged)],
+                               check=True, timeout=120, stdin=subprocess.DEVNULL)
+                with staged.open("rb") as stream:
+                    digest = hashlib.file_digest(stream, "sha256").hexdigest()
+                with signature.open("rb") as stream:
+                    verified[package.name] = {"name": package.name, "sha256": digest,
+                                              "signature_sha256": hashlib.file_digest(stream, "sha256").hexdigest()}
+    except (OSError, ValueError, subprocess.SubprocessError):
+        journal.set("signatures", "FAILED")
+        raise
+    journal.set("signatures", "DONE", {"packages": list(verified.values())})
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Журнал прогресса этапов установщика (без выполнения операций)")
     commands = parser.add_subparsers(dest="action", required=True)
@@ -162,6 +206,9 @@ def main(argv=None):
     mark.add_argument("journal", type=Path)
     mark.add_argument("stage")
     mark.add_argument("status", choices=STATUSES)
+    verify = commands.add_parser("verify-packages")
+    verify.add_argument("journal", type=Path)
+    verify.add_argument("packages", type=Path, nargs="+")
     for action in ("rerun", "rollback"):
         command = commands.add_parser(action)
         command.add_argument("journal", type=Path)
@@ -179,8 +226,13 @@ def main(argv=None):
             print("\n".join(f"{name}  {'  '.join(journal.data['stages'][name]['depends']) or '—'}"
                             f"  {journal.data['stages'][name]['description']}" for name in journal.data["order"]))
         elif args.action == "set":
+            if journal.data.get("preview_sha256") and args.stage == "signatures" and args.status == "DONE":
+                raise ValueError("Используйте verify-packages для проверки подписей")
             journal.set(args.stage, args.status)
             print(f"{args.stage} -> {args.status}")
+        elif args.action == "verify-packages":
+            verify_packages(journal, args.packages)
+            print(f"Проверено пакетов: {len(args.packages)}")
         elif args.action == "rerun":
             print("Сброшены в PENDING: " + ", ".join(journal.rerun(args.stage)))
         elif args.action == "rollback":
@@ -190,7 +242,7 @@ def main(argv=None):
             print("\n".join(journal.next_stages()) or "Нет готовых этапов")
         elif args.action == "report":
             print(journal.report())
-    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as err:
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as err:
         parser.exit(1, f"Ошибка журнала: {err}\n")
     return 0
 

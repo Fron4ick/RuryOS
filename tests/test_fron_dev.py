@@ -27,6 +27,19 @@ class RegistryTests(unittest.TestCase):
         for rid, key, start, end, _ in self.reg.rows():
             self.assertIn(f"{rid}\t{key}\t{start}-{end}\t", out.getvalue())
 
+    def test_roadmap_matches_specification_and_registry(self):
+        requirements = [body for _, task, _, _, body in self.reg.rows() if task == "M00-T06"]
+        expected = [line for line in requirements if line.startswith("| M")]
+        roadmap = (ROOT / "ROADMAP.md").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(expected, [line for line in roadmap if line.startswith("| M")])
+        self.assertEqual(expected, [f"| {key} | {title} |" for key, title in self.reg.milestones.items()])
+        self.assertEqual(set(self.reg.milestones), {key[:3] for key in self.reg.tasks})
+
+    def test_independent_modules_can_advance_together(self):
+        self.reg.tasks["M01-T01"].update(status="READY", depends=[])
+        self.reg.tasks["M02-T01"].update(status="READY", depends=[])
+        self.assertTrue({"M01-T01", "M02-T01"}.issubset(self.reg.upcoming()))
+
     def test_missing_requirement(self):
         self.reg.requirements["M00-T01"].popitem()
         with self.assertRaisesRegex(ValueError, "Пропущен"):
@@ -105,6 +118,9 @@ class RegistryTests(unittest.TestCase):
             def handle_starttag(parser, tag, attrs):
                 if tag == "a":
                     path = dict(attrs)["href"]
+                    if path.startswith("#"):
+                        self.assertIn(f'id="{path[1:]}"', doc)
+                        return
                     self.assertTrue((ROOT / "development" / path).is_file(), path)
         self.reg.tasks["M00-T01"]["title"] = "<injected>"
         doc = dev.report(self.reg)
@@ -112,6 +128,38 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("&lt;injected&gt;", doc)
         self.assertNotIn("@@", doc)
         Links().feed(doc)
+
+    def test_dashboard_includes_every_session_newest_first(self):
+        doc = dev.report(self.reg)
+        sessions = sorted((ROOT / "development/sessions").glob("*.md"), reverse=True)
+        offsets = [doc.index(f'href="sessions/{path.name}"') for path in sessions]
+        self.assertEqual(offsets, sorted(offsets))
+        for path in sessions:
+            body = path.read_text(encoding="utf-8").strip().split("\n\n", 1)[1]
+            self.assertIn(html.escape(body.split("\n\n")[0]), doc)
+
+    def test_progress_counts_only_accepted_requirements(self):
+        for task in self.reg.tasks.values():
+            task["status"] = "VERIFIED"
+        key = "M02-T01"
+        self.reg.tasks[key]["status"] = "ACCEPTED"
+        n = len(self.reg.requirements[key])
+        total = sum(map(len, self.reg.requirements.values()))
+        self.assertIn(f"{n}/{total} ({n / total:.1%})", self.reg.progress())
+
+    def test_active_task_with_blocker_appears_in_issues(self):
+        self.reg.tasks["M02-T01"].update(status="IN_PROGRESS", blocker="Требуется Live ISO")
+        self.assertIn(("M02-T01", self.reg.tasks["M02-T01"]["title"], "IN_PROGRESS", "Требуется Live ISO"),
+                      dev.known_issues(self.reg.tasks))
+
+    def test_context_contains_latest_session_without_replaying_history(self):
+        sessions = sorted((ROOT / "development/sessions").glob("*.md"))
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            dev.main(["context"])
+        summary = output.getvalue()
+        self.assertIn(sessions[-1].name, summary)
+        self.assertIn("Текущая очередь", summary)
+        self.assertLess(len(summary), len((ROOT / "HANDOFF.md").read_text(encoding="utf-8")))
 
     def test_stale_spec(self):
         with patch.object(Path, "read_text", return_value="# Changed"):

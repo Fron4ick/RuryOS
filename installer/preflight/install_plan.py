@@ -1,7 +1,10 @@
 """Build a non-executable storage preview from a single Linux audit report."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
+
+from install_journal import Journal
 
 
 def checked_inventory(report):
@@ -152,11 +155,31 @@ def plan(report, mode, target, keep=None, space=None, layout=None, swap_gib=None
     return result
 
 
+def preview_journal(path, report, preview):
+    payload = json.dumps([report["sections"]["block_devices"], preview], sort_keys=True,
+                         separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    digest = hashlib.sha256(payload).hexdigest()
+    stages = {
+        "target": {"description": "Сверить цель и сохраняемые диски"},
+        "layout": {"description": "Проверить план разметки", "depends": ["target"]},
+        "signatures": {"description": "Проверить подписи пакетов"},
+        "review": {"description": "Завершить проверку плана", "depends": ["layout", "signatures"]},
+    }
+    try:
+        return Journal.create(path, stages, dry_run=True, preview_digest=digest)
+    except FileExistsError:
+        journal = Journal.load(path)
+        if journal.data.get("preview_sha256") != digest or journal.data.get("dry_run") is not True:
+            raise ValueError("Журнал относится к другому снимку или плану")
+        return journal
+
+
 def main():
     parser = argparse.ArgumentParser(description="Предпросмотр установки RuryOS по hardware-report.json")
     parser.add_argument("report", type=Path)
     parser.add_argument("mode", choices=["list", "clean", "dual", "second"])
     parser.add_argument("--target")
+    parser.add_argument("--journal", type=Path, help="Создать или сверить журнал предпросмотра")
     parser.add_argument("--keep")
     parser.add_argument("--space-gib", type=int)
     parser.add_argument("--swap-gib", type=int, help="Дисковый swap для гибернации; только после аппаратной проверки")
@@ -165,7 +188,7 @@ def main():
     try:
         report = json.loads(args.report.read_text(encoding="utf-8-sig"))
         if args.mode == "list":
-            if any(v is not None for v in (args.target, args.keep, args.space_gib, args.swap_gib, args.layout)):
+            if any(v is not None for v in (args.target, args.keep, args.space_gib, args.swap_gib, args.layout, args.journal)):
                 parser.error("list принимает только путь отчёта")
             rows, chains = checked_inventory(report)
             for ref, row in rows.items():
@@ -174,8 +197,10 @@ def main():
                           "children:", ", ".join(k for k in rows if k != ref and ref in chains[k]) or "—")
             return
         layout = json.loads(args.layout.read_text(encoding="utf-8-sig")) if args.layout else None
-        print(json.dumps(plan(report, args.mode, args.target, args.keep, args.space_gib, layout, args.swap_gib),
-                         ensure_ascii=False, indent=2))
+        preview = plan(report, args.mode, args.target, args.keep, args.space_gib, layout, args.swap_gib)
+        if args.journal:
+            preview_journal(args.journal, report, preview)
+        print(json.dumps(preview, ensure_ascii=False, indent=2))
     except (OSError, ValueError, TypeError, KeyError) as err:
         parser.exit(1, f"Невозможно построить план: {err}\n")
 
