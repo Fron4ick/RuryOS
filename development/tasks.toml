@@ -107,10 +107,12 @@ evidence = ["development/test-reports/2026-12-08-storage-layout.md"]
 [tasks.M03-T05]
 title = "Автономность"
 section = "4.5"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = ["M03-T02"]
+files = ["installer/preflight/install_journal.py", "installer/preflight/INSTALL-JOURNAL.md", "tests/test_install_journal.py"]
+evidence = ["development/test-reports/2026-12-08-install-journal.md"]
 
 [tasks.M04-T01]
 title = "Графическая подсистема"
