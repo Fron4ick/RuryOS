@@ -58,7 +58,7 @@ weight = 5
 dimension = "implementation"
 depends = []
 files = ["migration/windows/Export-FronHardware.ps1", "tests/test_windows_audit.ps1", "installer/preflight/linux_audit.py", "tests/test_linux_audit.py"]
-evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/test-reports/2026-12-08-linux-audit.md", "development/test-reports/2026-12-08-platform-probes.md", "development/test-reports/2026-12-08-display-storage-sleep.md", "development/test-reports/2026-12-08-migration-preview.md", "development/sessions/20261208-1848-EKT-18-windows-ps51.md", "development/sessions/20261208-1850-EKT-19-windows-host.md", "development/sessions/20261208-1939-EKT-21-windows-firmware.md", "development/sessions/20261209-0440-EKT-26-display-edid.md"]
+evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/test-reports/2026-12-08-linux-audit.md", "development/test-reports/2026-12-08-platform-probes.md", "development/test-reports/2026-12-08-display-storage-sleep.md", "development/test-reports/2026-12-08-migration-preview.md", "development/sessions/20261208-1848-EKT-18-windows-ps51.md", "development/sessions/20261208-1850-EKT-19-windows-host.md", "development/sessions/20261208-1939-EKT-21-windows-firmware.md", "development/sessions/20261209-0440-EKT-26-display-edid.md", "development/sessions/20261211-0330-EKT-32-live-vm-audit.md"]
 
 [tasks.M03-T01]
 title = "Архитектура операционной системы"

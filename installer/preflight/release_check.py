@@ -30,6 +30,8 @@ def verify_image(image, checksum):
 def package_report(lines):
     observed = {}
     for line in lines.splitlines():
+        if not line.strip():
+            continue
         name, version = line.split()
         if name in observed:
             raise ValueError(f"Повторяется пакет {name}")

@@ -1,4 +1,6 @@
-# Состояние RuryOS · 10 декабря 2026
+# Состояние RuryOS · 11 декабря 2026
+
+Сессия 32. Первый нативный аудит на живом CachyOS 261123 в UEFI-VM (VirtualBox 7.2.22). ISO верифицирован, манифест пакетов установщика сверен, исправлен парсер release_check (пустые строки). linux_audit.py отработал в Live: диски VM (sda/sdb 64G, оба свободны), CPU Ryzen 7 260, DRM, Secure Boot=False, сон s2idle. Протокол: development/sessions/20261211-0330-EKT-32-live-vm-audit.md.
 
 Сессия 31. Приняты M00-T19 (матрица трассируемости) и M00-T23 (визуализация процесса): §37.1 и §40 подтверждены. Добавлены углублённые тесты установщика (16 plan / 10 journal / 3 offline_kit). Протокол: development/sessions/20261210-2130-EKT-31-installer-deep-tests.md.
 
