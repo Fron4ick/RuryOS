@@ -108,6 +108,28 @@ class InstallPlanTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             install.plan(self.report, "second", "block-3", keep="block-1")
 
+    def test_second_requires_explicit_ssd_rotational(self):
+        del self.other["rotational"]
+        self.other["mounted"] = False
+        with self.assertRaises(ValueError):
+            install.plan(self.report, "second", "block-3", keep="block-1")
+
+    def test_second_result_fields(self):
+        plan = install.plan(self.report, "second", "block-3", keep="block-1")
+        self.assertEqual(plan["mode"], "second")
+        self.assertEqual(plan["stage"], "preview_only")
+        self.assertEqual(plan["preserved_disks"], ["block-1"])
+        self.assertEqual(plan["current_table"], "gpt")
+        self.assertEqual(plan["whole_disk_filesystem"], None)
+        self.assertEqual(plan["planned"], ["EFI", "LUKS2", "Btrfs", "Limine",
+                                           "linux-cachyos", "linux-cachyos-lts"])
+        self.assertIs(plan["requires_live_revalidation"], True)
+
+    def test_clean_rejects_geometry_flags(self):
+        for kwargs in ({"space": 8}, {"layout": {"partitiontable": {}}}):
+            with self.subTest(**kwargs), self.assertRaises(ValueError):
+                install.plan(self.report, "clean", "block-1", **kwargs)
+
     def test_dual_protects_partitions(self):
         last = dict(self.part, ref="block-4", start_sector=12*2097152)
         self.rows.append(last)

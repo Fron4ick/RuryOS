@@ -84,7 +84,7 @@ weight = 5
 dimension = "implementation"
 depends = ["M03-T02"]
 files = ["installer/preflight/install_plan.py", "installer/preflight/linux_audit.py", "tests/test_install_plan.py", "installer/preflight/INSTALL-PLAN.md"]
-evidence = ["development/test-reports/2026-12-08-plan-keys.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md"]
+evidence = ["development/test-reports/2026-12-08-plan-keys.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md"]
 
 [tasks.M02-T02]
 title = "Миграция с Windows"
@@ -104,7 +104,7 @@ weight = 5
 dimension = "implementation"
 depends = ["M03-T03"]
 files = ["installer/preflight/install_plan.py", "installer/preflight/INSTALL-PLAN.md", "tests/test_install_plan.py"]
-evidence = ["development/test-reports/2026-12-08-storage-layout.md"]
+evidence = ["development/test-reports/2026-12-08-storage-layout.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md"]
 
 [tasks.M03-T05]
 title = "Автономность"
@@ -114,7 +114,7 @@ weight = 5
 dimension = "implementation"
 depends = ["M03-T02"]
 files = ["installer/preflight/install_journal.py", "installer/preflight/INSTALL-JOURNAL.md", "tests/test_install_journal.py", "installer/preflight/install_plan.py", "tests/test_install_plan.py", "installer/preflight/offline_kit.py", "tests/test_offline_kit.py"]
-evidence = ["development/test-reports/2026-12-08-install-journal.md", "development/sessions/20261208-1628-EKT-15-preview-journal.md", "development/sessions/20261208-1633-EKT-16-package-signatures.md", "development/sessions/20261208-1636-EKT-17-offline-kit.md"]
+evidence = ["development/test-reports/2026-12-08-install-journal.md", "development/sessions/20261208-1628-EKT-15-preview-journal.md", "development/sessions/20261208-1633-EKT-16-package-signatures.md", "development/sessions/20261208-1636-EKT-17-offline-kit.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md"]
 
 [tasks.M04-T01]
 title = "Графическая подсистема"
@@ -690,12 +690,12 @@ evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.m
 [tasks.M00-T19]
 title = "Матрица трассируемости"
 section = "37.1"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 1
 dimension = "documentation"
 depends = []
 files = ["scripts/development/fron_dev.py", "scripts/development/dashboard.html.in", "tests/test_fron_dev.py"]
-evidence = ["development/test-reports/2026-12-08-traceability-matrix.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md"]
+evidence = ["development/test-reports/2026-12-08-traceability-matrix.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md"]
 
 [tasks.M00-T20]
 title = "Расчёт прогресса"
@@ -730,12 +730,12 @@ evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/ses
 [tasks.M00-T23]
 title = "Визуализация процесса разработки"
 section = "40"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 1
 dimension = "implementation"
 depends = []
 files = ["scripts/development/fron_dev.py", "tests/test_fron_dev.py", "scripts/development/dashboard.html.in"]
-evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md", "development/test-reports/2026-12-08-dashboard-issues-versions.md", "development/sessions/20261208-1929-EKT-20-dashboard.md", "development/sessions/20261208-1956-EKT-23-development-tools.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md"]
+evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md", "development/test-reports/2026-12-08-dashboard-issues-versions.md", "development/sessions/20261208-1929-EKT-20-dashboard.md", "development/sessions/20261208-1956-EKT-23-development-tools.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md"]
 
 [tasks.M00-T24]
 title = "Правила для нейроагентов"

@@ -138,6 +138,28 @@ class JournalTests(unittest.TestCase):
         report = subprocess.run(run + ["report", str(self.path)], check=True, capture_output=True, text=True)
         self.assertIn("Незавершённые:", report.stdout)
 
+    def test_verify_packages_requires_preview_journal(self):
+        book = journal.Journal.create(self.path, {"signatures": {}}, dry_run=False)
+        package = self.path.parent / "alpha.pkg.tar.zst"
+        package.write_bytes(b"fixture")
+        package.with_name(package.name + ".sig").write_bytes(b"sig")
+        with self.assertRaisesRegex(ValueError, "предпросмотр"):
+            journal.verify_packages(book, [package])
+        book2 = journal.Journal.create(self.path.parent / "dry.json", {"signatures": {}},
+                                       dry_run=True)
+        with self.assertRaisesRegex(ValueError, "предпросмотр"):
+            journal.verify_packages(book2, [package])
+
+    def test_cli_rollback_action(self):
+        book = journal.Journal.create(self.path, STAGES)
+        book.set("preflight", "DONE")
+        book.set("partition", "DONE")
+        run = [sys.executable, journal.__file__]
+        reply = subprocess.run(run + ["rollback", str(self.path), "partition"],
+                               check=True, capture_output=True, text=True)
+        self.assertIn("ROLLED_BACK", reply.stdout)
+        self.assertEqual(journal.Journal.load(self.path).data["stages"]["partition"]["status"], "ROLLED_BACK")
+
 
 if __name__ == "__main__":
     unittest.main()

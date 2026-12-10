@@ -1,5 +1,7 @@
 # Передача контекста · 2026-12-10
 
+Сессия 31. Приняты M00-T19 (матрица трассируемости) и M00-T23 (визуализация процесса): §37.1 и §40 подтверждены. Добавлены углублённые тесты установщика (16 plan / 10 journal / 3 offline_kit). Протокол: development/sessions/20261210-2130-EKT-31-installer-deep-tests.md. Прогресс: принято задач 5 (3 ранее + T19 + T23).
+
 Сессия 30. Проверены WSL и ключи на внешнем диске exFAT: экспорт Ubuntu 3.4 ГБ, verify, импорт в тестовый дистрибутив и запуск — работает; CMS seal на exFAT работает, restore защитно останавливается (нет ACL), restore на NTFS совпадает. WSL-архив и ZIP оставлены в D:\fron-external-probe\ для повторной проверки в CachyOS. Протокол: development/sessions/20261210-2100-EKT-30-wsl-keys-external.md.
 
 Сессия 29. Проверен перенос на внешний диск exFAT: документы, Git-репозиторий с исполняемым файлом, семейство связанных worktree — цепочка backup/verify/restore/compare прошла. Утилита миграции передаёт Git safe.directory. Протокол: development/sessions/20261210-1710-EKT-29-external-exfat.md.
