@@ -24,10 +24,12 @@ M18 = "Подготовка стабильного релиза"
 [tasks.M00-T01]
 title = "Концепция проекта"
 section = "1"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["SPECIFICATION.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M01-T01]
 title = "Обязательное предварительное исследование"
@@ -461,10 +463,12 @@ depends = []
 [tasks.M00-T02]
 title = "Структура репозитория"
 section = "21"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["README.md", "SPECIFICATION.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M15-T01]
 title = "Автоматические тесты"
@@ -510,10 +514,12 @@ depends = ["M18-T01"]
 [tasks.M00-T03]
 title = "Порядок выполнения работ"
 section = "26"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["ROADMAP.md", "development/tasks.toml", "scripts/development/fron_dev.py", "tests/test_fron_dev.py"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M14-T01]
 title = "Основные источники документации"
@@ -534,19 +540,22 @@ depends = []
 [tasks.M00-T04]
 title = "Основополагающий принцип"
 section = "29.1"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["AGENTS.md", "HANDOFF.md", "PROJECT_STATE.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T05]
 title = "Иерархия задач"
 section = "30.1"
-status = "IN_PROGRESS"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
-files = ["development/requirements.toml"]
+files = ["development/requirements.toml", "development/tasks.toml", "tests/test_fron_dev.py"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T06]
 title = "Основные этапы"
@@ -561,99 +570,122 @@ evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/ses
 [tasks.M00-T07]
 title = "Документация процесса разработки"
 section = "31"
-status = "IN_PROGRESS"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
-files = ["AGENTS.md"]
+files = ["AGENTS.md", "CONTRIBUTING.md", "SECURITY.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T08]
 title = "Назначение основных файлов"
 section = "31.1"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["AGENTS.md", "SPECIFICATION.md", "ROADMAP.md", "PROJECT_STATE.md", "HANDOFF.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "development/requirements.toml", "development/tasks.toml"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T09]
 title = "Обязательное ведение дневника"
 section = "32.1"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["development/sessions/20261208-0607-EKT-01-bootstrap.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T10]
 title = "Содержание записи"
 section = "32.2"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["development/sessions/20261210-0955-EKT-27-migration-readiness.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T11]
 title = "Управление состоянием задач"
 section = "33"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["development/tasks.toml", "scripts/development/fron_dev.py", "tests/test_fron_dev.py"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T12]
 title = "Управление ресурсами рабочей сессии"
 section = "34.1"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["AGENTS.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T13]
 title = "Распределение бюджета сессии"
 section = "34.2"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["AGENTS.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T14]
 title = "Контрольные точки"
 section = "34.3"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["AGENTS.md", "CONTRIBUTING.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T15]
 title = "Экономия контекста"
 section = "34.4"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["AGENTS.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T16]
 title = "Файл HANDOFF.md"
 section = "35.1"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["HANDOFF.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T17]
 title = "Начало новой сессии"
 section = "35.2"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["AGENTS.md", "HANDOFF.md", "PROJECT_STATE.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T18]
 title = "Документирование архитектурных решений"
 section = "36"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["development/decisions/0001-development-registry.md", "development/decisions/0004-storage-layout.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T19]
 title = "Матрица трассируемости"
@@ -678,10 +710,12 @@ evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md", "develo
 [tasks.M00-T21]
 title = "Правила работы с Git"
 section = "38"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = [".gitignore", ".gitattributes", "CONTRIBUTING.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T22]
 title = "Автоматизация управления разработкой"
@@ -706,23 +740,29 @@ evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md", "develo
 [tasks.M00-T24]
 title = "Правила для нейроагентов"
 section = "41"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["AGENTS.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T25]
 title = "Завершение рабочей сессии"
 section = "42"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["AGENTS.md", "CONTRIBUTING.md"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]
 
 [tasks.M00-T26]
 title = "Итоговое требование к организации проекта"
 section = "43"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 1
 dimension = "documentation"
 depends = []
+files = ["README.md", "HANDOFF.md", "PROJECT_STATE.md", "development/tasks.toml", "development/requirements.toml"]
+evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.md"]

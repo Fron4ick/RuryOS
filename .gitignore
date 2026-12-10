@@ -8,3 +8,16 @@ migration-preview.json
 *.qcow2
 *.vhdx
 .env
+
+# Приватный ключевой материал и незащищённые резервные копии (§38 ТЗ)
+*.pem
+*.key
+*.asc
+*.gpg
+*.pgp
+id_rsa
+id_ed25519
+*.backup.zip
+*.backup.tar.gz
+*.restore
+*~
