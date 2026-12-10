@@ -112,7 +112,14 @@ def snapshot(root):
             raise ValueError("Linked worktree, submodule or non-standalone Git repository; archive not created")
         def git(*args):
             env = {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_")}
-            return subprocess.run(["git", "--no-optional-locks", "-C", str(project), *args],
+            # Filesystems without ownership records (exFAT, FAT32) make Git report
+            # "dubious ownership" for every repository it opens. Announce each
+            # repository directory so a backup stored on an external disk works
+            # without manual global configuration.
+            safe = []
+            for candidate in (project, *project.parents):
+                safe.extend(["-c", f"safe.directory={candidate}"])
+            return subprocess.run(["git", "--no-optional-locks", "-C", str(project), *safe, *args],
                                   env=env, capture_output=True, timeout=60)
         settings = git("config", "--local", "--get-regexp", r"^(core\.worktree|include.*\.path|extensions\.partialclone|remote\..*\.promisor)$")
         if settings.returncode != 1:

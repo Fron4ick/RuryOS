@@ -195,6 +195,30 @@ class BackupTests(unittest.TestCase):
             migration.backup(self.src, self.archive)
         self.assertFalse(self.archive.exists())
 
+    def test_git_safe_directory_announced_for_external_fs(self):
+        # Migration to filesystems without ownership records (exFAT, FAT32)
+        # requires Git to trust each opened repository. The snapshot helper
+        # must pass -c safe.directory for the project and its parents.
+        self.repo()
+        captured = {}
+
+        def fake_run(command, env=None, capture_output=False, timeout=None):
+            captured.setdefault("commands", []).append(command)
+            if "ls-files" in command:
+                return subprocess.CompletedProcess(command, 0, stdout=b"")
+            return subprocess.CompletedProcess(command, 1)
+
+        with patch.object(migration.subprocess, "run", side_effect=fake_run):
+            migration.snapshot(self.src)
+        self.assertIn("commands", captured)
+        configs = [c for c in captured["commands"] if "config" in c]
+        self.assertTrue(configs)
+        command = configs[0]
+        self.assertEqual(command[0], "git")
+        self.assertIn("-c", command)
+        self.assertIn(f"safe.directory={self.src}", command)
+        self.assertIn("--no-optional-locks", command)
+
     def test_invalid_archive_names(self):
         for name in ("../escape", "/absolute", "C:/file", "dir:stream", "dir\\file", "CON.txt", "file."):
             with self.subTest(name=name), self.assertRaises(ValueError):
