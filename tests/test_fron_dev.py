@@ -1,6 +1,7 @@
 import contextlib
 import html.parser
 import io
+import json
 import sys
 import unittest
 from unittest.mock import patch
@@ -26,6 +27,34 @@ class RegistryTests(unittest.TestCase):
             dev.main(["coverage", "--matrix"])
         for rid, key, start, end, _ in self.reg.rows():
             self.assertIn(f"{rid}\t{key}\t{start}-{end}\t", out.getvalue())
+
+    def test_coverage_json_task_filter(self):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(dev.main(["coverage", "--task", "M02-T01", "--json"]), 0)
+        rows = json.loads(out.getvalue())
+        self.assertEqual(len(rows), len(self.reg.requirements["M02-T01"]))
+        self.assertTrue(all(row["task"] == "M02-T01" for row in rows))
+        self.assertIn("section", rows[0])
+        self.assertIn("start", rows[0])
+        self.assertIn("end", rows[0])
+
+    def test_coverage_json_full(self):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(dev.main(["coverage", "--json"]), 0)
+        rows = json.loads(out.getvalue())
+        total = sum(map(len, self.reg.requirements.values()))
+        self.assertEqual(len(rows), total)
+
+    def test_coverage_json_rejects_matrix_and_unknown_task(self):
+        for args in (["coverage", "--json", "--matrix"], ["coverage", "--json", "--task", "M99-T01"]):
+            with self.subTest(args=args):
+                with self.assertRaises(SystemExit):
+                    dev.main(args)
+        with self.assertRaises(SystemExit):
+            dev.main(["coverage", "--task", "M99-T01", "--matrix"])
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(dev.main(["coverage", "--task", "M01-T01", "--matrix"]), 0)
+        self.assertIn("R2-001\tM01-T01\t35-35\t", out.getvalue())
 
     def test_roadmap_matches_specification_and_registry(self):
         requirements = [body for _, task, _, _, body in self.reg.rows() if task == "M00-T06"]
@@ -101,6 +130,19 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("tests/test_release_check.py", doc)
         self.assertEqual(dev.automatic_tests(self.reg.tasks["M01-T01"]), ["tests/test_release_check.py"])
         self.assertEqual(dev.automatic_tests(self.reg.tasks["M00-T01"]), [])
+
+    def test_matrix_paths_are_links(self):
+        doc = dev.report(self.reg)
+        self.assertIn('<a href="../development/sessions/', doc)
+        self.assertIn('<a href="../tests/test_release_check.py">', doc)
+        self.assertIn('<a href="../installer/preflight/release_check.py">', doc)
+
+    def test_matrix_supports_filters(self):
+        doc = dev.report(self.reg)
+        self.assertIn('id="stage"', doc)
+        self.assertIn('id="status"', doc)
+        self.assertIn('id="reset"', doc)
+        self.assertIn('Сбросить', doc)
 
     def test_dashboard_lists_issues_and_versions(self):
         self.reg.tasks["M01-T01"].update(status="HARDWARE_PENDING", blocker="Нужен целевой ноутбук")

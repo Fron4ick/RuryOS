@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import html
+import json
 import platform
 import re
 import shutil
@@ -133,6 +134,11 @@ class Registry:
             for rid, (start, end) in entries.items():
                 yield rid, key, start, end, "\n".join(self.lines[start-1:end])
 
+    def matrix(self):
+        for rid, key, start, end, body in self.rows():
+            yield {"id": rid, "task": key, "section": self.tasks[key]["section"],
+                   "start": start, "end": end, "text": body}
+
     def summary(self):
         counts = Counter(t["status"] for t in self.tasks.values())
         return "\n".join([f"{len(self.milestones)} этапов, задач: {len(self.tasks)}",
@@ -190,6 +196,11 @@ def automatic_tests(task):
             if "tests" in Path(path).parts or Path(path).name.startswith("test_")]
 
 
+def link_paths(paths):
+    """Render registry-relative paths as links into the repository from development/."""
+    return ", ".join(f'<a href="../{html.escape(path)}">{html.escape(path)}</a>' for path in paths) if paths else ""
+
+
 def report(reg):
     esc = html.escape
 
@@ -214,9 +225,14 @@ def report(reg):
         sessions.append(f'<details><summary>{esc(title)}</summary>{paragraphs}'
                         f'<a href="sessions/{esc(path.name)}">Открыть протокол</a></details>')
 
-    def table(headers, rows):
+    def table(headers, rows, raw_columns=frozenset()):
         head = "".join(f"<th>{esc(h)}</th>" for h in headers)
-        body = "".join("<tr>" + "".join(f"<td>{esc(str(c))}</td>" for c in row) + "</tr>" for row in rows)
+        body = ""
+        for row in rows:
+            body += "<tr>"
+            for index, cell in enumerate(row):
+                body += f"<td>{cell if index in raw_columns else esc(str(cell))}</td>"
+            body += "</tr>"
         return f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
 
     board = []
@@ -235,11 +251,12 @@ def report(reg):
         "MATRIX": table(["ID", "Раздел", "Задача", "Строка", "Пункт ТЗ", "Компонент", "Файлы", "Тесты",
                          "Ручная проверка", "Статус", "Ограничение"],
                         ((rid, reg.tasks[k]["section"], k, start, body, reg.milestones[k[:3]],
-                          ", ".join(reg.tasks[k].get("files", [])),
-                          ", ".join(automatic_tests(reg.tasks[k])),
-                          ", ".join(reg.tasks[k].get("evidence", [])),
+                          link_paths(reg.tasks[k].get("files", [])),
+                          link_paths(automatic_tests(reg.tasks[k])),
+                          link_paths(reg.tasks[k].get("evidence", [])),
                           reg.tasks[k]["status"], reg.tasks[k].get("blocker", ""))
-                         for rid,k,start,end,body in reg.rows())),
+                         for rid,k,start,end,body in reg.rows()),
+                        raw_columns={6, 7, 8}),
         "ISSUES": table(["Задача", "Название", "Статус", "Ограничение"], known_issues(reg.tasks)),
         "VERSIONS": "".join(f"<li>{esc(entry)}</li>" for entry in changelog_entries(reg.root)),
     }
@@ -252,12 +269,18 @@ def main(argv=None):
     cli.add_argument("command", choices="status next roadmap tasks progress blockers context handoff validate coverage report doctor".split())
     cli.add_argument("--matrix", action="store_true", help="Вывести строки матрицы для coverage")
     cli.add_argument("--milestones", action="store_true", help="Показать вклад принятых задач по этапам для progress")
+    cli.add_argument("--json", action="store_true", help="Полная матрица coverage в JSON")
+    cli.add_argument("--task", metavar="ID", help="Ограничить coverage одной задачей")
     args = cli.parse_args(argv)
     cmd = args.command
     if args.milestones and cmd != "progress":
         cli.error("--milestones применяется с progress")
+    if args.json and (cmd != "coverage" or args.matrix):
+        cli.error("--json применяется к coverage отдельно от --matrix")
     if args.matrix and cmd != "coverage":
         cli.error("--matrix применяется с coverage")
+    if args.task is not None and cmd != "coverage":
+        cli.error("--task применяется к coverage")
     if cmd == "doctor":
         print(f"Python {platform.python_version()} · {platform.system()}")
         for tool in ("git", "cargo", "qemu-system-x86_64"):
@@ -300,10 +323,16 @@ def main(argv=None):
         for key, _, status, reason in known_issues(reg.tasks):
             print(key, status, reason)
     elif cmd == "coverage":
-        print(f"Пунктов исходного текста с привязкой к задаче: {sum(map(len, reg.requirements.values()))}")
-        if args.matrix:
-            for rid,key,start,end,body in reg.rows():
-                print(f"{rid}\t{key}\t{start}-{end}\t{body}")
+        if args.task is not None and args.task not in reg.tasks:
+            cli.error(f"Неизвестная задача: {args.task}")
+        rows = [r for r in reg.matrix() if args.task is None or r["task"] == args.task]
+        if args.json:
+            print(json.dumps(rows, ensure_ascii=True, indent=2))
+        else:
+            print(f"Пунктов исходного текста с привязкой к задаче: {len(rows)}")
+            if args.matrix:
+                for r in rows:
+                    print(f"{r['id']}\t{r['task']}\t{r['start']}-{r['end']}\t{r['text']}")
     elif cmd == "report":
         # Generate completely before replacing the previous report.
         import os

@@ -123,6 +123,34 @@ def batteries(sysfs):
     return rows
 
 
+def edid_properties(block):
+    """Read model-level fields from a checksum-valid EDID 1.3/1.4 base block."""
+    if (len(block) != 128 or block[:8] != bytes.fromhex("00 ff ff ff ff ff ff 00")
+            or block[18:20] not in (b"\x01\x03", b"\x01\x04") or sum(block) % 256):
+        return {}
+    code = int.from_bytes(block[8:10], "big")
+    letters = [(code >> shift) & 31 for shift in (10, 5, 0)]
+    fields = {"edid_version": f"1.{block[19]}", "product_code": block[10:12][::-1].hex()}
+    if not code & 0x8000 and all(1 <= letter <= 26 for letter in letters):
+        fields["manufacturer_id"] = "".join(chr(64 + letter) for letter in letters)
+    if block[21] and block[22]:
+        fields.update(width_cm=block[21], height_cm=block[22])
+
+    # The first detailed timing can describe the preferred progressive mode.
+    timing = block[54:72]
+    clock_hz = int.from_bytes(timing[:2], "little") * 10000
+    preferred = block[19] == 4 or bool(block[24] & 2)
+    if preferred and clock_hz and not (timing[17] & 0x80):
+        width = timing[2] | ((timing[4] >> 4) << 8)
+        height = timing[5] | ((timing[7] >> 4) << 8)
+        hblank = timing[3] | ((timing[4] & 15) << 8)
+        vblank = timing[6] | ((timing[7] & 15) << 8)
+        if min(width, height, hblank, vblank) > 0:
+            fields["preferred_resolution"] = f"{width}x{height}"
+            fields["preferred_refresh_hz"] = round(clock_hz / ((width + hblank) * (height + vblank)), 3)
+    return fields
+
+
 def drm_displays(sysfs):
     rows = []
     for path in sorted((sysfs / "class/drm").iterdir()):
@@ -130,8 +158,14 @@ def drm_displays(sysfs):
             continue
         modes = optional_text(path / "modes")
         resolutions = [line for line in (modes or "").splitlines() if re.fullmatch(r"\d+x\d+", line)]
-        rows.append({"connector": path.name, "connection": optional_text(path / "status"),
-                     "resolutions": list(dict.fromkeys(resolutions)) if modes else None})
+        row = {"connector": path.name, "connection": optional_text(path / "status"),
+               "resolutions": list(dict.fromkeys(resolutions)) if modes else None}
+        try:
+            with (path / "edid").open("rb") as stream:
+                row.update(edid_properties(stream.read(128)))
+        except OSError:
+            pass  # Connector status and DRM modes remain independently available.
+        rows.append(row)
     return rows
 
 
@@ -173,6 +207,14 @@ def cooling(sysfs):
     return rows
 
 
+def mount_state(points):
+    if not isinstance(points, list):
+        return None
+    if any(isinstance(point, str) and point for point in points):
+        return True
+    return False if all(point is None for point in points) else None
+
+
 def block_devices():
     fields = "NAME,MAJ:MIN,TYPE,SIZE,START,PTTYPE,FSTYPE,MODEL,TRAN,LOG-SEC,RO,RM,ROTA,MOUNTPOINTS"
     result = subprocess.run(["lsblk", "--json", "--tree", "--bytes", "--output", fields],
@@ -190,6 +232,7 @@ def block_devices():
             number = device["maj:min"]
             if not isinstance(number, str) or not re.fullmatch(r"\d+:\d+", number):
                 raise ValueError("invalid kernel device number")
+            mounted = mount_state(device.get("mountpoints"))
             if number not in records:
                 fs = device.get("fstype")
                 if fs is not None and not isinstance(fs, str):
@@ -207,9 +250,11 @@ def block_devices():
                     "logical_sector_bytes": device.get("log-sec"),
                     "read_only": device.get("ro"), "removable": device.get("rm"),
                     "rotational": device.get("rota"),
-                    "mounted": (any(device.get("mountpoints") or []) if "mountpoints" in device else None),
+                    "mounted": mounted,
                 }
             row = records[number]
+            if row["mounted"] != mounted:
+                row["mounted"] = True if True in (row["mounted"], mounted) else None
             if row["type"] == "disk" and "smart_result" not in row:
                 measurement = probe(lambda: disk_health(number))
                 row["smart_result"] = measurement["status"]
@@ -310,6 +355,12 @@ FIELD_TITLES.update(interface_id="ID интерфейса", monitor="Монит�
                     smart_passed="Самооценка SMART пройдена", critical_warning="Маска предупреждений NVMe",
                     temperature="Температура NVMe, °C", percentage_used="Использованный ресурс, %",
                     media_errors="Ошибки носителя", available_spare="Доступный резерв, %")
+
+
+FIELD_TITLES.update(edid_version="Версия EDID", manufacturer_id="Код производителя панели",
+                    product_code="Код модели панели", width_cm="Ширина по EDID, см",
+                    height_cm="Высота по EDID, см", preferred_resolution="Предпочтительное разрешение по EDID",
+                    preferred_refresh_hz="Предпочтительная частота по EDID, Гц")
 
 
 FIELD_TITLES.update(logical_sector_bytes="Логический сектор, байт", read_only="Только чтение",

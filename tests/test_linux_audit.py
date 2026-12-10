@@ -165,6 +165,88 @@ class LinuxAuditTests(unittest.TestCase):
         self.assertEqual(report["sections"]["wayland_displays"]["status"], "unavailable")
         self.assertIn("1280x800", audit.render(report))
 
+    def test_drm_reads_edid_without_breaking_modes(self):
+        self.fixture()
+        edid = self.valid_edid()
+        self.attr("sys/class/drm/card1-eDP-1/modes", "1920x1200\n1280x800")
+        self.attr("sys/class/drm/card1-eDP-1/status", "connected")
+        self.attr("sys/class/drm/card1-eDP-1/edid", edid)
+        report = self.collect()
+        row = report["sections"]["drm_displays"]["items"][0]
+        self.assertEqual(row["resolutions"], ["1920x1200", "1280x800"])
+        self.assertIn("preferred_resolution", row)
+        self.assertEqual(row["manufacturer_id"], "ABC")
+        self.assertEqual(row["width_cm"], 38)
+        render = audit.render(report)
+        self.assertIn("Версия EDID", render)
+        self.assertIn("Ширина по EDID, см", render)
+
+    def valid_edid(self):
+        edid = bytearray(128)
+        edid[0:8] = bytes.fromhex("00 ff ff ff ff ff ff 00")
+        # Manufacturer "ABC" = letters A=1, B=2, C=3 -> code = 1<<10 | 2<<5 | 3 = 0x443
+        code = (1 << 10) | (2 << 5) | 3
+        edid[9] = code & 0xFF
+        edid[8] = (code >> 8) & 0xFF
+        edid[10:12] = b"\x34\x12"  # product code 0x1234 little-endian
+        edid[18], edid[19] = 0x01, 0x04  # EDID 1.4
+        edid[21], edid[22] = 38, 24  # 38 cm x 24 cm
+        edid[24] = 0x02  # preferred timing in first detailed block
+        # First detailed timing: pixel clock 100 MHz, 1920x1200 with hblank 160, vblank 35
+        edid[54:56] = (100000 // 10000).to_bytes(2, "little")
+        edid[56] = 1920 & 0xFF
+        edid[57] = 1200 & 0xFF
+        edid[58] = 160 & 0xFF
+        edid[59] = ((1920 >> 8) & 0xF) << 4 | ((160 >> 8) & 0xF)
+        edid[60] = (1200 & 0xFF)
+        edid[61] = ((1200 >> 8) & 0xF) << 4 | ((35 >> 8) & 0xF)
+        edid[62] = 35 & 0xFF
+        edid[63] = ((1200 >> 8) & 0xF) << 4 | ((35 >> 8) & 0xF)
+        edid[64] = 0
+        edid[65] = 0
+        edid[66] = 0
+        edid[67] = 0
+        edid[68:70] = b"\x00\x00"
+        edid[70] = 0x1E
+        edid[71] = 0x0  # interlace/stereo flags
+        edid[127] = (-sum(edid[:127])) & 0xFF
+        return bytes(edid)
+
+    def test_edid_invalid_returns_empty(self):
+        for bad in (b"", b"\x00" * 128, bytes.fromhex("00 ff ff ff ff ff ff 00") + b"\x00" * 120,
+                    b"\x00\xff\xff\xff\xff\xff\xff\x00" + b"\x00" * 120):
+            with self.subTest(bad=bad):
+                self.assertEqual(audit.edid_properties(bad), {})
+
+    def test_drm_without_edid_file_still_works(self):
+        self.fixture()
+        self.attr("sys/class/drm/card1-eDP-1/modes", "1920x1200")
+        self.attr("sys/class/drm/card1-eDP-1/status", "connected")
+        report = self.collect()
+        row = report["sections"]["drm_displays"]["items"][0]
+        self.assertEqual(row["resolutions"], ["1920x1200"])
+        self.assertNotIn("manufacturer_id", row)
+        self.assertIn("1920x1200", audit.render(report))
+
+    def test_mount_state_treats_missing_as_unknown(self):
+        self.assertEqual(audit.mount_state([]), False)
+        self.assertEqual(audit.mount_state(["/home"]), True)
+        self.assertEqual(audit.mount_state([None]), False)
+        self.assertEqual(audit.mount_state([None, "/var"]), True)
+        self.assertIsNone(audit.mount_state(None))
+        self.assertIsNone(audit.mount_state("not-a-list"))
+
+    def test_aggregated_mount_remembers_busy_device(self):
+        self.fixture()
+        busy = {"maj:min": "8:0", "type": "disk", "size": 64, "mountpoints": ["/home"]}
+        free = {"maj:min": "8:0", "type": "disk", "size": 64, "mountpoints": [None]}
+        blocks = {"blockdevices": [busy, free]}
+        with patch.object(audit.subprocess, "run",
+                         return_value=subprocess.CompletedProcess([], 0, json.dumps(blocks).encode())):
+            rows = audit.block_devices()
+        self.assertEqual(len(rows), 1)
+        self.assertIs(rows[0]["mounted"], True)
+
     def test_wayland_current_mode_and_disabled_output(self):
         modes = [{"current": False, "preferred": True, "width": 1920, "height": 1200, "refresh": 165},
                  {"current": True, "width": 1920, "height": 1200, "refresh": 59.94}]

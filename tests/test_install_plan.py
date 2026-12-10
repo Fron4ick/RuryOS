@@ -87,6 +87,27 @@ class InstallPlanTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 install.plan(self.report, "second", "block-3", keep=keep)
 
+    def test_second_requires_unmounted_target(self):
+        self.other["mounted"] = True
+        with self.assertRaises(ValueError):
+            install.plan(self.report, "second", "block-3", keep="block-1")
+
+    def test_second_accepts_explicit_mountpoint_absence(self):
+        self.other["mounted"] = False
+        plan = install.plan(self.report, "second", "block-3", keep="block-1")
+        self.assertEqual(plan["preserved_disks"], ["block-1"])
+        self.assertEqual(plan["target"], "block-3")
+
+    def test_second_rejects_missing_mountpoint_info(self):
+        del self.other["mounted"]
+        with self.assertRaises(ValueError):
+            install.plan(self.report, "second", "block-3", keep="block-1")
+
+    def test_second_rejects_unexpected_mount_info(self):
+        self.other["mounted"] = None
+        with self.assertRaises(ValueError):
+            install.plan(self.report, "second", "block-3", keep="block-1")
+
     def test_dual_protects_partitions(self):
         last = dict(self.part, ref="block-4", start_sector=12*2097152)
         self.rows.append(last)

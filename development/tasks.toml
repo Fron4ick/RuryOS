@@ -56,7 +56,7 @@ weight = 5
 dimension = "implementation"
 depends = []
 files = ["migration/windows/Export-FronHardware.ps1", "tests/test_windows_audit.ps1", "installer/preflight/linux_audit.py", "tests/test_linux_audit.py"]
-evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/test-reports/2026-12-08-linux-audit.md", "development/test-reports/2026-12-08-platform-probes.md", "development/test-reports/2026-12-08-display-storage-sleep.md", "development/test-reports/2026-12-08-migration-preview.md", "development/sessions/20261208-1848-EKT-18-windows-ps51.md", "development/sessions/20261208-1850-EKT-19-windows-host.md", "development/sessions/20261208-1939-EKT-21-windows-firmware.md"]
+evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/test-reports/2026-12-08-linux-audit.md", "development/test-reports/2026-12-08-platform-probes.md", "development/test-reports/2026-12-08-display-storage-sleep.md", "development/test-reports/2026-12-08-migration-preview.md", "development/sessions/20261208-1848-EKT-18-windows-ps51.md", "development/sessions/20261208-1850-EKT-19-windows-host.md", "development/sessions/20261208-1939-EKT-21-windows-firmware.md", "development/sessions/20261209-0440-EKT-26-display-edid.md"]
 
 [tasks.M03-T01]
 title = "Архитектура операционной системы"
@@ -82,7 +82,7 @@ weight = 5
 dimension = "implementation"
 depends = ["M03-T02"]
 files = ["installer/preflight/install_plan.py", "installer/preflight/linux_audit.py", "tests/test_install_plan.py", "installer/preflight/INSTALL-PLAN.md"]
-evidence = ["development/test-reports/2026-12-08-plan-keys.md"]
+evidence = ["development/test-reports/2026-12-08-plan-keys.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md"]
 
 [tasks.M02-T02]
 title = "Миграция с Windows"
@@ -91,8 +91,8 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = ["M02-T01"]
-files = ["migration/windows/plan_migration.py", "tests/test_migration_plan.py", "migration/windows/migration_backup.py", "tests/test_migration_backup.py", "migration/windows/export_profiles.py", "tests/test_profile_export.py", "migration/windows/wsl_backup.py", "tests/test_wsl_backup.py", "migration/windows/PROFILE-MIGRATION.md", "migration/windows/key_transfer.py", "migration/windows/KEY-TRANSFER.md", "tests/test_key_transfer.py", "migration/windows/check_bookmarks.py"]
-evidence = ["development/test-reports/2026-12-08-migration-preview.md", "development/test-reports/2026-12-08-restore.md", "development/test-reports/2026-12-08-profiles-wsl.md", "development/test-reports/2026-12-08-plan-keys.md", "development/test-reports/2026-12-08-release-wsl.md", "development/test-reports/2026-12-08-bookmarks-progress.md", "development/sessions/20261209-0430-EKT-24-worktree-migration.md"]
+files = ["migration/windows/plan_migration.py", "tests/test_migration_plan.py", "migration/windows/migration_backup.py", "tests/test_migration_backup.py", "migration/windows/export_profiles.py", "tests/test_profile_export.py", "migration/windows/wsl_backup.py", "tests/test_wsl_backup.py", "migration/windows/PROFILE-MIGRATION.md", "migration/windows/key_transfer.py", "migration/windows/KEY-TRANSFER.md", "tests/test_key_transfer.py", "migration/windows/check_bookmarks.py", "tests/worktree_transfer_probe.py"]
+evidence = ["development/test-reports/2026-12-08-migration-preview.md", "development/test-reports/2026-12-08-restore.md", "development/test-reports/2026-12-08-profiles-wsl.md", "development/test-reports/2026-12-08-plan-keys.md", "development/test-reports/2026-12-08-release-wsl.md", "development/test-reports/2026-12-08-bookmarks-progress.md", "development/sessions/20261209-0430-EKT-24-worktree-migration.md", "development/sessions/20261209-0435-EKT-25-transfer-probe.md"]
 
 [tasks.M03-T04]
 title = "Разметка накопителя"
@@ -663,7 +663,7 @@ weight = 1
 dimension = "documentation"
 depends = []
 files = ["scripts/development/fron_dev.py", "scripts/development/dashboard.html.in", "tests/test_fron_dev.py"]
-evidence = ["development/test-reports/2026-12-08-traceability-matrix.md"]
+evidence = ["development/test-reports/2026-12-08-traceability-matrix.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md"]
 
 [tasks.M00-T20]
 title = "Расчёт прогресса"
@@ -701,7 +701,7 @@ weight = 1
 dimension = "implementation"
 depends = []
 files = ["scripts/development/fron_dev.py", "tests/test_fron_dev.py", "scripts/development/dashboard.html.in"]
-evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md", "development/test-reports/2026-12-08-dashboard-issues-versions.md", "development/sessions/20261208-1929-EKT-20-dashboard.md", "development/sessions/20261208-1956-EKT-23-development-tools.md"]
+evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md", "development/test-reports/2026-12-08-dashboard-issues-versions.md", "development/sessions/20261208-1929-EKT-20-dashboard.md", "development/sessions/20261208-1956-EKT-23-development-tools.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md"]
 
 [tasks.M00-T24]
 title = "Правила для нейроагентов"
