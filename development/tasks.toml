@@ -94,7 +94,7 @@ weight = 5
 dimension = "implementation"
 depends = ["M02-T01"]
 files = ["migration/windows/plan_migration.py", "tests/test_migration_plan.py", "migration/windows/migration_backup.py", "tests/test_migration_backup.py", "migration/windows/export_profiles.py", "tests/test_profile_export.py", "migration/windows/wsl_backup.py", "tests/test_wsl_backup.py", "migration/windows/PROFILE-MIGRATION.md", "migration/windows/key_transfer.py", "migration/windows/KEY-TRANSFER.md", "tests/test_key_transfer.py", "migration/windows/check_bookmarks.py", "tests/worktree_transfer_probe.py"]
-evidence = ["development/test-reports/2026-12-08-migration-preview.md", "development/test-reports/2026-12-08-restore.md", "development/test-reports/2026-12-08-profiles-wsl.md", "development/test-reports/2026-12-08-plan-keys.md", "development/test-reports/2026-12-08-release-wsl.md", "development/test-reports/2026-12-08-bookmarks-progress.md", "development/sessions/20261209-0430-EKT-24-worktree-migration.md", "development/sessions/20261209-0435-EKT-25-transfer-probe.md", "development/sessions/20261210-1710-EKT-29-external-exfat.md"]
+evidence = ["development/test-reports/2026-12-08-migration-preview.md", "development/test-reports/2026-12-08-restore.md", "development/test-reports/2026-12-08-profiles-wsl.md", "development/test-reports/2026-12-08-plan-keys.md", "development/test-reports/2026-12-08-release-wsl.md", "development/test-reports/2026-12-08-bookmarks-progress.md", "development/sessions/20261209-0430-EKT-24-worktree-migration.md", "development/sessions/20261209-0435-EKT-25-transfer-probe.md", "development/sessions/20261210-1710-EKT-29-external-exfat.md", "development/sessions/20261210-2100-EKT-30-wsl-keys-external.md"]
 
 [tasks.M03-T04]
 title = "Разметка накопителя"

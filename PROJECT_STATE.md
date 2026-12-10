@@ -1,5 +1,7 @@
 # Состояние RuryOS · 10 декабря 2026
 
+Сессия 30. Проверены WSL и ключи на внешнем диске exFAT: экспорт Ubuntu 3.4 ГБ, verify, импорт в тестовый дистрибутив и запуск — работает; CMS seal на exFAT работает, restore защитно останавливается (нет ACL), restore на NTFS совпадает. Ограничение документировано в KEY-TRANSFER.md. Протокол: development/sessions/20261210-2100-EKT-30-wsl-keys-external.md.
+
 Сессия 29. Проверен перенос на внешний диск exFAT: документы, Git-репозиторий с исполняемым файлом, семейство связанных worktree — цепочка backup/verify/restore/compare прошла. Утилита миграции передаёт Git safe.directory, ручная настройка для резервного копирования на exFAT не нужна. Протокол: development/sessions/20261210-1710-EKT-29-external-exfat.md.
 
 Сессия 28. Проверены и зафиксированы как VERIFIED организационные задачи M00-T01…T05, T07…T18, T21, T24…T26. В README добавлен раздел «Структура репозитория», .gitignore дополнен ключами и резервными копиями. Протокол: development/sessions/20261210-1600-EKT-28-organization-acceptance.md.
