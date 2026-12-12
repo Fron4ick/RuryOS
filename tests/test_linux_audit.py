@@ -14,7 +14,8 @@ import linux_audit as audit
 
 class LinuxAuditTests(unittest.TestCase):
     def setUp(self):
-        display_env = patch.dict(audit.os.environ, WAYLAND_DISPLAY="")
+        # Restoring os.environ in place on Windows can drop empty Git values.
+        display_env = patch.object(audit.os, "environ", {**audit.os.environ, "WAYLAND_DISPLAY": ""})
         display_env.start()
         self.addCleanup(display_env.stop)
         temp = tempfile.TemporaryDirectory()
