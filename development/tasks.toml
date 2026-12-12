@@ -58,23 +58,27 @@ weight = 5
 dimension = "implementation"
 depends = []
 files = ["migration/windows/Export-FronHardware.ps1", "tests/test_windows_audit.ps1", "installer/preflight/linux_audit.py", "tests/test_linux_audit.py"]
-evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/test-reports/2026-12-08-linux-audit.md", "development/test-reports/2026-12-08-platform-probes.md", "development/test-reports/2026-12-08-display-storage-sleep.md", "development/test-reports/2026-12-08-migration-preview.md", "development/sessions/20261208-1848-EKT-18-windows-ps51.md", "development/sessions/20261208-1850-EKT-19-windows-host.md", "development/sessions/20261208-1939-EKT-21-windows-firmware.md", "development/sessions/20261209-0440-EKT-26-display-edid.md", "development/sessions/20261211-0330-EKT-32-live-vm-audit.md", "development/sessions/20261212-2144-EKT-33-readiness.md"]
+evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/test-reports/2026-12-08-linux-audit.md", "development/test-reports/2026-12-08-platform-probes.md", "development/test-reports/2026-12-08-display-storage-sleep.md", "development/test-reports/2026-12-08-migration-preview.md", "development/sessions/20261208-1848-EKT-18-windows-ps51.md", "development/sessions/20261208-1850-EKT-19-windows-host.md", "development/sessions/20261208-1939-EKT-21-windows-firmware.md", "development/sessions/20261209-0440-EKT-26-display-edid.md", "development/sessions/20261211-0330-EKT-32-live-vm-audit.md", "development/sessions/20261212-2144-EKT-33-readiness.md", "development/sessions/20261212-2236-EKT-34-virtualbox.md"]
 
 [tasks.M03-T01]
 title = "Архитектура операционной системы"
 section = "3"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
+files = ["installer/preflight/check_target.py", "tests/test_check_target.py", "installer/preflight/vm_packages.py"]
+evidence = ["development/sessions/20261212-2236-EKT-34-virtualbox.md"]
 
 [tasks.M03-T02]
 title = "Основные требования"
 section = "4.1"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = ["M03-T01"]
+files = ["installer/preflight/vm_profile.py", "tests/test_vm_profile.py", "installer/virtualbox/README.md", "installer/virtualbox/pacstrap-0.13.1.sh", "development/decisions/0005-virtualbox-profile.md"]
+evidence = ["development/sessions/20261212-2236-EKT-34-virtualbox.md"]
 
 [tasks.M03-T03]
 title = "Режимы установки"
@@ -84,7 +88,7 @@ weight = 5
 dimension = "implementation"
 depends = ["M03-T02"]
 files = ["installer/preflight/install_plan.py", "installer/preflight/linux_audit.py", "tests/test_install_plan.py", "installer/preflight/INSTALL-PLAN.md"]
-evidence = ["development/test-reports/2026-12-08-plan-keys.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md"]
+evidence = ["development/test-reports/2026-12-08-plan-keys.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261212-2236-EKT-34-virtualbox.md"]
 
 [tasks.M02-T02]
 title = "Миграция с Windows"
@@ -104,7 +108,7 @@ weight = 5
 dimension = "implementation"
 depends = ["M03-T03"]
 files = ["installer/preflight/install_plan.py", "installer/preflight/INSTALL-PLAN.md", "tests/test_install_plan.py"]
-evidence = ["development/test-reports/2026-12-08-storage-layout.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md"]
+evidence = ["development/test-reports/2026-12-08-storage-layout.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261212-2236-EKT-34-virtualbox.md"]
 
 [tasks.M03-T05]
 title = "Автономность"
@@ -439,10 +443,12 @@ depends = []
 [tasks.M05-T01]
 title = "Надёжность и восстановление"
 section = "18"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
+files = ["installer/virtualbox/README.md"]
+evidence = ["development/sessions/20261212-2236-EKT-34-virtualbox.md"]
 
 [tasks.M05-T02]
 title = "Обновления и обслуживание"

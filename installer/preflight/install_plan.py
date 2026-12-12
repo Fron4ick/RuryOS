@@ -96,7 +96,7 @@ def storage_layout(capacity_bytes, swap_gib=None):
     return {
         "bootloader": "limine",
         "fs_name": "btrfs",
-        "mount_opts": "compress=zstd,noatime",
+        "mount_opts": "compress=zstd:3,noatime",
         "partitions": partitions,
         "subvolumes": [
             {"subvolume": "/@", "mountpoint": "/"},

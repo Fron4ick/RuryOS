@@ -238,6 +238,8 @@ def block_devices():
                 if fs is not None and not isinstance(fs, str):
                     raise ValueError("invalid filesystem signature")
                 kind = device["type"]
+                if kind == "disk" and re.fullmatch(r"(?:/dev/)?zram[0-9]+", device.get("name") or ""):
+                    kind = "zram"
                 records[number] = {
                     "ref": f"block-{len(records) + 1}", "parents": [], "type": kind,
                     "size_bytes": int(device["size"]),

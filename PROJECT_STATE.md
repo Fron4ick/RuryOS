@@ -1,5 +1,7 @@
 # Состояние RuryOS · 12 декабря 2026
 
+Сессия 34 · [Установка в VirtualBox](development/sessions/20261212-2236-EKT-34-virtualbox.md). На second.vdi без ISO загружены оба ядра. Основное ядро 7.3.7-2, COSMIC Wayland, Ghostty и Fish проверены. Zed использует программную графику. Два снимка Snapper, восстановление не проверено. Установщик требует дополнительных шагов для пакетов, прав и Snapper. Физическая приёмка HARDWARE_PENDING.
+
 Сессия 33 · M02-T01 / M02-T02. [Сверка ТЗ и порядок запуска](development/sessions/20261212-2144-EKT-33-readiness.md). На Windows доступны 14/16 разделов аудита. BitLocker и Secure Boot неизвестны. Четыре тестовых ZIP проверены, чтение TAR на Seagate задерживается. Единственную копию на D: не хранить. Исправлена изоляция тестов Wayland, 103 теста прошли, два пропущены. Приёмка без изменений.
 
 Сессия 32. Первый нативный аудит на живом CachyOS 261123 в UEFI-VM (VirtualBox 7.2.22). ISO верифицирован, манифест пакетов установщика сверен, исправлен парсер release_check (пустые строки). linux_audit.py отработал в Live: диски VM (sda/sdb 64G, оба свободны), CPU Ryzen 7 260, DRM, Secure Boot=False, сон s2idle. Протокол: development/sessions/20261211-0330-EKT-32-live-vm-audit.md.
