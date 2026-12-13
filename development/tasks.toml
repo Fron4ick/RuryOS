@@ -449,8 +449,8 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["installer/virtualbox/README.md", "installer/virtualbox/RECOVERY.md", "installer/virtualbox/check_recovery.py", "tests/test_recovery.py"]
-evidence = ["development/sessions/20261212-2236-EKT-34-virtualbox.md", "development/sessions/20261213-2137-EKT-36-recovery.md"]
+files = ["installer/virtualbox/README.md", "installer/virtualbox/RECOVERY.md", "installer/virtualbox/check_recovery.py", "tests/test_recovery.py", "installer/virtualbox/restic_drill.py", "tests/test_restic_drill.py"]
+evidence = ["development/sessions/20261212-2236-EKT-34-virtualbox.md", "development/sessions/20261213-2137-EKT-36-recovery.md", "development/sessions/20261213-2158-EKT-37-restic.md"]
 
 [tasks.M05-T02]
 title = "Обновления и обслуживание"
