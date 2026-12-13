@@ -16,6 +16,14 @@ class RegistryTests(unittest.TestCase):
     def setUp(self):
         self.reg = dev.Registry(ROOT)
 
+    def test_status_cards_do_not_inflate_acceptance(self):
+        for task in self.reg.tasks.values():
+            task["status"] = "VERIFIED"
+        page = dev.report(self.reg)
+        self.assertIn(f"<strong>{len(self.reg.tasks)}</strong>Проверено, ждёт приёмки", page)
+        self.assertIn("(0.0%)", self.reg.progress().splitlines()[0])
+        self.assertNotIn("@@VMRESULT@@", page)
+
     def test_commands(self):
         for command in "status next roadmap tasks progress blockers context handoff validate coverage doctor".split():
             with self.subTest(command=command), contextlib.redirect_stdout(io.StringIO()) as out:

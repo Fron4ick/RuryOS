@@ -217,10 +217,18 @@ def report(reg):
         return "".join(f'<li><a href="{esc(folder)}/{esc(p.name)}">{esc(p.stem)}</a></li>' for p in paths)
 
     sessions = []
+    vm_result = ""
     for path in sorted((reg.root / "development/sessions").glob("*.md"), reverse=True):
         content = path.read_text(encoding="utf-8").strip().split("\n\n", 1)
         title = content[0].lstrip("# ").strip()
         body = content[1] if len(content) > 1 else ""
+        # Show only an explicitly dated observation from the most recent VM protocol.
+        if not vm_result:
+            excerpt = re.search(r"^## Проверено в VirtualBox\n\n([^\n]+)", body, re.M)
+            if excerpt:
+                vm_result = (f'<article class="vm"><h2>Проверено в VirtualBox</h2>'
+                             f'<p>{esc(excerpt[1])}</p>'
+                             f'<a href="sessions/{esc(path.name)}">{esc(title)}</a></article>')
         paragraphs = "".join(f"<p>{esc(part)}</p>" for part in body.split("\n\n"))
         sessions.append(f'<details><summary>{esc(title)}</summary>{paragraphs}'
                         f'<a href="sessions/{esc(path.name)}">Открыть протокол</a></details>')
@@ -239,7 +247,19 @@ def report(reg):
     for status in sorted({t["status"] for t in reg.tasks.values()}):
         cards = "".join(f"<li>{esc(k)} · {esc(t['title'])}</li>" for k,t in reg.tasks.items() if t["status"] == status)
         board.append(f"<details open><summary>{esc(status)} · {sum(t['status'] == status for t in reg.tasks.values())}</summary><ul>{cards}</ul></details>")
+    counts = Counter(t["status"] for t in reg.tasks.values())
+    status_labels = {
+        "ACCEPTED": "Принято", "VERIFIED": "Проверено, ждёт приёмки",
+        "IN_PROGRESS": "В работе", "HARDWARE_PENDING": "Ждёт оборудования",
+        "BACKLOG": "В плане", "READY": "Готово к работе", "BLOCKED": "Заблокировано",
+        "IMPLEMENTED": "Реализовано", "TESTING": "Тестируется", "NEEDS_REWORK": "На доработке",
+        "DEFERRED": "Отложено",
+    }
+    status_cards = "".join(
+        f'<a href="#tasks"><strong>{counts[k]}</strong>{esc(label)}</a>'
+        for k, label in status_labels.items() if counts[k])
     parts = {
+        "VMRESULT": vm_result, "STATUSCARDS": status_cards,
         "PROGRESS": esc(reg.progress()), "NEXT": esc(show_tasks(reg, reg.upcoming())),
         "BOARD": "".join(board), "SESSIONS": "".join(sessions), "SESSIONCOUNT": str(len(sessions)),
         "TASKCOUNT": str(len(reg.tasks)), "STAGECOUNT": str(len(reg.milestones)), "DECISIONS": links("decisions"),

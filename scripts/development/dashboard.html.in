@@ -9,13 +9,21 @@
 .board details{border:1px solid var(--line);background:var(--bg);border-radius:.65rem;padding:.35rem .75rem}
 .board ul{padding:0;list-style:none;max-height:28rem;overflow:auto}
 .board li{background:var(--panel);border-radius:.4rem;margin:.45rem 0;padding:.5rem}
+.status-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.75rem;margin:1rem 0}
+.status-counts a{display:block;background:var(--bg);border-radius:.6rem;color:var(--ink);padding:.8rem;text-decoration:none}
+.status-counts a:hover{text-decoration:underline}
+.status-counts strong{display:block;color:var(--accent);font-size:1.6rem}
+.vm{border-inline-start:.35rem solid var(--accent);overflow-wrap:anywhere}
 </style></head><body>
 <aside><div class="brand"><span class="symbol" aria-hidden="true">R</span>RuryOS</div>
 <nav aria-label="Разделы"><a href="#overview">Обзор</a><a href="#sessions">Журнал сессий</a><a href="#roadmap">Дорожная карта</a><a href="#tasks">Задачи</a><a href="#issues">Ограничения</a><a href="#materials">Материалы</a><a href="#matrix">Требования</a></nav>
 <label>Тема <select id="theme"><option value="light dark">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></aside>
 <main><header id="overview"><small>Разработка RuryOS / ТЗ 1.1</small><h1>Обзор проекта</h1></header>
 <div class="stats"><div class="card"><strong>@@STAGECOUNT@@</strong>Этапов</div><div class="card"><strong>@@TASKCOUNT@@</strong>Задач</div><div class="card"><strong>@@SESSIONCOUNT@@</strong>Сессий</div></div>
-<div class="pair"><article><h2>Приёмка</h2><pre>@@PROGRESS@@</pre></article><article><h2>Очередь работ</h2><pre>@@NEXT@@</pre></article></div>
+<article><h2>Состояние задач</h2><div class="status-counts">@@STATUSCARDS@@</div>
+<p>Каждая задача попадает в одну группу. По §37.2 в общий процент входит только вес принятых задач (ACCEPTED). Проверенные задачи (VERIFIED) учитываются после приёмки. Вес зависит от сложности и значимости работы.</p></article>
+@@VMRESULT@@
+<div class="pair"><article><h2>Приёмка по весу задач</h2><pre>@@PROGRESS@@</pre></article><article><h2>Очередь работ</h2><pre>@@NEXT@@</pre></article></div>
 <article id="sessions"><h2>Журнал сессий</h2>@@SESSIONS@@</article>
 <article id="roadmap"><h2>Дорожная карта</h2><div class="scroll">@@ROADMAP@@</div></article>
 <article id="tasks"><h2>Доска задач</h2><div class="board">@@BOARD@@</div><h3>Зависимости и блокировки</h3><details><summary>Дерево зависимостей</summary><ul>@@GRAPH@@</ul></details><div class="scroll">@@TASKS@@</div></article>

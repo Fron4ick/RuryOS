@@ -117,8 +117,8 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = ["M03-T02"]
-files = ["installer/preflight/install_journal.py", "installer/preflight/INSTALL-JOURNAL.md", "tests/test_install_journal.py", "installer/preflight/install_plan.py", "tests/test_install_plan.py", "installer/preflight/offline_kit.py", "tests/test_offline_kit.py"]
-evidence = ["development/test-reports/2026-12-08-install-journal.md", "development/sessions/20261208-1628-EKT-15-preview-journal.md", "development/sessions/20261208-1633-EKT-16-package-signatures.md", "development/sessions/20261208-1636-EKT-17-offline-kit.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md"]
+files = ["installer/preflight/install_journal.py", "installer/preflight/INSTALL-JOURNAL.md", "tests/test_install_journal.py", "installer/preflight/install_plan.py", "tests/test_install_plan.py", "installer/preflight/offline_kit.py", "tests/test_offline_kit.py", "installer/workstation/workstation.py", "tests/test_workstation.py"]
+evidence = ["development/test-reports/2026-12-08-install-journal.md", "development/sessions/20261208-1628-EKT-15-preview-journal.md", "development/sessions/20261208-1633-EKT-16-package-signatures.md", "development/sessions/20261208-1636-EKT-17-offline-kit.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261213-2122-EKT-35-workstation.md"]
 
 [tasks.M04-T01]
 title = "Графическая подсистема"
@@ -187,10 +187,12 @@ depends = []
 [tasks.M07-T05]
 title = "Обязательный комплект пользовательских приложений"
 section = "9"
-status = "BACKLOG"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/workstation/workstation.py", "installer/workstation/workstation.toml", "installer/workstation/smoke.py", "installer/workstation/README.md", "tests/test_workstation.py", "development/decisions/0006-workstation-profile.md"]
+evidence = ["development/sessions/20261213-2122-EKT-35-workstation.md", "development/test-reports/2026-12-13-workstation.md"]
 
 [tasks.M10-T01]
 title = "Мультимедийная система и конфигурация mpv"
@@ -461,10 +463,12 @@ depends = []
 [tasks.M11-T01]
 title = "Конфигурация и воспроизводимость"
 section = "20"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
+files = ["installer/workstation/workstation.toml", "installer/workstation/workstation.py", "tests/test_workstation.py"]
+evidence = ["development/sessions/20261213-2122-EKT-35-workstation.md"]
 
 [tasks.M00-T02]
 title = "Структура репозитория"
@@ -741,7 +745,7 @@ weight = 1
 dimension = "implementation"
 depends = []
 files = ["scripts/development/fron_dev.py", "tests/test_fron_dev.py", "scripts/development/dashboard.html.in"]
-evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md", "development/test-reports/2026-12-08-dashboard-issues-versions.md", "development/sessions/20261208-1929-EKT-20-dashboard.md", "development/sessions/20261208-1956-EKT-23-development-tools.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md"]
+evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md", "development/test-reports/2026-12-08-dashboard-issues-versions.md", "development/sessions/20261208-1929-EKT-20-dashboard.md", "development/sessions/20261208-1956-EKT-23-development-tools.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261213-2122-EKT-35-workstation.md"]
 
 [tasks.M00-T24]
 title = "Правила для нейроагентов"
