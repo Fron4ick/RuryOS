@@ -1,11 +1,35 @@
 """Export one explicitly selected, stopped WSL distribution. Never unregisters it."""
 import argparse
+import hashlib
 import os
 import re
 from pathlib import Path
 import subprocess
 import tarfile
 import tempfile
+import time
+
+
+def check_digest(path, expected, clock=time.monotonic):
+    """Read only. Check latency after each completed OS read, including EOF."""
+    if not re.fullmatch("[a-fA-F0-9]{64}", expected):
+        raise ValueError("Нужна полная контрольная сумма SHA-256")
+    digest = hashlib.sha256()
+    total = 0
+    with path.open("rb", buffering=0) as source:
+        while True:
+            start = clock()
+            block = source.read(4 * 1024 * 1024)
+            duration = clock() - start
+            total += len(block)
+            if duration > 10:
+                raise TimeoutError(f"Медленное чтение ({duration:.2f} с), прочитано {total} байт. SHA-256 не проверен")
+            if not block:
+                break
+            digest.update(block)
+    if digest.hexdigest() != expected.lower():
+        raise ValueError("SHA-256 не совпадает")
+    return total
 
 
 def distributions(running=False):
@@ -76,6 +100,9 @@ def main():
     create.add_argument("name")
     create.add_argument("archive", type=Path)
     commands.add_parser("verify").add_argument("archive", type=Path)
+    digest = commands.add_parser("digest", help="Сверить SHA-256, остановиться после чтения дольше 10 с")
+    digest.add_argument("archive", type=Path)
+    digest.add_argument("sha256")
     recover = commands.add_parser("restore")
     recover.add_argument("name")
     recover.add_argument("directory", type=Path)
@@ -84,6 +111,9 @@ def main():
     try:
         if args.action == "list":
             print("\n".join(distributions()))
+            return
+        if args.action == "digest":
+            print(f"SHA-256 совпадает, байт: {check_digest(args.archive, args.sha256)}")
             return
         if args.action == "restore":
             count, size = restore(args.name, args.directory, args.archive)

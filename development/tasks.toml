@@ -98,7 +98,7 @@ weight = 5
 dimension = "implementation"
 depends = ["M02-T01"]
 files = ["migration/windows/plan_migration.py", "tests/test_migration_plan.py", "migration/windows/migration_backup.py", "tests/test_migration_backup.py", "migration/windows/export_profiles.py", "tests/test_profile_export.py", "migration/windows/wsl_backup.py", "tests/test_wsl_backup.py", "migration/windows/PROFILE-MIGRATION.md", "migration/windows/key_transfer.py", "migration/windows/KEY-TRANSFER.md", "tests/test_key_transfer.py", "migration/windows/check_bookmarks.py", "tests/worktree_transfer_probe.py"]
-evidence = ["development/test-reports/2026-12-08-migration-preview.md", "development/test-reports/2026-12-08-restore.md", "development/test-reports/2026-12-08-profiles-wsl.md", "development/test-reports/2026-12-08-plan-keys.md", "development/test-reports/2026-12-08-release-wsl.md", "development/test-reports/2026-12-08-bookmarks-progress.md", "development/sessions/20261209-0430-EKT-24-worktree-migration.md", "development/sessions/20261209-0435-EKT-25-transfer-probe.md", "development/sessions/20261210-1710-EKT-29-external-exfat.md", "development/sessions/20261210-2100-EKT-30-wsl-keys-external.md", "development/sessions/20261212-2144-EKT-33-readiness.md"]
+evidence = ["development/test-reports/2026-12-08-migration-preview.md", "development/test-reports/2026-12-08-restore.md", "development/test-reports/2026-12-08-profiles-wsl.md", "development/test-reports/2026-12-08-plan-keys.md", "development/test-reports/2026-12-08-release-wsl.md", "development/test-reports/2026-12-08-bookmarks-progress.md", "development/sessions/20261209-0430-EKT-24-worktree-migration.md", "development/sessions/20261209-0435-EKT-25-transfer-probe.md", "development/sessions/20261210-1710-EKT-29-external-exfat.md", "development/sessions/20261210-2100-EKT-30-wsl-keys-external.md", "development/sessions/20261212-2144-EKT-33-readiness.md", "development/sessions/20261213-2240-EKT-38-external.md"]
 
 [tasks.M03-T04]
 title = "Разметка накопителя"
@@ -449,8 +449,8 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["installer/virtualbox/README.md", "installer/virtualbox/RECOVERY.md", "installer/virtualbox/check_recovery.py", "tests/test_recovery.py", "installer/virtualbox/restic_drill.py", "tests/test_restic_drill.py"]
-evidence = ["development/sessions/20261212-2236-EKT-34-virtualbox.md", "development/sessions/20261213-2137-EKT-36-recovery.md", "development/sessions/20261213-2158-EKT-37-restic.md"]
+files = ["installer/virtualbox/README.md", "installer/virtualbox/RECOVERY.md", "installer/virtualbox/check_recovery.py", "tests/test_recovery.py", "installer/virtualbox/restic_drill.py", "tests/test_restic_drill.py", "installer/workstation/export_config.py", "tests/test_export_config.py", "installer/workstation/CONFIG.md"]
+evidence = ["development/sessions/20261212-2236-EKT-34-virtualbox.md", "development/sessions/20261213-2137-EKT-36-recovery.md", "development/sessions/20261213-2158-EKT-37-restic.md", "development/sessions/20261213-2240-EKT-38-external.md"]
 
 [tasks.M05-T02]
 title = "Обновления и обслуживание"

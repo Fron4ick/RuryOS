@@ -1,3 +1,4 @@
+import hashlib
 import io
 from pathlib import Path
 import subprocess
@@ -12,6 +13,26 @@ import wsl_backup as wsl
 
 
 class WslTests(unittest.TestCase):
+    def test_digest_checks_tail_and_expected_format(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.tar"
+            raw = b"x" * (4 * 1024 * 1024) + b"tail"
+            path.write_bytes(raw)
+            expected = hashlib.sha256(raw).hexdigest().upper()
+            self.assertEqual(wsl.check_digest(path, expected), len(raw))
+            with self.assertRaises(ValueError):
+                wsl.check_digest(path, expected[:8])
+            path.write_bytes(raw[:-1])
+            with self.assertRaisesRegex(ValueError, "не совпадает"):
+                wsl.check_digest(path, expected)
+
+    def test_slow_read_stops_before_next_block(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.tar"
+            path.write_bytes(b"x" * (4 * 1024 * 1024 + 1))
+            with self.assertRaisesRegex(TimeoutError, "4194304"):
+                wsl.check_digest(path, "0" * 64, iter([0, 21.86]).__next__)
+
     def test_restore_registration_and_partial_failure(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
