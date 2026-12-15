@@ -48,10 +48,10 @@ class WorkstationTests(unittest.TestCase):
                 ws.verify_policy("test")
 
     def test_plan_rejects_replacement(self):
-        valid = "extra yazi 1 43"
+        valid = "extra yazi 1 43 " + "a" * 64
         self.assertEqual(ws.transaction(valid, ["yazi"], {})["yazi"]["bytes"], 43)
-        for text in ["", "other yazi 1 13", valid + "\n" + valid, "core yazi 1 -3",
-                     valid + "\ncore existing 2 17"]:
+        for text in ["", valid.replace("extra", "other"), valid + "\n" + valid, valid.replace("43", "-3"),
+                     valid + "\ncore existing 2 17 " + "a" * 64, valid[:-1]]:
             with self.assertRaises(ValueError):
                 ws.transaction(text, ["yazi"], {"existing": "1"})
 
@@ -96,7 +96,9 @@ class WorkstationTests(unittest.TestCase):
             self.assertIn("-Sw", process.call_args_list[0].args[0])
 
     def test_apply_and_snapshot(self):
-        line = "extra yazi 1 43"
-        self.simulate([line, line, "12"], {"saved": "1", "yazi": "1"})
-        self.simulate([line, line, ""], {}, expect_failure=True)
-        self.simulate([line, "extra yazi 2 43"], {}, expect_failure=True)
+        line = "extra yazi 1 43 " + "a" * 64
+        cached = line.replace("43", "0")
+        self.simulate([line, cached, "12"], {"saved": "1", "yazi": "1"})
+        self.simulate([line, cached, ""], {}, expect_failure=True)
+        for bad in (line, cached.replace(" 1 ", " 2 "), cached[:-1] + "b", cached.replace("extra", "core")):
+            self.simulate([line, bad], {}, expect_failure=True)

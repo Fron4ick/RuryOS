@@ -20,9 +20,10 @@ PACKAGES = sorted(BASE.union(*PROFILE.values()))
 UNITS = ("NetworkManager.service", "cosmic-greeter.service", "snapper-timeline.timer",
          "snapper-cleanup.timer", "fstrim.timer")
 STATES = {"enabled", "disabled", "masked", "static", "indirect", "enabled-runtime"}
+LIMIT = "[0-9]{1,6}(?:-[0-9]{1,6})?"
 OPTIONS = {"TIMELINE_CREATE": "yes|no", "TIMELINE_CLEANUP": "yes|no",
-           "NUMBER_CLEANUP": "yes|no", "TIMELINE_LIMIT_HOURLY": "[0-9]{1,5}",
-           "TIMELINE_LIMIT_DAILY": "[0-9]{1,5}", "SPACE_LIMIT": r"0\.\d{1,4}",
+           "NUMBER_CLEANUP": "yes|no", "TIMELINE_LIMIT_HOURLY": LIMIT,
+           "TIMELINE_LIMIT_DAILY": LIMIT, "SPACE_LIMIT": r"0\.\d{1,4}",
            "FREE_LIMIT": r"0\.\d{1,4}"}
 
 
@@ -44,15 +45,20 @@ def snapper_options(path):
         values = [line.partition("=")[2].strip() for line in lines
                   if line.partition("=")[0].strip() == name]
         match = re.fullmatch(f'"({pattern})"', values[0], re.ASCII) if len(values) == 1 else None
-        result[name] = match[1] if match else None
+        value = match[1] if match else None
+        if value and pattern == LIMIT and "-" in value:
+            low, high = map(int, value.split("-"))
+            if low > high:
+                value = None
+        result[name] = value
     return result
 
 
-def collect(run=query, config=Path("/etc/snapper/configs/root")):
+def collect(run=query, config=Path("/etc/snapper/configs/root"), *, packages_to_check=PACKAGES):
     raw = run("pacman", "-Q")
     if not raw:
         raise ValueError("package inventory unavailable")
-    packages = dict.fromkeys(PACKAGES, "absent")
+    packages = dict.fromkeys(packages_to_check, "absent")
     for line in raw.splitlines():
         name, _, version = line.partition(" ")
         if name in packages:

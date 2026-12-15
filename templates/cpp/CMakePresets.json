@@ -1,0 +1,48 @@
+{
+  "version": 4,
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug"}
+    },
+    {
+      "name": "gcc",
+      "inherits": "base",
+      "cacheVariables": {"CMAKE_C_COMPILER": "gcc", "CMAKE_CXX_COMPILER": "g++"}
+    },
+    {
+      "name": "clang",
+      "inherits": "base",
+      "cacheVariables": {"CMAKE_C_COMPILER": "clang", "CMAKE_CXX_COMPILER": "clang++"}
+    },
+    {
+      "name": "sanitize",
+      "inherits": "gcc",
+      "cacheVariables": {"RURY_SANITIZE": "ON"}
+    },
+    {
+      "name": "vcpkg",
+      "inherits": "gcc",
+      "condition": {"type": "notEquals", "lhs": "$env{VCPKG_ROOT}", "rhs": ""},
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+        "VCPKG_MANIFEST_MODE": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    {"name": "gcc", "configurePreset": "gcc"},
+    {"name": "clang", "configurePreset": "clang"},
+    {"name": "sanitize", "configurePreset": "sanitize"},
+    {"name": "vcpkg", "configurePreset": "vcpkg"}
+  ],
+  "testPresets": [
+    {"name": "gcc", "configurePreset": "gcc", "output": {"outputOnFailure": true}},
+    {"name": "clang", "configurePreset": "clang", "output": {"outputOnFailure": true}},
+    {"name": "sanitize", "configurePreset": "sanitize", "output": {"outputOnFailure": true}},
+    {"name": "vcpkg", "configurePreset": "vcpkg", "output": {"outputOnFailure": true}}
+  ]
+}

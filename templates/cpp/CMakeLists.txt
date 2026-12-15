@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.23)
+project(range_demo VERSION 1.0 LANGUAGES C CXX)
+
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+option(RURY_SANITIZE "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+if(RURY_SANITIZE)
+    add_compile_options(-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer)
+    add_link_options(-fsanitize=address,undefined)
+endif()
+
+add_compile_options(-Wall -Wextra -Wpedantic)
+add_library(bounds STATIC clamp.c)
+add_executable(range_demo main.cpp)
+target_link_libraries(range_demo PRIVATE bounds)
+
+enable_testing()
+add_executable(range_tests tests.cpp)
+target_link_libraries(range_tests PRIVATE bounds)
+add_test(NAME bounds COMMAND range_tests)
+add_test(NAME example COMMAND range_demo)
+set_tests_properties(example PROPERTIES PASS_REGULAR_EXPRESSION "volume=100")

@@ -40,6 +40,12 @@ class ConfigurationTests(unittest.TestCase):
         self.path.write_text('TIMELINE_CREATE="yes"\nTIMELINE_CREATE="no"\nFREE_LIMIT="$(id)"')
         self.assertTrue(all(v is None for v in config.snapper_options(self.path).values()))
 
+    def test_snapper_ranges(self):
+        self.path.write_text('TIMELINE_LIMIT_HOURLY="2-5"\nTIMELINE_LIMIT_DAILY="7-2"')
+        options = config.snapper_options(self.path)
+        self.assertEqual(options["TIMELINE_LIMIT_HOURLY"], "2-5")
+        self.assertIsNone(options["TIMELINE_LIMIT_DAILY"])
+
     def test_exclusive_output(self):
         with self.assertRaises(FileExistsError):
             config.save(self.path, {})

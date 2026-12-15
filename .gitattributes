@@ -1,3 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 installer/virtualbox/*.sh text eol=lf
+cli/fronctl text eol=lf
+installer/terminal/*.fish text eol=lf

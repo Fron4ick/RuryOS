@@ -1,0 +1,52 @@
+schema = 1
+compatibility = ["bash", "coreutils", "git"]
+
+[packages]
+R11-002 = ["fish"]
+R11-003 = ["starship"]
+R11-004 = ["eza"]
+R11-005 = ["bat"]
+R11-006 = ["ripgrep"]
+R11-007 = ["fd"]
+R11-008 = ["zoxide"]
+R11-009 = ["dust"]
+R11-010 = ["duf"]
+R11-011 = ["bottom"]
+R11-012 = ["btop"]
+R11-013 = ["procs"]
+R11-014 = ["atuin"]
+R11-015 = ["git-delta"]
+R11-016 = ["hyperfine"]
+R11-017 = ["xh"]
+R11-018 = ["sd"]
+R11-019 = ["just"]
+R11-020 = ["lazygit"]
+R11-021 = ["tealdeer"]
+R11-022 = ["fzf"]
+R11-023 = ["mise"]
+R11-024 = ["fastfetch"]
+
+[commands]
+fish = "fish"
+starship = "starship"
+eza = "eza"
+bat = "bat"
+ripgrep = "rg"
+fd = "fd"
+zoxide = "zoxide"
+dust = "dust"
+duf = "duf"
+bottom = "btm"
+btop = "btop"
+procs = "procs"
+atuin = "atuin"
+git-delta = "delta"
+hyperfine = "hyperfine"
+xh = "xh"
+sd = "sd"
+just = "just"
+lazygit = "lazygit"
+tealdeer = "tldr"
+fzf = "fzf"
+mise = "mise"
+fastfetch = "fastfetch"

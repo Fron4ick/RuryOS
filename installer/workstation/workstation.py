@@ -9,11 +9,12 @@ import sys
 import tempfile
 import tomllib
 
-def read_profile(path):
+def read_profile(path, expected=None):
     with path.open("rb") as stream:
         manifest = tomllib.load(stream)
     packages = manifest.get("packages")
-    expected = {f"R9-{n:03}" for n in range(2, 34)}
+    if expected is None:
+        expected = {f"R9-{n:03}" for n in range(2, 34)}
     if manifest.get("schema") != 1 or not isinstance(packages, dict) or set(packages) != expected:
         raise ValueError("Invalid §9 profile schema or requirement IDs")
     for names in packages.values():
@@ -28,10 +29,10 @@ PROFILE = read_profile(Path(__file__).with_name("workstation.toml"))
 REPOS = {"cachyos", "core", "extra", "multilib"}
 
 
-def coverage(installed):
+def coverage(installed, profile=None):
     rows = {}
     missing = []
-    for rid, names in PROFILE.items():
+    for rid, names in (PROFILE if profile is None else profile).items():
         packages = {name: installed.get(name) for name in names}
         absent = [name for name, version in packages.items() if not version]
         missing.extend(absent)
@@ -81,18 +82,21 @@ def vm_guard():
 def transaction(lines, missing, installed):
     planned = {}
     for line in lines.splitlines():
-        repo, name, version, size = line.split()
-        if repo not in REPOS or name in installed or name in planned or int(size) < 0:
+        repo, name, version, size, digest = line.split()
+        if (repo not in REPOS or name in installed or name in planned or int(size) < 0
+                or not re.fullmatch("[0-9a-f]{64}", digest)):
             raise ValueError("Unexpected update, duplicate or untrusted package: " + name)
-        planned[name] = {"repo": repo, "version": version, "bytes": int(size)}
+        planned[name] = {"repo": repo, "version": version, "bytes": int(size), "sha256": digest}
     if not set(missing) <= planned.keys():
         raise ValueError("Incomplete package resolution")
     return planned
 
 
-def execute(mode):
+def execute(mode, profile=None, *, check_space=None):
+    if mode not in ("audit", "plan", "apply-vm"):
+        raise ValueError("Unknown workstation operation")
     installed = inventory()
-    before = coverage(installed)
+    before = coverage(installed, profile)
     missing = before["missing"]
     if mode == "audit" or not missing:
         return {"action": "audit" if mode == "audit" else "unchanged", **before}
@@ -103,17 +107,24 @@ def execute(mode):
         conf.write_text(strict_config(Path("/etc/pacman.conf").read_text()))
         verify_policy(conf)
         args = ["pacman", "--config", str(conf), "--needed", "--noconfirm"]
-        resolved = run(*args, "-Sp", "--print-format", "%r %n %v %s", *missing)
+        preview = [*args, "-Sp", "--print-format", "%r %n %v %s %h", *missing]
+        resolved = run(*preview)
         plan = transaction(resolved, missing, installed)
         if mode == "plan":
             return {"action": "plan", "transaction": plan, **before}
         # Verify the full transaction before modifying the installed system.
+        if check_space:
+            check_space(sum(row["bytes"] for row in plan.values()))
         subprocess.run([*args, "-Sw", *missing], check=True, stdout=sys.stderr)
-        if inventory() != installed or run(*args, "-Sp", "--print-format", "%r %n %v %s", *missing) != resolved:
+        # pacman reports remaining download size, which falls to zero after -Sw.
+        cached = transaction(run(*preview), missing, installed)
+        if inventory() != installed or cached != {k: dict(v, bytes=0) for k, v in plan.items()}:
             raise ValueError("Package state changed during preparation")
         vm_guard()
+        if check_space:
+            check_space(0)
         snapshot = run("snapper", "-c", "root", "create", "--print-number",
-                       "--description", "Before RuryOS workstation packages")
+                       "--cleanup-algorithm", "number", "--description", "Before RuryOS workstation packages")
         if not snapshot.isdigit() or int(snapshot) < 1:
             raise ValueError("Missing recovery snapshot")
         print("Snapper:", snapshot, file=sys.stderr, flush=True)
@@ -122,7 +133,7 @@ def execute(mode):
         if not installed.items() <= after.items() or any(
                 after.get(k) != item["version"] for k, item in plan.items()):
             raise ValueError("Installed packages diverge from plan. Inspect snapshot " + snapshot)
-        return {"action": "installed", "snapshot": int(snapshot), "transaction": plan, **coverage(after)}
+        return {"action": "installed", "snapshot": int(snapshot), "transaction": plan, **coverage(after, profile)}
 
 
 if __name__ == "__main__":

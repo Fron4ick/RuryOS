@@ -1,0 +1,20 @@
+schema = 1
+
+# R12-1-001 introduces the list. The following 16 IDs are its package rows.
+[packages]
+R12-1-002 = ["git", "git-lfs", "github-cli"]
+R12-1-003 = ["openssh", "gnupg"]
+R12-1-004 = ["gcc", "clang", "llvm"]
+R12-1-005 = ["cmake", "ninja", "make", "meson"]
+R12-1-006 = ["pkgconf"]
+R12-1-007 = ["gdb", "lldb"]
+R12-1-008 = ["valgrind"]
+R12-1-009 = ["strace", "ltrace"]
+R12-1-010 = ["perf"]
+R12-1-011 = ["shellcheck", "shfmt"]
+R12-1-012 = ["jq", "go-yq"]
+R12-1-013 = ["curl", "wget"]
+R12-1-014 = ["direnv"]
+R12-1-015 = ["editorconfig-core-c"]
+R12-1-016 = ["tree-sitter", "tree-sitter-cli"]
+R12-1-017 = ["reuse", "pacman-contrib"]

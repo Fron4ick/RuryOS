@@ -1,0 +1,2 @@
+Checks: '-*,clang-analyzer-core.*,clang-analyzer-unix.*,bugprone-integer-division'
+WarningsAsErrors: '*'
