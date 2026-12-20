@@ -1,5 +1,7 @@
 # История изменений
 
+Сессия 45 · [Снимки Snapper](development/Fron-Snapshots.png) через Polkit. [Дневник](development/sessions/20261220-1723-EKT-45-snapshots.md). Далее проверить видимость снимка в загрузочном меню клона.
+
 Сессия 44 · [Службы systemd](development/Fron-Services.png) и [управление пользовательской службой](development/Fron-Service.png). [Дневник](development/sessions/20261220-1636-EKT-44-services.md). Фильтр сбоев проверен. Далее сверить системный список с systemctl --system --failed.
 
 Сессия 43 · [Проверка обновлений](development/Fron-Updates.png) и [завершение своего процесса](development/Fron-Process.png) в COSMIC. [Дневник](development/sessions/20261220-1621-EKT-43-actions.md). Далее проверить недоступность зеркал на клоне.

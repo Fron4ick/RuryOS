@@ -1,0 +1,24 @@
+<policyconfig>
+  <action id="io.ruryos.fron.snapshots.list">
+    <description>Показать снимки корневой системы</description>
+    <message>Fron Hub · Показать снимки корневой системы</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/fron-snapshots</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">list</annotate>
+  </action>
+  <action id="io.ruryos.fron.snapshots.create">
+    <description>Создать снимок корневой системы и показать список</description>
+    <message>Fron Hub · Создать снимок корневой системы и показать список</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/fron-snapshots</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">create</annotate>
+  </action>
+</policyconfig>

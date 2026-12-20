@@ -1,0 +1,37 @@
+#!/usr/bin/python3 -I
+"""Fixed operations for the root Snapper configuration. Installed root-owned."""
+import json
+import os
+import subprocess
+import sys
+
+
+def snap(*args):
+    return subprocess.check_output(
+        ["/usr/bin/snapper", "--jsonout", "-c", "root", *args],
+        env={"PATH": "/usr/bin", "LC_ALL": "C.UTF-8"}, cwd="/", timeout=45)
+
+
+def main():
+    if os.getuid() != 0 or sys.argv[1:] not in (["list"], ["create"]):
+        return 64
+    created = None
+    if sys.argv[1] == "create":
+        created = int(subprocess.check_output(
+            ["/usr/bin/snapper", "-c", "root", "create", "--print-number",
+             "--type", "single", "--cleanup-algorithm", "number",
+             "--description", "Fron Hub"],
+            env={"PATH": "/usr/bin", "LC_ALL": "C.UTF-8"}, cwd="/", timeout=60))
+    try:
+        rows = json.loads(snap("list", "--columns", "number,type,date,cleanup"))["root"]
+        rows = [r for r in rows if r["number"]]
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+        if not created:
+            return 1
+        rows = None
+    print(json.dumps({"created": created, "rows": rows}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -139,11 +139,11 @@ class Panel:
         self.charts = []
         self.timer = None
         self.last_sample = 0
-        for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Команды", "Службы"):
+        for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Команды", "Службы", "Снимки"):
             b = button(name, lambda n=name: self.go(n))
             side.append(b)
             icons = ["computer-symbolic", "utilities-system-monitor-symbolic", "emblem-system-symbolic",
-                     "view-grid-symbolic", "package-x-generic-symbolic", "utilities-terminal-symbolic", "system-run-symbolic"]
+                     "view-grid-symbolic", "package-x-generic-symbolic", "utilities-terminal-symbolic", "system-run-symbolic", "document-revert-symbolic"]
             content = box()
             content.append(Gtk.Image(icon_name=icons[len(self.buttons)]))
             content.append(label(name, "", True))
@@ -548,6 +548,75 @@ class Panel:
         self.sort_processes()
         self.body.append(table)
 
+    def snapshots(self):
+        heading = box()
+        heading.append(label("Snapper   /   root", "green", True))
+        heading.append(label(f"Свободно на /   {shutil.disk_usage('/').free / 2**30:.1f} ГиБ", "mono"))
+        self.body.append(heading)
+        self.body.append(label("Снимок корневого подтома Btrfs не заменяет резервную копию личных файлов."))
+        self.body.append(label("Для новых снимков действует очистка Snapper по количеству (number).", "muted"))
+        bar = box()
+        self.body.append(bar)
+        for verb, text in (("list", "Показать снимки"), ("create", "Создать снимок…")):
+            action = button(text, lambda v=verb: self.run_snapshot(v))
+            action.set_sensitive(not getattr(self, "snapshot_busy", False))
+            bar.append(action)
+        self.body.append(label(getattr(self, "snapshot_message", "Подтвердите выбранное действие в окне Polkit."), "green"))
+        rows = getattr(self, "snapshot_rows", None)
+        if rows is None:
+            return
+        self.body.append(label(f"Всего снимков   {len(rows)}     ·     Сначала новые", "muted"))
+        for index, values in enumerate([("Номер", "Дата и время", "Тип", "Очистка")] + [
+                (str(r["number"]), r["date"], r["type"], r["cleanup"] or "—")
+                for r in reversed(rows)]):
+            row = box()
+            if index % 2 == 0:
+                row.add_css_class("section")
+            for value, width in zip(values, (100, 290, 150, 140)):
+                cell = label(value, "mono" if index else "green")
+                cell.set_size_request(width, -1)
+                row.append(cell)
+            self.body.append(row)
+
+    def run_snapshot(self, verb):
+        if getattr(self, "snapshot_busy", False):
+            return
+        self.snapshot_busy = True
+        self.snapshot_message = "Ожидание Polkit и Snapper…"
+        self.snapshot_rows = None
+        self.render()
+
+        def done(message, rows):
+            self.snapshot_busy = False
+            self.snapshot_message = time.strftime("%H:%M:%S   ·   ") + message
+            self.snapshot_rows = rows
+            if self.current == "Снимки" and not self.search.get_text():
+                self.render()
+
+        def worker():
+            rows = None
+            try:
+                result = subprocess.run(
+                    ["/usr/bin/pkexec", "--disable-internal-agent",
+                     "/usr/local/libexec/fron-snapshots", verb],
+                    capture_output=True, timeout=180)
+                if result.returncode == 126:
+                    message = "Действие отменено."
+                elif result.returncode == 127:
+                    message = "Нет авторизации. Проверьте агент Polkit и установку помощника."
+                elif result.returncode:
+                    message = "Состояние не подтверждено. Запросите список перед повтором."
+                else:
+                    data = json.loads(result.stdout)
+                    rows = data["rows"]
+                    message = f"Создан снимок №{data['created']}" if data["created"] else "Список обновлён"
+                    if rows is None:
+                        message += " · список недоступен"
+            except (OSError, subprocess.TimeoutExpired, ValueError, KeyError):
+                message = "Нет ответа помощника. Проверьте список перед повтором."
+            GLib.idle_add(done, message, rows)
+        threading.Thread(target=worker, daemon=True).start()
+
     def services(self):
         bar = box()
         user = Gtk.CheckButton(label="Мои службы", active=getattr(self, "user_scope", True))
@@ -740,6 +809,8 @@ class Panel:
             (b.add_css_class if key == page else b.remove_css_class)("active")
         if not self.groups:
             return
+        if page == "Снимки":
+            self.snapshots()
         if page == "Службы":
             self.services()
         if page == "Обзор":
