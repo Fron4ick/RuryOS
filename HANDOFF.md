@@ -1,5 +1,7 @@
 # Передача контекста · 2026-12-20
 
+Сессия 43 · [Проверка обновлений](development/Fron-Updates.png) и [завершение своего процесса](development/Fron-Process.png) в COSMIC. [Дневник](development/sessions/20261220-1621-EKT-43-actions.md). Далее проверить недоступность зеркал на клоне.
+
 Сессия 42 · [Системный обзор Fron Hub](development/Fron-Desktop.png) в COSMIC, графики и фильтруемая таблица процессов. [Дневник](development/sessions/20261220-1615-EKT-42-desktop.md). Далее проверить 1024×768 и длительную нагрузку.
 
 Сессия 41 · [Ресурсы](development/Fron-Resources.png) и [диагностика](development/Fron-Diagnostics.png) в COSMIC, экспорт JSON. [Дневник](development/sessions/20261220-1603-EKT-41-monitor.md). Далее измерить PSS на ноутбуке, проверить длительную работу и малые окна.

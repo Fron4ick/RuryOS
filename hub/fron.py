@@ -3,6 +3,7 @@ import datetime
 import os
 from pathlib import Path
 import platform
+import signal
 import shutil
 import subprocess
 import threading
@@ -383,7 +384,7 @@ class Panel:
                         last = self.prev_proc.get(key)
                         percent = max(0, (total-last[1])*100/(now-last[0])) if last else 0
                         rows.append((proc.pid, proc.name()[:25], proc.status(),
-                                     proc.num_threads(), proc.memory_info().rss, percent))
+                                     proc.num_threads(), proc.memory_info().rss, percent, key[1]))
                 except (psutil.Error, OSError):
                     continue
             self.prev_proc = fresh
@@ -418,10 +419,12 @@ class Panel:
         rows = sorted((r for r in self.rows if query in r[1].casefold() or query in str(r[0])),
                       key=lambda row: row[self.order], reverse=self.reverse)
         self.counter.set_text(f"{min(len(rows), len(self.cells))} из {len(rows)}")
+        self.visible_rows = rows[:len(self.cells)]
         for i, cells in enumerate(self.cells):
+            cells[0].get_parent().set_sensitive(i < len(rows))
             values = [""] * 6
             if i < len(rows):
-                pid, name, state, threads, rss, percent = rows[i]
+                pid, name, state, threads, rss, percent, born = rows[i]
                 values = [str(pid), name, state, str(threads), f"{rss/2**20:.1f}", f"{percent:.1f}"]
             for widget, value in zip(cells, values):
                 if widget.get_text() != value:
@@ -430,6 +433,53 @@ class Panel:
                 cells[5].add_css_class("hot")
             else:
                 cells[5].remove_css_class("hot")
+
+    def inspect_row(self, index):
+        if index >= len(self.visible_rows):
+            return
+        import psutil
+        pid, name, state, threads, rss, cpu, born = self.visible_rows[index]
+        dialog = Gtk.Window(title=f"{name} · PID {pid}", transient_for=self.window, modal=True)
+        panel = box(True)
+        for side in ("top", "bottom", "start", "end"):
+            getattr(panel, "set_margin_" + side)(18)
+        dialog.set_child(panel)
+        panel.append(label(f"{name}   ·   PID {pid}   ·   {state}", "green"))
+        panel.append(label(f"CPU {cpu:.1f}%    RSS {rss/2**20:.1f} МиБ    Потоки {threads}", "mono"))
+        panel.append(label("Запуск " + time.strftime("%d.%m.%Y %H:%M:%S", time.localtime(born))))
+        message = label("SIGTERM может привести к потере несохранённых данных.")
+        panel.append(message)
+        actions = box()
+        panel.append(actions)
+        actions.append(button("Закрыть", dialog.close))
+
+        def verify():
+            proc = psutil.Process(pid)
+            if (not os.getuid() or pid in (1, os.getpid()) or proc.create_time() != born
+                    or proc.name()[:25] != name or set(proc.uids()) != {os.getuid()}):
+                raise PermissionError
+
+        def terminate():
+            send.set_sensitive(False)
+            try:
+                fd = os.pidfd_open(pid)
+                try:
+                    verify()
+                    signal.pidfd_send_signal(fd, signal.SIGTERM)
+                finally:
+                    os.close(fd)
+                message.set_text("SIGTERM отправлен. Проверьте состояние в таблице.")
+            except (OSError, psutil.Error):
+                message.set_text("Сигнал не отправлен. Процесс изменился или недоступен.")
+
+        send = button("Завершить (SIGTERM)", terminate)
+        actions.append(send)
+        try:
+            verify()
+        except (OSError, psutil.Error):
+            send.set_sensitive(False)
+            message.set_text("Завершение недоступно для этого процесса.")
+        dialog.present()
 
     def filter_rows(self, entry):
         self.proc_filter = entry.get_text().strip()
@@ -484,11 +534,60 @@ class Panel:
                 if r % 2 == 0:
                     cell.add_css_class("even")
                 cell.set_margin_end(3)
-                table.attach(cell, i, r+1, 1, 1)
+                if i == 0:
+                    select = button("", lambda n=r: self.inspect_row(n))
+                    select.set_child(cell)
+                    select.set_tooltip_text("Сведения и завершение процесса")
+                    table.attach(select, i, r+1, 1, 1)
+                else:
+                    table.attach(cell, i, r+1, 1, 1)
                 cells.append(cell)
             self.cells.append(cells)
         self.sort_processes()
         self.body.append(table)
+
+    def check_updates(self):
+        self.updating = True
+        self.update_text = "Синхронизация отдельной базы пакетов…"
+        self.update_action.set_sensitive(False)
+        self.update_output.set_text(self.update_text)
+        self.update_filter.set_text("")
+        self.update_filter.set_sensitive(False)
+
+        def worker():
+            try:
+                result = subprocess.run(["/usr/bin/checkupdates", "--nocolor"],
+                                        capture_output=True, text=True, errors="replace", timeout=120)
+                lines = result.stdout.strip().splitlines()
+                if result.returncode == 2:
+                    text = "Обновлений в репозиториях нет"
+                elif result.returncode == 0 and lines:
+                    text = f"Доступно обновлений: {len(lines)}" + chr(10) + chr(10).join(lines)
+                else:
+                    text = f"Ошибка checkupdates ({result.returncode}). Проверьте сеть и зеркала."
+            except subprocess.TimeoutExpired:
+                text = "Проверка превысила 120 секунд"
+            except OSError:
+                text = "Не удалось запустить checkupdates из pacman-contrib"
+            GLib.idle_add(self.updates_ready, text)
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def updates_ready(self, text):
+        self.updating = False
+        self.update_text = time.strftime("%H:%M:%S   ") + text
+        if self.current == "Пакеты" and not self.search.get_text():
+            self.update_action.set_sensitive(True)
+            self.update_filter.set_sensitive(True)
+            self.filter_updates(self.update_filter)
+
+    def filter_updates(self, entry):
+        query = entry.get_text().strip().casefold()
+        title, *items = getattr(self, "update_text", "Все пакеты из репозиториев · без установки").splitlines()
+        matches = [line for line in items if query in line.casefold()]
+        if query and items:
+            title += f"   ·   Найдено: {len(matches)}"
+        self.update_output.set_text(chr(10).join([title, *matches]))
 
     def render(self):
         self.close()
@@ -529,6 +628,21 @@ class Panel:
                 num += 1
             if num:
                 self.body.append(grid)
+        if page == "Пакеты":
+            controls = box()
+            self.update_action = button("Проверить обновления", self.check_updates)
+            self.update_filter = Gtk.Entry(placeholder_text="Фильтр обновлений по пакету или версии", hexpand=True)
+            for control in (self.update_action, self.update_filter):
+                control.set_sensitive(not getattr(self, "updating", False))
+                controls.append(control)
+            self.body.append(controls)
+            self.update_output = label("", "mono")
+            self.update_output.set_selectable(True)
+            self.update_output.set_wrap(True)
+            self.update_filter.connect("changed", self.filter_updates)
+            self.filter_updates(self.update_filter)
+            self.body.append(self.update_output)
+            self.body.append(label("Пакеты профиля", "green"))
         if page in ("Пакеты", "Поиск"):
             for group, names in self.groups.items():
                 for name in names:
