@@ -4,3 +4,5 @@ installer/virtualbox/*.sh text eol=lf
 cli/fronctl text eol=lf
 installer/terminal/*.fish text eol=lf
 hub/fron-snapshots text eol=lf
+hub/fron-upgrade text eol=lf
+hub/history.py text eol=lf

@@ -1,0 +1,96 @@
+#!/usr/bin/python3 -I
+"""Root-only full repository upgrade. No caller-selected arguments or environment."""
+import fcntl
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+ENV = {"PATH": "/usr/bin", "LC_ALL": "C.UTF-8", "HOME": "/root"}
+AUDIT = "/usr/local/libexec/fron-update-check.py"
+
+
+def output(*args):
+    return subprocess.check_output(args, text=True, env=ENV, cwd="/", timeout=90)
+
+
+def audit(online):
+    args = ["/usr/bin/python3", "-I", AUDIT]
+    if online:
+        args.append("--online")
+    result = subprocess.run(args, env=ENV, cwd="/", text=True, stdout=subprocess.PIPE, timeout=100)
+    return json.loads(result.stdout)["checks"]
+
+
+def missing(checks):
+    required = ("root_reserve", "boot_reserve", "esp_mounted", "database_unlocked",
+                "pacman_consistent", "repository_set", "arch_news", "cachyos_news",
+                "core", "extra", "multilib", "cachyos", "limine_linux-cachyos",
+                "limine_linux-cachyos-lts")
+    return [key for key in required if checks.get(key) is not True]
+
+
+def synchronized(menu, number):
+    kernels = set()
+    current = None
+    for line in menu.splitlines():
+        line = line.strip()
+        if line.startswith("/"):
+            current = line[4:] if line.startswith("////") else None
+        elif line.startswith("cmdline:") and any(
+            f"subvol=/@snapshots/{number}/snapshot" in token[10:].split(",")
+            for token in line.split() if token.startswith("rootflags=")
+        ):
+            kernels.add(current)
+    return {"linux-cachyos", "linux-cachyos-lts"} <= kernels
+
+
+def main():
+    if os.getuid() or sys.argv[1:] != ["full"] or not sys.stdin.isatty():
+        return 64
+    lock = open("/run/fron-upgrade.lock", "a")
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    print("Fron Hub · Проверка дисков, pacman, новостей и зеркал…", flush=True)
+    for attempt in range(3):
+        problems = missing(audit(True))
+        if not problems or set(problems) - {"core", "extra", "multilib", "cachyos", "arch_news", "cachyos_news"}:
+            break
+        if attempt < 2:
+            print("Повторная проверка сети:", ", ".join(problems), flush=True)
+            time.sleep(2)
+    if problems:
+        print("Обновление не начато:", ", ".join(problems))
+        return 1
+    number = int(output("/usr/bin/snapper", "-c", "root", "create", "--print-number",
+                        "--type", "single", "--cleanup-algorithm", "number",
+                        "--description", "Fron Hub pre-upgrade"))
+    print(f"Снимок №{number} · ожидание Limine", flush=True)
+    if output("/usr/bin/btrfs", "property", "get", f"/.snapshots/{number}/snapshot", "ro").strip() != "ro=true":
+        return 1
+    for _ in range(45):
+        if synchronized(Path("/boot/limine.conf").read_text(), number):
+            break
+        time.sleep(1)
+    else:
+        print("Не подтверждены обе записи Limine. Установка отменена.")
+        return 1
+    print("Оба ядра в меню снимка. Проверьте итоговый список pacman.", flush=True)
+    result = subprocess.run(["/usr/bin/pacman", "-Syu"], env=ENV, cwd="/")
+    if result.returncode:
+        print("Обновление не завершено. Проверьте /var/log/pacman.log.")
+        return 1
+    checks = audit(False)
+    bad = [k for k, v in checks.items() if v is not True and k != "no_reboot_needed"]
+    print("Проверить:", ", ".join(bad) or "замечаний нет")
+    print("Перезагрузка:", {True: "не требуется", False: "требуется"}.get(checks.get("no_reboot_needed"), "неизвестно"))
+    return int(bool(bad))
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        print("Не удалось подтвердить результат:", type(error).__name__)
+        sys.exit(1)

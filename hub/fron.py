@@ -22,6 +22,7 @@ from gi.repository import Gdk, GioUnix, GLib, Gtk
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import monitor
+import history
 sys.path.append(str(ROOT))
 from installer.recovery.update_check import CRITICAL
 APP = Gtk.Application(application_id="io.ruryos.Fron")
@@ -102,7 +103,7 @@ def read():
         path = ROOT / "installer" / key / (key + ".toml")
         packages = tomllib.loads(path.read_text())["packages"]
         groups[title] = sorted(set().union(*packages.values()))
-    return installed, groups
+    return installed, groups, history.last_transaction()
 
 
 class Panel:
@@ -196,7 +197,7 @@ class Panel:
         if not data:
             self.stamp.set_text("Ошибка чтения")
             return
-        self.installed, self.groups = data
+        self.installed, self.groups, self.transaction = data
         self.stamp.set_text(datetime.datetime.now().strftime("Обновлено   %H:%M:%S"))
         self.render()
 
@@ -811,6 +812,76 @@ class Panel:
         matches = [line for group in groups for line in group if query in line.casefold()]
         self.update_output.set_text(chr(10).join([f"Показано: {len(matches)}", *matches]))
 
+    def upgrade(self):
+        try:
+            subprocess.Popen(["/usr/bin/ghostty", "--wait-after-command=true", "-e",
+                              "/usr/bin/pkexec", "--disable-internal-agent",
+                              "/usr/local/libexec/fron-upgrade", "full"])
+            self.preparation = "Проверьте результат в терминале и повторите проверку обновлений."
+            self.review = {}
+            self.update_text = self.preparation
+        except OSError:
+            self.preparation = "Не удалось открыть Ghostty."
+        self.render()
+
+    def request_history(self):
+        self.history_pending = True
+        self.history_notice = "Ожидание Polkit…"
+        self.render()
+
+        def done(data, notice):
+            self.history_pending = False
+            self.history_notice = notice
+            self.transaction = data
+            if self.current == "Пакеты" and not self.search.get_text():
+                self.render()
+
+        def worker():
+            try:
+                result = subprocess.run(["/usr/bin/pkexec", "--disable-internal-agent",
+                                         "/usr/local/libexec/fron-history", "last"],
+                                        capture_output=True, timeout=120)
+                data = json.loads(result.stdout) if not result.returncode else None
+                notice = "" if data else "История недоступна или запрос отменён."
+            except (OSError, ValueError, subprocess.TimeoutExpired):
+                data, notice = None, "Нет ответа помощника."
+            GLib.idle_add(done, data, notice)
+        threading.Thread(target=worker, daemon=True).start()
+
+    def history(self):
+        data = self.transaction
+        if not data:
+            return
+        names = {"upgraded": "Обновлено", "installed": "Установлено", "removed": "Удалено",
+                 "downgraded": "Понижено", "reinstalled": "Переустановлено"}
+        changes = data["changes"]
+        counts = {key: sum(op == key for op, _, _ in changes) for key in names}
+        state = "завершена" if data["done"] else "нет отметки о завершении"
+        self.body.append(label(f"Транзакция pacman   ·   {data['time']}   ·   {state}", "green" if data["done"] else "hot"))
+        summary = "    │    ".join(f"{names[k]}   {n}" for k, n in counts.items() if n)
+        self.body.append(label(summary, "mono"))
+        running = platform.release()
+        ready = (Path("/usr/lib/modules") / running / "modules.dep").is_file()
+        line = f"Активное ядро   {running}"
+        if not ready or Path("/run/reboot-required").exists():
+            line += "    ·    Требуется перезагрузка"
+        self.body.append(label(line, "muted" if ready else "hot"))
+        query = Gtk.Entry(placeholder_text="Поиск по истории последней транзакции")
+        self.body.append(query)
+        output = label("", "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
+        def filter_history(entry):
+            q = entry.get_text().strip().casefold()
+            rows = [f"{names[op]:<17} {name:<30} {versions}"
+                    for op, name, versions in sorted(changes, key=lambda item: (item[1] not in CRITICAL, item[1]))
+                    if q in (name + " " + versions).casefold()]
+            output.set_text(chr(10).join(rows) or "Нет совпадений")
+        query.connect("changed", filter_history)
+        filter_history(query)
+
     def package_review(self):
         controls = box()
         busy = getattr(self, "updating", False) or getattr(self, "snapshot_busy", False)
@@ -820,10 +891,21 @@ class Panel:
         controls.append(label(getattr(self, "update_text", "Репозитории pacman · без установки"), "mono", True))
         self.body.append(controls)
         if not getattr(self, "review", None):
+            if Path("/usr/local/libexec/fron-history").is_file():
+                action = button("История pacman…", self.request_history)
+                action.set_sensitive(not busy and not getattr(self, "history_pending", False))
+                controls.append(action)
+                if getattr(self, "history_notice", ""):
+                    self.body.append(label(self.history_notice, "muted"))
+            if not busy:
+                self.history()
             return
-        create = button("Создать снимок перед обновлением…", lambda: self.run_snapshot("create", True))
+        create = button("Только снимок…", lambda: self.run_snapshot("create", True))
         create.set_sensitive(not busy)
         controls.append(create)
+        upgrade = button("Обновить систему…", self.upgrade)
+        upgrade.set_sensitive(not busy and Path("/usr/local/libexec/fron-upgrade").is_file())
+        controls.append(upgrade)
         if self.preparation:
             self.body.append(label(self.preparation, "green"))
         summary = box()
@@ -833,7 +915,7 @@ class Panel:
         self.body.append(summary)
         if self.review["Важные"]:
             self.body.append(label("Затронуты системные компоненты. Проверьте новости Arch и CachyOS перед обновлением.", "hot"))
-        self.body.append(label("Снимок охватывает корневой подтом. Установка пакетов не запускается.", "muted"))
+        self.body.append(label("Полное обновление создаст новый снимок / и запросит подтверждение pacman. Фильтр влияет только на список.", "muted"))
         bar = box()
         self.group_filter = Gtk.DropDown.new_from_strings(["Все пакеты", *self.review])
         self.group_filter.set_selected(self.review_group)

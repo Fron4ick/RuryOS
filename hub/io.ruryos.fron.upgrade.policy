@@ -1,0 +1,24 @@
+<policyconfig>
+  <action id="io.ruryos.fron.upgrade.full">
+    <description>Создать снимок и обновить все пакеты репозиториев (pacman -Syu)</description>
+    <message>Fron Hub · Создать снимок и обновить все пакеты репозиториев (pacman -Syu)</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/fron-upgrade</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">full</annotate>
+  </action>
+  <action id="io.ruryos.fron.history.last">
+    <description>Показать список изменений последней транзакции pacman</description>
+    <message>Fron Hub · Показать список изменений последней транзакции pacman</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/fron-history</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">last</annotate>
+  </action>
+</policyconfig>

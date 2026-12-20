@@ -6,6 +6,7 @@
 desktop-file-validate io.ruryos.Fron.desktop
 sudo install -Dm644 fron.py /opt/fron39/hub/fron.py
 sudo install -Dm644 monitor.py /opt/fron39/hub/monitor.py
+sudo install -Dm644 history.py /opt/fron39/hub/history.py
 sudo install -Dm644 io.ruryos.Fron.svg /usr/local/share/icons/hicolor/scalable/apps/io.ruryos.Fron.svg
 sudo install -Dm644 io.ruryos.Fron.desktop /usr/local/share/applications/io.ruryos.Fron.desktop
 gtk-launch io.ruryos.Fron
@@ -37,4 +38,21 @@ pkaction --action-id io.ruryos.fron.snapshots.create --verbose
 
 ## Подготовка к обновлению
 
-Для раздела «Пакеты» нужен модуль installer/recovery/update_check.py из того же комплекта в /opt/fron39. После проверки checkupdates выберите группу или введите часть названия и версии. Группы не пересекаются. Сначала выделяется перечень CRITICAL из проверки обновлений, затем пакеты профиля и все остальные. Фильтр не меняет состав обновления. Кнопка создания снимка запрашивает Polkit, результат виден над списком до новой проверки. Номер означает создание в Snapper. Синхронизация Limine происходит отдельно, с задержкой. Установка и автоматический откат не выполняются.
+Для раздела «Пакеты» нужен модуль installer/recovery/update_check.py из того же комплекта в /opt/fron39. После проверки checkupdates выберите группу или введите часть названия и версии. Группы не пересекаются. Сначала выделяется перечень CRITICAL из проверки обновлений, затем пакеты профиля и все остальные. Фильтр не меняет состав обновления. Кнопка создания снимка запрашивает Polkit, результат виден над списком до новой проверки. Номер означает создание в Snapper. Синхронизация Limine происходит отдельно, с задержкой. Кнопка «Только снимок» не устанавливает пакеты.
+
+## Полное обновление CachyOS
+
+Из каталога hub на стенде с Ghostty, Polkit, Btrfs, Snapper root и Limine установите файлы в каталоги под управлением root. Используйте проверенную версию скрипта аудита из того же дерева исходников.
+
+~~~sh
+sudo install -D -o root -g root -m644 ../installer/recovery/update_check.py /usr/local/libexec/fron-update-check.py
+sudo install -D -o root -g root -m755 history.py /usr/local/libexec/fron-history
+sudo install -D -o root -g root -m755 fron-upgrade /usr/local/libexec/fron-upgrade
+sudo install -D -o root -g root -m644 io.ruryos.fron.upgrade.policy /usr/share/polkit-1/actions/io.ruryos.fron.upgrade.policy
+pkaction --action-id io.ruryos.fron.upgrade.full --verbose
+~~~
+
+1. Сохраните работу и проверьте внешнюю резервную копию. Прочитайте [новости Arch](https://archlinux.org/news/) и [CachyOS](https://cachyos.org/blog/). Автоматическая проверка подтверждает только доступность страниц.
+2. В «Пакетах» проверьте обновления. «Обновить систему…» открывает отдельный терминал с запросом Polkit. Помощник создаёт новый снимок корневого подтома и ждёт записей обоих ядер в Limine. Снимок остаётся и при последующем отказе от установки.
+3. В терминале проверьте вопросы о заменах и итоговый перечень pacman. Список может измениться после синхронизации. Не закрывайте терминал до завершения. После прерванной синхронизации не устанавливайте отдельные пакеты до успешного полного обновления.
+4. Прочитайте результаты аудита. В Hub нажмите «Обновить данные» для перечитывания локального журнала. При закрытом журнале выберите «История pacman…» и подтвердите чтение через Polkit. Сводка последней транзакции ALPM берётся из последних 2 МиБ /var/log/pacman.log. Отметка завершения относится к пакетам. Успех последующих хуков и загрузки проверяйте отдельно. После обновления ядра перезагрузитесь, когда проверены обе записи загрузчика.
