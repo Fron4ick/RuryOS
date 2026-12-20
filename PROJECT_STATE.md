@@ -1,5 +1,7 @@
 # Состояние RuryOS · 20 декабря 2026
 
+Сессия 46 · На RuryOS-Review46 доступна [подготовка к обновлению](development/Fron-Review.png) со снимком №14. [Дневник](development/sessions/20261220-1745-EKT-46-review.md). Далее проверить синхронизацию Limine.
+
 Сессия 45 · [Снимки Snapper](development/Fron-Snapshots.png) через Polkit. [Дневник](development/sessions/20261220-1723-EKT-45-snapshots.md). Далее проверить видимость снимка в загрузочном меню клона.
 
 Сессия 44 · [Службы systemd](development/Fron-Services.png) и [управление пользовательской службой](development/Fron-Service.png). [Дневник](development/sessions/20261220-1636-EKT-44-services.md). Фильтр сбоев проверен. Далее сверить системный список с systemctl --system --failed.

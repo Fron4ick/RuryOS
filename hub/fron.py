@@ -22,6 +22,8 @@ from gi.repository import Gdk, GioUnix, GLib, Gtk
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import monitor
+sys.path.append(str(ROOT))
+from installer.recovery.update_check import CRITICAL
 APP = Gtk.Application(application_id="io.ruryos.Fron")
 CATALOG = [
     ("Ghostty", "com.mitchellh.ghostty", "ghostty"),
@@ -578,19 +580,23 @@ class Panel:
                 row.append(cell)
             self.body.append(row)
 
-    def run_snapshot(self, verb):
+    def run_snapshot(self, verb, preparation=False):
         if getattr(self, "snapshot_busy", False):
             return
         self.snapshot_busy = True
         self.snapshot_message = "Ожидание Polkit и Snapper…"
         self.snapshot_rows = None
+        if preparation:
+            self.preparation = self.snapshot_message
         self.render()
 
         def done(message, rows):
             self.snapshot_busy = False
             self.snapshot_message = time.strftime("%H:%M:%S   ·   ") + message
             self.snapshot_rows = rows
-            if self.current == "Снимки" and not self.search.get_text():
+            if preparation:
+                self.preparation = self.snapshot_message
+            if self.current in ("Снимки", "Пакеты") and not self.search.get_text():
                 self.render()
 
         def worker():
@@ -757,10 +763,12 @@ class Panel:
     def check_updates(self):
         self.updating = True
         self.update_text = "Синхронизация отдельной базы пакетов…"
-        self.update_action.set_sensitive(False)
-        self.update_output.set_text(self.update_text)
-        self.update_filter.set_text("")
-        self.update_filter.set_sensitive(False)
+        self.preparation = ""
+        self.review = {}
+        self.review_filter = ""
+        self.review_group = 0
+        self.render()
+        profile = set().union(*self.groups.values())
 
         def worker():
             try:
@@ -770,9 +778,14 @@ class Panel:
                 if result.returncode == 2:
                     text = "Обновлений в репозиториях нет"
                 elif result.returncode == 0 and lines:
-                    text = f"Доступно обновлений: {len(lines)}" + chr(10) + chr(10).join(lines)
+                    review = monitor.review_updates(lines, CRITICAL, profile)
+                    text = f"Доступно обновлений: {len(lines)}"
+                    GLib.idle_add(self.updates_ready, text, review)
+                    return
                 else:
                     text = f"Ошибка checkupdates ({result.returncode}). Проверьте сеть и зеркала."
+            except ValueError:
+                text = "Не удалось разобрать список обновлений"
             except subprocess.TimeoutExpired:
                 text = "Проверка превысила 120 секунд"
             except OSError:
@@ -781,21 +794,60 @@ class Panel:
 
         threading.Thread(target=worker, daemon=True).start()
 
-    def updates_ready(self, text):
+    def updates_ready(self, text, review=None):
         self.updating = False
-        self.update_text = time.strftime("%H:%M:%S   ") + text
+        self.review = review or {}
+        self.update_text = time.strftime("%H:%M:%S   ·   ") + text
         if self.current == "Пакеты" and not self.search.get_text():
-            self.update_action.set_sensitive(True)
-            self.update_filter.set_sensitive(True)
-            self.filter_updates(self.update_filter)
+            self.render()
 
-    def filter_updates(self, entry):
-        query = entry.get_text().strip().casefold()
-        title, *items = getattr(self, "update_text", "Все пакеты из репозиториев · без установки").splitlines()
-        matches = [line for line in items if query in line.casefold()]
-        if query and items:
-            title += f"   ·   Найдено: {len(matches)}"
-        self.update_output.set_text(chr(10).join([title, *matches]))
+    def filter_updates(self, *_):
+        self.review_filter = self.update_filter.get_text()
+        self.review_group = self.group_filter.get_selected()
+        groups = list(self.review.values())
+        if self.review_group:
+            groups = [groups[self.review_group - 1]]
+        query = self.review_filter.strip().casefold()
+        matches = [line for group in groups for line in group if query in line.casefold()]
+        self.update_output.set_text(chr(10).join([f"Показано: {len(matches)}", *matches]))
+
+    def package_review(self):
+        controls = box()
+        busy = getattr(self, "updating", False) or getattr(self, "snapshot_busy", False)
+        check = button("Проверить обновления", self.check_updates)
+        check.set_sensitive(not busy)
+        controls.append(check)
+        controls.append(label(getattr(self, "update_text", "Репозитории pacman · без установки"), "mono", True))
+        self.body.append(controls)
+        if not getattr(self, "review", None):
+            return
+        create = button("Создать снимок перед обновлением…", lambda: self.run_snapshot("create", True))
+        create.set_sensitive(not busy)
+        controls.append(create)
+        if self.preparation:
+            self.body.append(label(self.preparation, "green"))
+        summary = box()
+        for name, items in self.review.items():
+            summary.append(label(f"{name}   {len(items)}", "mono", True))
+        summary.append(label(f"Свободно на /   {shutil.disk_usage('/').free / 2**30:.1f} ГиБ", "mono"))
+        self.body.append(summary)
+        if self.review["Важные"]:
+            self.body.append(label("Затронуты системные компоненты. Проверьте новости Arch и CachyOS перед обновлением.", "hot"))
+        self.body.append(label("Снимок охватывает корневой подтом. Установка пакетов не запускается.", "muted"))
+        bar = box()
+        self.group_filter = Gtk.DropDown.new_from_strings(["Все пакеты", *self.review])
+        self.group_filter.set_selected(self.review_group)
+        self.update_filter = Gtk.Entry(placeholder_text="Пакет или версия", text=self.review_filter, hexpand=True)
+        bar.append(self.group_filter)
+        bar.append(self.update_filter)
+        self.body.append(bar)
+        self.update_output = label("", "mono")
+        self.update_output.set_selectable(True)
+        self.update_output.set_wrap(True)
+        self.update_filter.connect("changed", self.filter_updates)
+        self.group_filter.connect("notify::selected", self.filter_updates)
+        self.filter_updates()
+        self.body.append(self.update_output)
 
     def render(self):
         self.close()
@@ -841,19 +893,7 @@ class Panel:
             if num:
                 self.body.append(grid)
         if page == "Пакеты":
-            controls = box()
-            self.update_action = button("Проверить обновления", self.check_updates)
-            self.update_filter = Gtk.Entry(placeholder_text="Фильтр обновлений по пакету или версии", hexpand=True)
-            for control in (self.update_action, self.update_filter):
-                control.set_sensitive(not getattr(self, "updating", False))
-                controls.append(control)
-            self.body.append(controls)
-            self.update_output = label("", "mono")
-            self.update_output.set_selectable(True)
-            self.update_output.set_wrap(True)
-            self.update_filter.connect("changed", self.filter_updates)
-            self.filter_updates(self.update_filter)
-            self.body.append(self.update_output)
+            self.package_review()
             self.body.append(label("Пакеты профиля", "green"))
         if page in ("Пакеты", "Поиск"):
             for group, names in self.groups.items():

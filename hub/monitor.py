@@ -88,3 +88,16 @@ def export(report, home):
     with open(path, "x", encoding="utf-8", opener=lambda p, flags: os.open(p, flags, 0o600)) as f:
         json.dump(report, f, indent=2)
     return path.name
+
+
+def review_updates(lines, critical, profile):
+    """Classify checkupdates output without interpreting it as commands."""
+    groups = {"Важные": [], "Профиль": [], "Остальные": []}
+    for line in lines:
+        fields = line.split()
+        if len(fields) < 4 or fields[2] != "->":
+            raise ValueError("unexpected checkupdates format")
+        name = fields[0]
+        group = "Важные" if name in critical else "Профиль" if name in profile else "Остальные"
+        groups[group].append(line)
+    return groups
