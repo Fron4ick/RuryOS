@@ -375,16 +375,18 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["development/Fron.html"]
-evidence = ["development/sessions/20261220-1548-EKT-39-fron.md"]
+files = ["hub/fron.py", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/README.md", "development/Fron.html"]
+evidence = ["development/sessions/20261220-1558-EKT-40-hub.md", "development/sessions/20261220-1548-EKT-39-fron.md"]
 
 [tasks.M12-T04]
 title = "Разделы приложения"
 section = "14.4"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
+files = ["hub/fron.py", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/README.md"]
+evidence = ["development/sessions/20261220-1558-EKT-40-hub.md"]
 
 [tasks.M12-T05]
 title = "Управление системой"

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Fron Hub
+Comment=Панель рабочей станции RuryOS
+Exec=/usr/bin/python3 -I /opt/fron39/hub/fron.py
+Icon=io.ruryos.Fron
+Categories=System;
+Terminal=false
+StartupNotify=true
