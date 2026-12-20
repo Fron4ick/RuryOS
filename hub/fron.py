@@ -1,5 +1,7 @@
 """Unprivileged workstation panel for the COSMIC lab."""
 import datetime
+import json
+import re
 import os
 from pathlib import Path
 import platform
@@ -137,11 +139,11 @@ class Panel:
         self.charts = []
         self.timer = None
         self.last_sample = 0
-        for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Команды"):
+        for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Команды", "Службы"):
             b = button(name, lambda n=name: self.go(n))
             side.append(b)
             icons = ["computer-symbolic", "utilities-system-monitor-symbolic", "emblem-system-symbolic",
-                     "view-grid-symbolic", "package-x-generic-symbolic", "utilities-terminal-symbolic"]
+                     "view-grid-symbolic", "package-x-generic-symbolic", "utilities-terminal-symbolic", "system-run-symbolic"]
             content = box()
             content.append(Gtk.Image(icon_name=icons[len(self.buttons)]))
             content.append(label(name, "", True))
@@ -546,6 +548,143 @@ class Panel:
         self.sort_processes()
         self.body.append(table)
 
+    def services(self):
+        bar = box()
+        user = Gtk.CheckButton(label="Мои службы", active=getattr(self, "user_scope", True))
+        failed = Gtk.CheckButton(label="Только сбои")
+        query = Gtk.Entry(placeholder_text="Имя или описание службы", hexpand=True)
+        status = label("", "mono")
+        result = label("", "green")
+        listing = box(True, 2)
+        entries = {}
+        progress = [False]
+
+        def draw(*_):
+            while child := listing.get_first_child():
+                listing.remove(child)
+            q = query.get_text().strip().casefold()
+            errors = sum(item["active"] == "failed" for item in entries.values())
+            active = sum(item["active"] == "active" for item in entries.values())
+            found = 0
+            for name, item in sorted(entries.items(), key=lambda pair: (
+                    pair[1]["active"] != "failed", pair[1]["active"] != "active", pair[0])):
+                if failed.get_active() and item["active"] != "failed":
+                    continue
+                if q not in (name + " " + item["description"]).casefold():
+                    continue
+                found += 1
+                row = box()
+                title = button(name, lambda n=name: details(n))
+                title.set_hexpand(True)
+                title.set_tooltip_text(item["description"] or name)
+                row.append(title)
+                for key, width in (("active", 105), ("sub", 112), ("state", 130)):
+                    cell = label(item[key], "mono")
+                    cell.set_size_request(width, -1)
+                    if item[key] == "failed":
+                        cell.add_css_class("hot")
+                    elif item[key] == "active":
+                        cell.add_css_class("green")
+                    row.append(cell)
+                listing.append(row)
+            scope = "Пользователь" if user.get_active() else "Система · только чтение"
+            status.set_text(f"{scope}   │   Всего {len(entries)}   │   Активны {active}   │   Сбои {errors}   │   Найдено {found}")
+
+        def details(name):
+            item = entries[name]
+            window = Gtk.Window(title="Служба systemd", modal=True, transient_for=self.window)
+            panel = box(True)
+            for side in ("top", "bottom", "start", "end"):
+                getattr(panel, "set_margin_" + side)(18)
+            window.set_child(panel)
+            panel.append(label(name, "green"))
+            desc = label(item["description"] or "Описание отсутствует")
+            desc.set_wrap(True)
+            desc.set_max_width_chars(72)
+            panel.append(desc)
+            panel.append(label("   /   ".join(item[k] for k in ("active", "sub", "state")), "mono"))
+            actions = box()
+            actions.append(button("Закрыть", window.close))
+            own = Path("/proc/self/cgroup").read_text().strip().split("/")
+            if (user.get_active() and name not in own and not progress[0]
+                    and re.fullmatch(r"[a-zA-Z0-9_:][a-zA-Z0-9_:@.-]*\.service", name)
+                    and not name.endswith("@.service")):
+                panel.append(label("Действие затронет текущий сеанс. Автозапуск не изменится."))
+                def apply(verb):
+                    window.destroy()
+                    load(verb, name)
+                running = item["active"] == "active"
+                for verb, text in (("start", "Запустить"), ("restart", "Перезапустить"), ("stop", "Остановить")):
+                    if (verb == "start") == running:
+                        continue
+                    if verb != "stop" and item["state"].startswith("masked"):
+                        continue
+                    actions.append(button(text, lambda v=verb: apply(v)))
+            else:
+                panel.append(label("Доступен только просмотр.", "muted"))
+            panel.append(actions)
+            window.present()
+
+        def load(verb=None, name=None):
+            if progress[0]:
+                return
+            progress[0] = True
+            self.user_scope = local = user.get_active()
+            bar.set_sensitive(False)
+            listing.set_sensitive(False)
+            result.set_text("Запрос к systemd…")
+            base = ["/usr/bin/systemctl", "--no-pager", "--no-ask-password",
+                    "--user" if local else "--system"]
+
+            def done(data, message):
+                progress[0] = False
+                entries.clear()
+                entries.update(data)
+                bar.set_sensitive(True)
+                listing.set_sensitive(True)
+                result.set_text(message)
+                draw()
+
+            def worker():
+                message = ""
+                data = {}
+                try:
+                    if verb:
+                        if not local or verb not in ("start", "stop", "restart"):
+                            raise ValueError
+                        code = subprocess.run(base + [verb, "--", name], capture_output=True, timeout=30).returncode
+                        message = f"{name} · {verb} · " + ("выполнено" if not code else f"ошибка {code}")
+                    def read_units(cmd):
+                        args = base + [cmd, "--type=service", "--output=json"]
+                        if cmd == "list-units":
+                            args.append("--all")
+                        return json.loads(subprocess.check_output(args, timeout=12, stderr=subprocess.PIPE))
+                    loaded = read_units("list-units")
+                    files = read_units("list-unit-files")
+                    for unit in loaded:
+                        data[unit["unit"]] = dict(unit, state="—")
+                    for file in files:
+                        data.setdefault(file["unit_file"], dict(active="inactive", sub="—",
+                                        description=""))["state"] = file["state"]
+                    if name in data:
+                        message += " · " + data[name]["active"]
+                except subprocess.TimeoutExpired:
+                    message = "Истекло время ожидания. Обновите список для проверки состояния."
+                except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+                    message = "Не удалось получить состояние systemd. Повторите запрос."
+                    data.clear()
+                GLib.idle_add(done, data, message)
+            threading.Thread(target=worker, daemon=True).start()
+
+        user.connect("toggled", lambda _: load())
+        failed.connect("toggled", draw)
+        query.connect("changed", draw)
+        for widget in (user, failed, query, button("Обновить список", load)):
+            bar.append(widget)
+        for widget in (bar, status, result, label("Служба   /   Состояние   /   Подсостояние   /   Файл юнита", "muted"), listing):
+            self.body.append(widget)
+        load()
+
     def check_updates(self):
         self.updating = True
         self.update_text = "Синхронизация отдельной базы пакетов…"
@@ -601,6 +740,8 @@ class Panel:
             (b.add_css_class if key == page else b.remove_css_class)("active")
         if not self.groups:
             return
+        if page == "Службы":
+            self.services()
         if page == "Обзор":
             self.overview()
         if page == "Ресурсы":

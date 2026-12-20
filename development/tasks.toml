@@ -386,7 +386,7 @@ weight = 5
 dimension = "implementation"
 depends = []
 files = ["hub/monitor.py", "tests/test_hub_monitor.py", "hub/fron.py", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/README.md"]
-evidence = ["development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261220-1558-EKT-40-hub.md"]
+evidence = ["development/sessions/20261220-1636-EKT-44-services.md", "development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261220-1558-EKT-40-hub.md"]
 
 [tasks.M12-T05]
 title = "Управление системой"
@@ -396,7 +396,7 @@ weight = 5
 dimension = "implementation"
 depends = ["M11-T01"]
 files = ["hub/fron.py", "hub/monitor.py", "tests/test_hub_monitor.py"]
-evidence = ["development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1603-EKT-41-monitor.md"]
+evidence = ["development/sessions/20261220-1636-EKT-44-services.md", "development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1603-EKT-41-monitor.md"]
 
 [tasks.M12-T06]
 title = "Требования к производительности Fron Hub"
