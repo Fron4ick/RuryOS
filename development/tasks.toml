@@ -245,18 +245,22 @@ depends = []
 [tasks.M08-T01]
 title = "Современное терминальное окружение"
 section = "11"
-status = "BACKLOG"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/terminal/terminal.py"]
+evidence = ["development/sessions/20261220-1548-EKT-39-fron.md"]
 
 [tasks.M09-T01]
 title = "Общие инструменты"
 section = "12.1"
-status = "BACKLOG"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/devtools.py"]
+evidence = ["development/sessions/20261220-1548-EKT-39-fron.md"]
 
 [tasks.M09-T02]
 title = "Python"
@@ -277,10 +281,12 @@ depends = []
 [tasks.M09-T04]
 title = "C и C++"
 section = "12.4"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["templates/cpp/smoke.py"]
+evidence = ["development/sessions/20261220-1548-EKT-39-fron.md"]
 
 [tasks.M09-T05]
 title = "C# и .NET"
@@ -365,10 +371,12 @@ depends = []
 [tasks.M12-T03]
 title = "Интерфейс"
 section = "14.3"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
+files = ["development/Fron.html"]
+evidence = ["development/sessions/20261220-1548-EKT-39-fron.md"]
 
 [tasks.M12-T04]
 title = "Разделы приложения"
@@ -449,16 +457,18 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["installer/virtualbox/README.md", "installer/virtualbox/RECOVERY.md", "installer/virtualbox/check_recovery.py", "tests/test_recovery.py", "installer/virtualbox/restic_drill.py", "tests/test_restic_drill.py", "installer/workstation/export_config.py", "tests/test_export_config.py", "installer/workstation/CONFIG.md"]
-evidence = ["development/sessions/20261212-2236-EKT-34-virtualbox.md", "development/sessions/20261213-2137-EKT-36-recovery.md", "development/sessions/20261213-2158-EKT-37-restic.md", "development/sessions/20261213-2240-EKT-38-external.md"]
+files = ["installer/recovery/snapper_policy.py", "installer/virtualbox/README.md", "installer/virtualbox/RECOVERY.md", "installer/virtualbox/check_recovery.py", "tests/test_recovery.py", "installer/virtualbox/restic_drill.py", "tests/test_restic_drill.py", "installer/workstation/export_config.py", "tests/test_export_config.py", "installer/workstation/CONFIG.md"]
+evidence = ["development/sessions/20261220-1548-EKT-39-fron.md", "development/sessions/20261212-2236-EKT-34-virtualbox.md", "development/sessions/20261213-2137-EKT-36-recovery.md", "development/sessions/20261213-2158-EKT-37-restic.md", "development/sessions/20261213-2240-EKT-38-external.md"]
 
 [tasks.M05-T02]
 title = "Обновления и обслуживание"
 section = "19"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
+files = ["installer/recovery/update_check.py"]
+evidence = ["development/sessions/20261220-1548-EKT-39-fron.md"]
 
 [tasks.M11-T01]
 title = "Конфигурация и воспроизводимость"
@@ -467,8 +477,8 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["installer/workstation/workstation.toml", "installer/workstation/workstation.py", "tests/test_workstation.py"]
-evidence = ["development/sessions/20261213-2122-EKT-35-workstation.md"]
+files = ["cli/fronctl", "installer/workstation/workstation.toml", "installer/workstation/workstation.py", "tests/test_workstation.py"]
+evidence = ["development/sessions/20261220-1548-EKT-39-fron.md", "development/sessions/20261213-2122-EKT-35-workstation.md"]
 
 [tasks.M00-T02]
 title = "Структура репозитория"
