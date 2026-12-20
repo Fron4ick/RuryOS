@@ -7,6 +7,9 @@ import shutil
 import subprocess
 import threading
 import tomllib
+import sys
+from collections import deque
+import time
 
 import gi
 gi.require_version("Gtk", "4.0")
@@ -14,6 +17,8 @@ gi.require_version("Gdk", "4.0")
 from gi.repository import Gdk, GioUnix, GLib, Gtk
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import monitor
 APP = Gtk.Application(application_id="io.ruryos.Fron")
 CATALOG = [
     ("Ghostty", "com.mitchellh.ghostty", "ghostty"),
@@ -44,6 +49,8 @@ label {color:#edf5ff;}
 .big {font-size:28px; font-weight:700;}
 .muted {color:#a7b9cc; font-size:14px;}
 .green {color:#7aebcf; font-weight:bold;}
+.warn {color:#ffc57c; font-weight:bold;}
+.bad {color:#ff9797; font-weight:bold;}
 .hero {background:linear-gradient(115deg,#124943,#203756);border-radius:18px;padding:16px;}
 .card {background:#192331; padding:12px; border-radius:14px;}
 .page button,.side button,entry {background:#1b2737; color:#eff6ff; border:1px solid #2d3e51;
@@ -106,7 +113,14 @@ class Panel:
         side.append(label("RuryOS    /    COSMIC", "muted"))
         self.buttons = {}
         self.current = "Обзор"
-        for name in ("Обзор", "Программы", "Пакеты", "Команды"):
+        self.samples = [deque(maxlen=60) for _ in range(3)]
+        self.ticks = self.report = None
+        self.busy = False
+        self.notice = ""
+        self.charts = []
+        self.timer = None
+        self.last_sample = 0
+        for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Команды"):
             b = button(name, lambda n=name: self.go(n))
             side.append(b)
             self.buttons[name] = b
@@ -134,6 +148,7 @@ class Panel:
         page.append(scroll)
         self.installed, self.groups = {}, {}
         self.window.maximize()
+        self.window.connect("close-request", self.close)
         self.window.present()
         self.refresh()
 
@@ -161,10 +176,152 @@ class Panel:
         self.current = name
         self.search.set_text("")
         self.render()
+        if name == "Диагностика" and not self.report and not self.busy:
+            self.check(False)
+
+    def close(self, *_):
+        if self.timer:
+            GLib.source_remove(self.timer)
+            self.timer = None
+        return False
+
+    def plot(self, area, ctx, width, height, index):
+        color = [(0.40, 0.92, 0.78), (0.50, 0.70, 1), (1, 0.74, 0.43)][index]
+        ctx.set_source_rgba(1, 1, 1, 0.1)
+        ctx.set_line_width(1)
+        for i in range(5):
+            y = 4 + i * (height-8)/4
+            ctx.move_to(0, y)
+            ctx.line_to(width, y)
+        ctx.stroke()
+        values = self.samples[index]
+        if not values:
+            return
+        for i, value in enumerate(values):
+            x = width * (60-len(values)+i)/59
+            y = height-4 - (height-8)*value/100
+            ctx.line_to(x, y)
+        ctx.set_source_rgb(*color)
+        ctx.set_line_width(2.5)
+        ctx.stroke_preserve()
+        ctx.line_to(width, height)
+        ctx.line_to(width*(60-len(values))/59, height)
+        ctx.set_source_rgba(*color, 0.14)
+        ctx.fill()
+
+    def tick(self):
+        if not self.window.get_mapped():
+            return True
+        try:
+            ticks, sizes = monitor.sample()
+            now = time.monotonic()
+            if now - self.last_sample > 2.5:
+                self.ticks = None
+                for history in self.samples:
+                    history.clear()
+            self.last_sample = now
+            values = [monitor.load(self.ticks, ticks)] + [100*u/t for u, t in sizes]
+            self.ticks = ticks
+            for i, (metric, info, area) in enumerate(self.charts):
+                if values[i] is None:
+                    continue
+                self.samples[i].append(values[i])
+                metric.set_text(f"{values[i]:.1f} %")
+                if i:
+                    used, total = sizes[i-1]
+                    info.set_text(f"{used/2**30:.1f} из {total/2**30:.1f} ГиБ")
+                area.queue_draw()
+        except (OSError, KeyError, ValueError, ZeroDivisionError):
+            self.stamp.set_text("Данные недоступны")
+        return True
+
+    def resources(self):
+        self.body.append(label("Загрузка за последнюю минуту  ·  обновление каждую секунду", "muted"))
+        for index, name in enumerate(("Процессор", "Оперативная память", "Системный диск  /")):
+            card = box(True, 4)
+            card.add_css_class("card")
+            top = box()
+            top.append(label(name, "green", True))
+            info = label(f"{os.cpu_count()} логических CPU" if not index else "", "muted")
+            metric = label("…", "title")
+            top.append(info)
+            top.append(metric)
+            card.append(top)
+            graph = Gtk.DrawingArea(content_height=80)
+            graph.set_draw_func(self.plot, index)
+            self.charts.append((metric, info, graph))
+            card.append(graph)
+            self.body.append(card)
+        self.tick()
+        self.timer = GLib.timeout_add(1000, self.tick)
+
+    def check(self, online):
+        if self.busy:
+            return
+        self.busy = True
+        self.notice = "Проверка системы…"
+        self.render()
+        def worker():
+            try:
+                report = monitor.diagnose(online)
+            except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
+                report = None
+            GLib.idle_add(self.received, report)
+        threading.Thread(target=worker, daemon=True).start()
+
+    def received(self, report):
+        self.busy = False
+        self.report = report
+        self.notice = "" if report else "Нет данных. Проверьте установку fronctl."
+        self.render()
+
+    def save(self):
+        try:
+            self.notice = "Сохранено в ~/" + monitor.export(self.report, Path.home())
+        except OSError:
+            self.notice = "Не удалось создать файл. Повторите через секунду."
+        self.render()
+
+    def diagnostics(self):
+        row = box()
+        row.append(button("Проверить систему", lambda: self.check(False)))
+        row.append(button("Проверить зеркала и новости", lambda: self.check(True)))
+        if self.report and not self.busy:
+            row.append(button("Сохранить отчёт", self.save))
+        row.set_sensitive(not self.busy)
+        self.body.append(row)
+        if self.notice:
+            self.body.append(label(self.notice, "muted"))
+        if self.busy or not self.report:
+            return
+        checks = self.report["checks"]
+        mode = "Сеть и система" if self.report["mode"] == "online" else "Локальная проверка"
+        self.body.append(label(mode + "   ·   " + self.report["time"][11:19] +
+                               "   ·   Обновления не устанавливаются", "muted"))
+        cards = box()
+        cards.set_homogeneous(True)
+        states = {False: ("Требуют внимания", "bad"), None: ("Нет данных", "warn"), True: ("В норме", "green")}
+        for key in (True, False, None):
+            title, style = states[key]
+            card = box()
+            card.add_css_class("card")
+            card.append(label(title, "muted", True))
+            card.append(label(str(list(checks.values()).count(key)), style))
+            cards.append(card)
+        self.body.append(cards)
+        for key, (title, style) in states.items():
+            for field, value in checks.items():
+                if value is key:
+                    row = box()
+                    row.append(label(monitor.CHECKS[field], "", True))
+                    row.append(label(title, style))
+                    self.body.append(row)
 
     def launch(self, info, name):
         try:
-            info.launch([], None)
+            context = self.window.get_display().get_app_launch_context()
+            context.unsetenv("GSK_RENDERER")
+            info.launch([], context)
             self.stamp.set_text("Запуск · " + name)
         except GLib.Error:
             self.stamp.set_text("Ошибка запуска")
@@ -198,6 +355,8 @@ class Panel:
         self.body.append(label("Быстрый запуск", "title"))
 
     def render(self):
+        self.close()
+        self.charts.clear()
         while child := self.body.get_first_child():
             self.body.remove(child)
         q = self.search.get_text().strip().casefold()
@@ -209,6 +368,10 @@ class Panel:
             return
         if page == "Обзор":
             self.overview()
+        if page == "Ресурсы":
+            self.resources()
+        elif page == "Диагностика":
+            self.diagnostics()
         if page in ("Обзор", "Программы", "Поиск"):
             grid = Gtk.Grid(column_spacing=12, row_spacing=12, column_homogeneous=True)
             num = 0
