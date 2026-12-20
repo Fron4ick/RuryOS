@@ -1,5 +1,7 @@
 # История изменений
 
+Сессия 42 · [Системный обзор Fron Hub](development/Fron-Desktop.png) в COSMIC, графики и фильтруемая таблица процессов. [Дневник](development/sessions/20261220-1615-EKT-42-desktop.md). Далее проверить 1024×768 и длительную нагрузку.
+
 Сессия 41 · [Ресурсы](development/Fron-Resources.png) и [диагностика](development/Fron-Diagnostics.png) в COSMIC, экспорт JSON. [Дневник](development/sessions/20261220-1603-EKT-41-monitor.md). Далее измерить PSS на ноутбуке, проверить длительную работу и малые окна.
 
 Сессия 40 · [Окно Fron Hub](development/Fron-Hub.png) · [Дневник](development/sessions/20261220-1558-EKT-40-hub.md). В RuryOS-Workstation39 установлен нативный прототип. Запуск через gtk-launch io.ruryos.Fron. Далее интегрировать диагностику и адаптивную компоновку.

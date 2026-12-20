@@ -41,25 +41,31 @@ CATALOG = [
     ("mpv", "mpv", "mpv"),
 ]
 CSS = b"""
-window, viewport, scrolledwindow {background:#0e141e; color:#edf5ff;}
-label {color:#edf5ff;}
-.side {background:#151e2b; padding:24px 16px;}
-.page {padding:16px 22px;}
-.title {font-size:25px; font-weight:800;}
-.big {font-size:28px; font-weight:700;}
-.muted {color:#a7b9cc; font-size:14px;}
-.green {color:#7aebcf; font-weight:bold;}
-.warn {color:#ffc57c; font-weight:bold;}
-.bad {color:#ff9797; font-weight:bold;}
-.hero {background:linear-gradient(115deg,#124943,#203756);border-radius:18px;padding:16px;}
-.card {background:#192331; padding:12px; border-radius:14px;}
-.page button,.side button,entry {background:#1b2737; color:#eff6ff; border:1px solid #2d3e51;
- border-radius:12px; box-shadow:none; padding:11px 14px;}
-.page button:hover,.side button:hover {background:#2c4257;}
-.side button.active {background:#23504c; border-color:#367364;}
-button.active label {color:#92ffe0;}
-progressbar trough {background:#344258;}
-progressbar progress {background:#70dfc2; min-height:6px;}
+window, viewport, scrolledwindow {background:#171a1e;color:#e3e7ed;}
+label {color:#dae0e8;font-size:14px;}
+.side {background:#22262c;border-right:1px solid #44494f;padding:10px 0;}
+.page {padding:10px 14px;}
+.title {font-size:18px;font-weight:600;}
+.muted {color:#a7b2c1;font-size:13px;}
+.green {color:#8ac8fa;font-weight:bold;}
+.warn {color:#ffc57c;}
+.bad {color:#ff9797;}
+.card {background:#1d2126; border:1px solid #41464e; padding:9px;}
+.page button,.side button,entry {background:#30353d;border:1px solid #4b515a;
+ border-radius:2px;box-shadow:none;padding:5px 10px;min-height:20px;}
+.side button {background:transparent;border:0;border-left:3px solid transparent;
+ border-radius:0;padding:8px 12px;}
+.page button:hover,.side button:hover {background:#384658;}
+.side button.active {background:#284766;border-left-color:#61b8ff;}
+.side button.active label {color:white;}
+.section {background:#292e35;border-bottom:1px solid #4b515a;padding:6px 10px;}
+.strip {background:#21252a;padding:4px 9px;border-bottom:1px solid #31373e;}
+.mono {font-family:monospace;font-size:13px;}
+.even {background:#20242a;}
+.table label.mono {padding:0 6px;}
+.table label.hot {color:#ffd27a;}
+.table label.memory {color:#9bcaff;}
+.table button {border-radius:0;padding:2px 6px;}
 """
 
 
@@ -103,14 +109,24 @@ class Panel:
         Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css, 600)
         shell = box(False, 0)
         self.window.set_child(shell)
-        side = box(True, 9)
+        side = box(True, 1)
+        side.set_hexpand(False)
+        side.set_size_request(186, -1)
         side.add_css_class("side")
         shell.append(side)
         brand = box()
-        brand.append(Gtk.Image(icon_name="io.ruryos.Fron", pixel_size=38))
+        brand.set_margin_start(12)
+        brand.append(Gtk.Image(icon_name="io.ruryos.Fron", pixel_size=26))
         brand.append(label("Fron Hub", "title"))
         side.append(brand)
-        side.append(label("RuryOS    /    COSMIC", "muted"))
+        side.append(label("   СИСТЕМА", "muted"))
+        self.order = 4
+        self.reverse = True
+        self.running = False
+        self.prev_proc = {}
+        self.rows = []
+        self.frozen = False
+        self.proc_filter = ""
         self.buttons = {}
         self.current = "Обзор"
         self.samples = [deque(maxlen=60) for _ in range(3)]
@@ -123,15 +139,22 @@ class Panel:
         for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Команды"):
             b = button(name, lambda n=name: self.go(n))
             side.append(b)
+            icons = ["computer-symbolic", "utilities-system-monitor-symbolic", "emblem-system-symbolic",
+                     "view-grid-symbolic", "package-x-generic-symbolic", "utilities-terminal-symbolic"]
+            content = box()
+            content.append(Gtk.Image(icon_name=icons[len(self.buttons)]))
+            content.append(label(name, "", True))
+            b.set_child(content)
             self.buttons[name] = b
         spacer = box()
         spacer.set_vexpand(True)
         side.append(spacer)
         self.stamp = label("Загрузка…", "muted")
+        self.stamp.set_margin_start(10)
         side.append(self.stamp)
         self.refresh_button = button("Обновить данные", self.refresh)
         side.append(self.refresh_button)
-        page = box(True, 18)
+        page = box(True, 9)
         page.add_css_class("page")
         shell.append(page)
         bar = box()
@@ -143,7 +166,7 @@ class Panel:
         bar.append(self.search)
         page.append(bar)
         scroll = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
-        self.body = box(True, 16)
+        self.body = box(True, 7)
         scroll.set_child(self.body)
         page.append(scroll)
         self.installed, self.groups = {}, {}
@@ -189,6 +212,11 @@ class Panel:
         color = [(0.40, 0.92, 0.78), (0.50, 0.70, 1), (1, 0.74, 0.43)][index]
         ctx.set_source_rgba(1, 1, 1, 0.1)
         ctx.set_line_width(1)
+        for i in range(11):
+            x = i * width / 10
+            ctx.move_to(x, 4)
+            ctx.line_to(x, height-4)
+
         for i in range(5):
             y = 4 + i * (height-8)/4
             ctx.move_to(0, y)
@@ -202,7 +230,7 @@ class Panel:
             y = height-4 - (height-8)*value/100
             ctx.line_to(x, y)
         ctx.set_source_rgb(*color)
-        ctx.set_line_width(2.5)
+        ctx.set_line_width(1.6)
         ctx.stroke_preserve()
         ctx.line_to(width, height)
         ctx.line_to(width*(60-len(values))/59, height)
@@ -222,6 +250,9 @@ class Panel:
             self.last_sample = now
             values = [monitor.load(self.ticks, ticks)] + [100*u/t for u, t in sizes]
             self.ticks = ticks
+            if self.current == "Обзор" and not self.running and not self.frozen:
+                self.running = True
+                threading.Thread(target=self.process_sample, daemon=True).start()
             for i, (metric, info, area) in enumerate(self.charts):
                 if values[i] is None:
                     continue
@@ -236,22 +267,33 @@ class Panel:
         return True
 
     def resources(self):
-        self.body.append(label("Загрузка за последнюю минуту  ·  обновление каждую секунду", "muted"))
+        compact = self.current == "Обзор"
+        charts = box(not compact, 0 if compact else 6)
+        charts.set_homogeneous(True)
+        self.body.append(charts)
         for index, name in enumerate(("Процессор", "Оперативная память", "Системный диск  /")):
-            card = box(True, 4)
+            card = box(True, 3)
             card.add_css_class("card")
             top = box()
             top.append(label(name, "green", True))
             info = label(f"{os.cpu_count()} логических CPU" if not index else "", "muted")
             metric = label("…", "title")
-            top.append(info)
+            if not compact:
+                top.append(info)
             top.append(metric)
             card.append(top)
-            graph = Gtk.DrawingArea(content_height=80)
+            graph = Gtk.DrawingArea(content_height=92 if compact else 106)
             graph.set_draw_func(self.plot, index)
             self.charts.append((metric, info, graph))
             card.append(graph)
-            self.body.append(card)
+            bottom = box()
+            if compact:
+                bottom.append(info)
+            scale = label("60 с   ·   0–100%", "muted", True)
+            scale.set_xalign(1)
+            bottom.append(scale)
+            card.append(bottom)
+            charts.append(card)
         self.tick()
         self.timer = GLib.timeout_add(1000, self.tick)
 
@@ -326,33 +368,127 @@ class Panel:
         except GLib.Error:
             self.stamp.set_text("Ошибка запуска")
 
+    def process_sample(self):
+        try:
+            import psutil
+            now = time.monotonic()
+            fresh, rows = {}, []
+            for proc in psutil.process_iter():
+                try:
+                    with proc.oneshot():
+                        key = (proc.pid, proc.create_time())
+                        times = proc.cpu_times()
+                        total = times.user + times.system
+                        fresh[key] = (now, total)
+                        last = self.prev_proc.get(key)
+                        percent = max(0, (total-last[1])*100/(now-last[0])) if last else 0
+                        rows.append((proc.pid, proc.name()[:25], proc.status(),
+                                     proc.num_threads(), proc.memory_info().rss, percent))
+                except (psutil.Error, OSError):
+                    continue
+            self.prev_proc = fresh
+            ram = psutil.swap_memory()
+            avg = "  ".join(f"{n:.2f}" for n in os.getloadavg())
+            minutes = int((time.time()-psutil.boot_time())/60)
+            summary = (f"Процессы {len(rows)}   │   Потоки {sum(r[3] for r in rows)}"
+                       f"   │   Load avg {avg}   │   Swap {ram.used/2**20:.0f} / {ram.total/2**20:.0f} МиБ"
+                       f"   │   Uptime {minutes//60} ч {minutes%60:02} мин")
+        except (ImportError, OSError, ValueError):
+            rows, summary = [], "Недоступно · проверьте python-psutil и /proc"
+        GLib.idle_add(self.show_processes, rows, summary)
+
+    def show_processes(self, rows, summary):
+        self.running = False
+        if self.frozen:
+            return
+        self.rows = rows
+        self.summary_text = summary
+        if self.current == "Обзор" and not self.search.get_text():
+            self.summary.set_text(summary)
+            self.sort_processes()
+
+    def sort_processes(self, index=None):
+        if index is not None:
+            self.reverse = not self.reverse if index == self.order else index in (3, 4, 5)
+            self.order = index
+        for i, (head, name) in enumerate(self.headers):
+            arrow = "  ▼" if self.reverse else "  ▲"
+            head.set_label(name + (arrow if i == self.order else ""))
+        query = self.proc_filter.casefold()
+        rows = sorted((r for r in self.rows if query in r[1].casefold() or query in str(r[0])),
+                      key=lambda row: row[self.order], reverse=self.reverse)
+        self.counter.set_text(f"{min(len(rows), len(self.cells))} из {len(rows)}")
+        for i, cells in enumerate(self.cells):
+            values = [""] * 6
+            if i < len(rows):
+                pid, name, state, threads, rss, percent = rows[i]
+                values = [str(pid), name, state, str(threads), f"{rss/2**20:.1f}", f"{percent:.1f}"]
+            for widget, value in zip(cells, values):
+                if widget.get_text() != value:
+                    widget.set_text(value)
+            if i < len(rows) and rows[i][5] >= 10:
+                cells[5].add_css_class("hot")
+            else:
+                cells[5].remove_css_class("hot")
+
+    def filter_rows(self, entry):
+        self.proc_filter = entry.get_text().strip()
+        self.sort_processes()
+
+    def pause_rows(self, toggle):
+        self.frozen = toggle.get_active()
+        toggle.set_label("Продолжить" if self.frozen else "Пауза")
+
     def overview(self):
-        hero = box(True, 6)
-        hero.add_css_class("hero")
-        hero.append(label("CACHYOS   /   DEVELOPER", "green"))
-        hero.append(label("Рабочая станция", "big"))
-        hero.append(label(f"Linux {platform.release()}    ·    {len(self.installed)} пакетов в системе"))
-        self.body.append(hero)
-        cards = box()
-        cards.set_homogeneous(True)
-        all_names = set().union(*self.groups.values())
-        disk = shutil.disk_usage("/")
-        stats = [("Профиль", len(all_names.intersection(self.installed)), len(all_names), ""),
-                 ("Свободно на диске", disk.free/2**30, disk.total/2**30, " ГиБ")]
-        ram = {}
-        for row in Path("/proc/meminfo").read_text().splitlines():
-            if row.startswith(("MemTotal:", "MemAvailable:")):
-                ram[row.split(":")[0]] = int(row.split()[1])/2**20
-        stats.append(("Доступно памяти", ram["MemAvailable"], ram["MemTotal"], " ГиБ"))
-        for title, count, total, unit in stats:
-            card = box(True, 8)
-            card.add_css_class("card")
-            card.append(label(title, "muted"))
-            card.append(label(f"{count:.1f}{unit}" if unit else f"{count} / {total}", "title"))
-            card.append(Gtk.ProgressBar(fraction=count/total))
-            cards.append(card)
-        self.body.append(cards)
-        self.body.append(label("Быстрый запуск", "title"))
+        info = box()
+        info.add_css_class("section")
+        info.append(label("CachyOS Linux", "green"))
+        info.append(label(platform.release() + "   /   COSMIC", "mono", True))
+        names = set().union(*self.groups.values())
+        info.append(label(f"Профиль {len(names.intersection(self.installed))}/{len(names)}    ·    Пакеты {len(self.installed)}"))
+        self.body.append(info)
+        self.summary = label(getattr(self, "summary_text", "Чтение процессов…"), "mono")
+        self.summary.add_css_class("strip")
+        self.resources()
+        self.body.append(self.summary)
+        tools = box()
+        tools.append(label("Процессы", "green"))
+        self.counter = label("", "muted", True)
+        tools.append(self.counter)
+        entry = Gtk.Entry(placeholder_text="Имя процесса или PID", text=self.proc_filter)
+        entry.set_width_chars(23)
+        entry.connect("changed", self.filter_rows)
+        tools.append(entry)
+        toggle = Gtk.ToggleButton(active=self.frozen, label="Продолжить" if self.frozen else "Пауза")
+        toggle.connect("toggled", self.pause_rows)
+        tools.append(toggle)
+        self.body.append(tools)
+        table = Gtk.Grid(column_spacing=1, hexpand=True)
+        table.add_css_class("table")
+        self.headers, self.cells = [], []
+        for i, title in enumerate(("PID", "Процесс", "Состояние", "Потоки", "RSS, МиБ", "CPU, %")):
+            head = button(title, lambda n=i: self.sort_processes(n))
+            head.set_hexpand(i == 1)
+            if i == 5:
+                head.set_tooltip_text("100 % соответствует одному логическому процессору")
+            table.attach(head, i, 0, 1, 1)
+            self.headers.append((head, title))
+        for r in range(25):
+            cells = []
+            for i in range(6):
+                cell = label("", "mono")
+                if i == 4:
+                    cell.add_css_class("memory")
+                cell.set_xalign(0 if i in (1, 2) else 1)
+                cell.set_size_request((78, 200, 150, 100, 120, 110)[i], 24)
+                if r % 2 == 0:
+                    cell.add_css_class("even")
+                cell.set_margin_end(3)
+                table.attach(cell, i, r+1, 1, 1)
+                cells.append(cell)
+            self.cells.append(cells)
+        self.sort_processes()
+        self.body.append(table)
 
     def render(self):
         self.close()
@@ -372,8 +508,8 @@ class Panel:
             self.resources()
         elif page == "Диагностика":
             self.diagnostics()
-        if page in ("Обзор", "Программы", "Поиск"):
-            grid = Gtk.Grid(column_spacing=12, row_spacing=12, column_homogeneous=True)
+        if page in ("Программы", "Поиск"):
+            grid = Gtk.Grid(column_spacing=1, row_spacing=1, column_homogeneous=True)
             num = 0
             for name, appid, package in CATALOG:
                 if q not in (name + " " + package).casefold():
@@ -383,7 +519,7 @@ class Panel:
                     continue
                 tile = button("", lambda i=info, n=name: self.launch(i, n))
                 content = box()
-                content.append(Gtk.Image(gicon=info.get_icon(), pixel_size=38))
+                content.append(Gtk.Image(gicon=info.get_icon(), pixel_size=26))
                 details = box(True, 2)
                 details.append(label(name))
                 details.append(label(self.installed.get(package, "Открыть"), "muted"))
@@ -391,8 +527,6 @@ class Panel:
                 tile.set_child(content)
                 grid.attach(tile, num % 3, num // 3, 1, 1)
                 num += 1
-                if page == "Обзор" and num == 9:
-                    break
             if num:
                 self.body.append(grid)
         if page in ("Пакеты", "Поиск"):
