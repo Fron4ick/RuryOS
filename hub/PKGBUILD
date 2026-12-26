@@ -1,0 +1,23 @@
+# Maintainer: RuryOS
+pkgname=fron-hub
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Fron Hub — центр управления рабочей станцией RuryOS"
+arch=('any')
+url="https://github.com/ruryos"
+license=('MIT')
+depends=('python' 'python-gobject' 'gtk4' 'python-psutil' 'pacman-contrib')
+makedepends=()
+
+package() {
+  install -Dm755 fron.py "${pkgdir}/opt/fron/hub/fron.py"
+  install -Dm644 monitor.py "${pkgdir}/opt/fron/hub/monitor.py"
+  install -Dm644 history.py "${pkgdir}/opt/fron/hub/history.py"
+  install -Dm755 fron-snapshots "${pkgdir}/usr/local/libexec/fron-snapshots"
+  install -Dm755 fron-upgrade "${pkgdir}/usr/local/libexec/fron-upgrade"
+  install -Dm644 io.ruryos.Fron.desktop "${pkgdir}/usr/share/applications/io.ruryos.Fron.desktop"
+  install -Dm644 io.ruryos.Fron.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/io.ruryos.Fron.svg"
+  install -Dm644 io.ruryos.Fron.metainfo.xml "${pkgdir}/usr/share/metainfo/io.ruryos.Fron.metainfo.xml"
+  install -Dm644 io.ruryos.fron.snapshots.policy "${pkgdir}/usr/share/polkit-1/actions/io.ruryos.fron.snapshots.policy"
+  install -Dm644 io.ruryos.fron.upgrade.policy "${pkgdir}/usr/share/polkit-1/actions/io.ruryos.fron.upgrade.policy"
+}

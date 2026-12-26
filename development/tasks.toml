@@ -371,18 +371,20 @@ files = ["installer/devtools/neural.py", "installer/devtools/neural.toml", "inst
 [tasks.M12-T01]
 title = "Назначение"
 section = "14.1"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
+files = ["development/decisions/0011-fron-architecture.md", "development/decisions/0008-hub.md", "hub/fron.py"]
 
 [tasks.M12-T02]
 title = "Технологический стек"
 section = "14.2"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
+files = ["development/decisions/0011-fron-architecture.md", "development/decisions/0008-hub.md", "development/decisions/0007-fron.md"]
 
 [tasks.M12-T03]
 title = "Интерфейс"
@@ -459,10 +461,11 @@ depends = []
 [tasks.M12-T07]
 title = "Интеграция Fron Hub в COSMIC"
 section = "16"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
+files = ["hub/PKGBUILD", "hub/io.ruryos.Fron.metainfo.xml", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/integration.py", "tests/test_hub_integration.py"]
 
 [tasks.M07-T06]
 title = "Резервные и перспективные инструменты"
