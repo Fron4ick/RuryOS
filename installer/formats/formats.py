@@ -23,6 +23,7 @@ COMMANDS = {
     "libjxl": ("cjxl",),
     "poppler": ("pdftotext",),
     "djvulibre": ("djvudump",),
+    "perl-image-exiftool": ("exiftool",),
     "gst-plugins-good": (),
     "gst-plugins-bad": (),
     "gst-plugins-ugly": (),
