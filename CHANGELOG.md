@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-26 · сессия 49 · конфигурация mpv M10
+
+Сессия 49 · [Дневник](development/sessions/20261226-2243-EKT-49-mpv.md). Готовая сборка mpv в installer/mpv/: mpv.toml (пакеты §10.1), mpv.conf (gpu-next, аппаратное декодирование, возобновление, скриншоты), input.conf (Ctrl+0…9, F8, F9), семь профилей изображения profiles/, script-opts/ для uosc и thumbfast, README по скриптам и шейдерам. 292 теста, 2 пропущено, ошибок нет; fron-dev validate актуален. Далее проверить smoke и принять задачи.
+
 ## 2026-12-26 · сессия 48 · среды программирования M09
 
 Сессия 48 · [Дневник](development/sessions/20261226-2225-EKT-48-languages.md). Реализованы профили сред §12 для M09-T02…T11: python, rust, javascript, dotnet, java, languages, databases, containers, network в installer/devtools/ с общим toolkit.py. Добавлены шаблоны проектов templates/python (7), templates/rust (4), templates/javascript (5) со smoke.py. 283 теста, 2 пропущено, ошибок нет; fron-dev validate актуален. Далее проверить packages/check/smoke в CachyOS и принять задачи.

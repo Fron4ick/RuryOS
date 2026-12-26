@@ -197,50 +197,56 @@ evidence = ["development/sessions/20261213-2122-EKT-35-workstation.md", "develop
 [tasks.M10-T01]
 title = "Мультимедийная система и конфигурация mpv"
 section = "10"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/mpv/README.md", "installer/mpv/mpv.py"]
 
 [tasks.M10-T02]
 title = "Компоненты"
 section = "10.1"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/mpv/mpv.toml", "installer/mpv/scripts/README.md", "installer/mpv/shaders/README.md", "installer/mpv/mpv.py"]
 
 [tasks.M10-T03]
 title = "Интерфейс проигрывателя"
 section = "10.2"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/mpv/mpv.conf", "installer/mpv/script-opts/uosc.conf", "installer/mpv/script-opts/thumbfast.conf"]
 
 [tasks.M10-T04]
 title = "Профили изображения"
 section = "10.3"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/mpv/profiles/native.conf", "installer/mpv/profiles/battery.conf", "installer/mpv/profiles/cinema.conf", "installer/mpv/profiles/restoration.conf", "installer/mpv/profiles/anime.conf", "installer/mpv/profiles/hdr.conf", "installer/mpv/profiles/maximum-quality.conf"]
 
 [tasks.M10-T05]
 title = "Горячие клавиши"
 section = "10.4"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/mpv/input.conf"]
 
 [tasks.M10-T06]
 title = "Технические требования"
 section = "10.5"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/mpv/mpv.py", "installer/mpv/mpv.conf", "installer/mpv/input.conf", "installer/mpv/README.md", "tests/test_mpv.py"]
 
 [tasks.M08-T01]
 title = "Современное терминальное окружение"
