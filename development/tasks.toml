@@ -155,34 +155,38 @@ depends = []
 [tasks.M07-T01]
 title = "Универсальная поддержка накопителей"
 section = "7"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/storage/README.md", "installer/storage/storage.py"]
 
 [tasks.M07-T02]
 title = "Файловые системы"
 section = "7.1"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/storage/storage.toml", "installer/storage/storage.py", "installer/storage/README.md", "tests/test_storage_formats.py"]
 
 [tasks.M07-T03]
 title = "Внешние устройства"
 section = "7.2"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/storage/storage.toml", "installer/storage/storage.py", "installer/storage/README.md", "tests/test_storage_formats.py"]
 
 [tasks.M07-T04]
 title = "Поддержка файловых форматов"
 section = "8"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/formats/formats.toml", "installer/formats/formats.py", "installer/formats/README.md", "tests/test_storage_formats.py"]
 
 [tasks.M07-T05]
 title = "Обязательный комплект пользовательских приложений"

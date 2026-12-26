@@ -1,0 +1,8 @@
+schema = 1
+
+# R8-001 introduces the list. R8-018 lists the format support applications; the
+# format categories R8-002..017 are covered by these tools and the MIME setup,
+# documented in formats.md.
+
+[packages]
+R8-018 = ["ffmpeg", "gst-plugins-good", "gst-plugins-bad", "gst-plugins-ugly", "libarchive", "7zip", "unrar", "imagemagick", "libheif", "libjxl", "poppler", "djvulibre", "pandoc", "exiftool"]

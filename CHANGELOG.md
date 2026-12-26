@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-26 · сессия 52 · накопители и форматы
+
+Сессия 52 · [Дневник](development/sessions/20261226-2301-EKT-52-storage-formats.md). Профили поддержки накопителей §7 (storage.py: файловые утилиты и внешние устройства) и форматов §8 (formats.py: FFmpeg, GStreamer, libarchive, 7-Zip, ImageMagick, Poppler, Pandoc, ExifTool). 325 тестов, 2 пропущено, ошибок нет; fron-dev validate актуален.
+
 ## 2026-12-26 · сессия 51 · интеграция и архитектура Fron Hub
 
 Сессия 51 · [Дневник](development/sessions/20261226-2257-EKT-51-fron-integration.md). PKGBUILD, AppStream-метаданные, обновлённый Desktop Entry и checker hub/integration.py (§16). ADR-0011 фиксирует назначение и технологический стек Fron Hub (§14.1, §14.2). 316 тестов, 2 пропущено, ошибок нет; fron-dev validate актуален.

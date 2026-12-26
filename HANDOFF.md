@@ -1,5 +1,7 @@
 # Передача контекста · 2026-12-26
 
+Сессия 52 · [Накопители и форматы](development/sessions/20261226-2301-EKT-52-storage-formats.md). storage.py (§7) и formats.py (§8). 325 тестов, 2 пропущено, ошибок нет. Далее в CachyOS: storage.py и formats.py packages|check|smoke, сверить пакеты и проверить монтирование.
+
 Сессия 51 · [Интеграция и архитектура Fron Hub](development/sessions/20261226-2257-EKT-51-fron-integration.md). PKGBUILD, AppStream, Desktop Entry, hub/integration.py; ADR-0011 (назначение и стек). 316 тестов, 2 пропущено, ошибок нет. Далее в CachyOS: desktop-file-validate, appstreamcli validate, makepkg, запуск gtk-launch io.ruryos.Fron.
 
 Сессия 50 · [Нейросети, резервные инструменты, документация](development/sessions/20261226-2253-EKT-50-profiles.md). neural.py (§13), reserve.toml (23 карточки §17), sources.toml (18 источников §27). 310 тестов, 2 пропущено, ошибок нет. Далее в CachyOS: neural.py packages|check|smoke, reserve.py check, wiki.py check, сверить пакеты CUDA/PyTorch/ROCm.
