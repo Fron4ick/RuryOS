@@ -265,18 +265,20 @@ evidence = ["development/sessions/20261220-1548-EKT-39-fron.md"]
 [tasks.M09-T02]
 title = "Python"
 section = "12.2"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/python.py", "installer/devtools/python.toml", "installer/devtools/python.md", "templates/python/smoke.py", "tests/test_python_env.py", "tests/test_python_templates.py"]
 
 [tasks.M09-T03]
 title = "Rust"
 section = "12.3"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/rust.py", "installer/devtools/rust.toml", "installer/devtools/rust.md", "templates/rust/smoke.py", "tests/test_rust_env.py", "tests/test_rust_templates.py"]
 
 [tasks.M09-T04]
 title = "C и C++"
@@ -291,58 +293,65 @@ evidence = ["development/sessions/20261220-1548-EKT-39-fron.md"]
 [tasks.M09-T05]
 title = "C# и .NET"
 section = "12.5"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/dotnet.py", "installer/devtools/dotnet.toml", "installer/devtools/dotnet.md", "tests/test_dotnet_env.py"]
 
 [tasks.M09-T06]
 title = "JavaScript, TypeScript и веб-разработка"
 section = "12.6"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/javascript.py", "installer/devtools/javascript.toml", "installer/devtools/javascript.md", "templates/javascript/smoke.py", "tests/test_javascript_env.py", "tests/test_javascript_templates.py"]
 
 [tasks.M09-T07]
 title = "Java, Kotlin и Android"
 section = "12.7"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/java.py", "installer/devtools/java.toml", "installer/devtools/java.md", "tests/test_java_env.py"]
 
 [tasks.M09-T08]
 title = "Дополнительные языки"
 section = "12.8"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/languages.py", "installer/devtools/languages.toml", "installer/devtools/languages.md", "tests/test_languages_env.py"]
 
 [tasks.M09-T09]
 title = "Базы данных"
 section = "12.9"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/databases.py", "installer/devtools/databases.toml", "installer/devtools/databases.md", "tests/test_databases_env.py"]
 
 [tasks.M09-T10]
 title = "Контейнеризация и виртуализация"
 section = "12.10"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/containers.py", "installer/devtools/containers.toml", "installer/devtools/containers.md", "tests/test_containers_env.py"]
 
 [tasks.M09-T11]
 title = "Сетевые инструменты"
 section = "12.11"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/network.py", "installer/devtools/network.toml", "installer/devtools/network.md", "tests/test_network_env.py"]
 
 [tasks.M13-T01]
 title = "Нейросети и GPU-вычисления"

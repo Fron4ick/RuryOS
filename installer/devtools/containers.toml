@@ -1,0 +1,17 @@
+schema = 1
+
+# R12-10-001 introduces the list. R12-10-008 (KVM) is the kernel module enabled by
+# qemu-full and the kvm group, so it shares the qemu-full package. R12-10-012 and
+# R12-10-013 are documented in containers.md.
+
+[packages]
+R12-10-002 = ["podman"]
+R12-10-003 = ["buildah"]
+R12-10-004 = ["skopeo"]
+R12-10-005 = ["podman-compose"]
+R12-10-006 = ["distrobox"]
+R12-10-007 = ["qemu-full"]
+R12-10-008 = ["qemu-full"]
+R12-10-009 = ["libvirt"]
+R12-10-010 = ["virt-manager"]
+R12-10-011 = ["edk2-ovmf"]

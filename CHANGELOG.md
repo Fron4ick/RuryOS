@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-26 · сессия 48 · среды программирования M09
+
+Сессия 48 · [Дневник](development/sessions/20261226-2225-EKT-48-languages.md). Реализованы профили сред §12 для M09-T02…T11: python, rust, javascript, dotnet, java, languages, databases, containers, network в installer/devtools/ с общим toolkit.py. Добавлены шаблоны проектов templates/python (7), templates/rust (4), templates/javascript (5) со smoke.py. 283 теста, 2 пропущено, ошибок нет; fron-dev validate актуален. Далее проверить packages/check/smoke в CachyOS и принять задачи.
+
 Сессия 47 · [Обновление системы](development/Fron-Upgrade.png) через Polkit на RuryOS-Review46. [341 пакет обновлён](development/Fron-History47.png), COSMIC загружен на 7.3.9-1-cachyos. Далее проверить LTS и перезапуск cosmic-files-applet. [Дневник](development/sessions/20261220-2117-EKT-47-upgrade.md).
 
 Сессия 46 · На RuryOS-Review46 доступна [подготовка к обновлению](development/Fron-Review.png) со снимком №14. [Дневник](development/sessions/20261220-1745-EKT-46-review.md). Далее проверить синхронизацию Limine.

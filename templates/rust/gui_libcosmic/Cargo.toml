@@ -1,0 +1,7 @@
+[package]
+name = "rury-gui"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+libcosmic = "0.1"

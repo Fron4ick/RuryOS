@@ -1,4 +1,6 @@
-# Передача контекста · 2026-12-20
+# Передача контекста · 2026-12-26
+
+Сессия 48 · [Среды программирования M09](development/sessions/20261226-2225-EKT-48-languages.md). Профили §12 в installer/devtools/ (python, rust, javascript, dotnet, java, languages, databases, containers, network) с toolkit.py и шаблоны templates/python, templates/rust, templates/javascript со smoke.py. 283 теста, 2 пропущено, ошибок нет. Далее в CachyOS выполнить `python3 installer/devtools/<name>.py packages|check|smoke` для каждого профиля, сверить имена пакетов с репозиториями и принять задачи M09-T02…T11.
 
 Сессия 47 · [Обновление системы](development/Fron-Upgrade.png) через Polkit на RuryOS-Review46. [341 пакет обновлён](development/Fron-History47.png), COSMIC загружен на 7.3.9-1-cachyos. Далее проверить LTS и перезапуск cosmic-files-applet. [Дневник](development/sessions/20261220-2117-EKT-47-upgrade.md).
 

@@ -1,0 +1,17 @@
+schema = 1
+
+# R12-11-001 introduces the list. R12-11-013 requires least privilege for network
+# analyzers; see network.md.
+
+[packages]
+R12-11-002 = ["wireshark-qt"]
+R12-11-003 = ["nmap"]
+R12-11-004 = ["iperf3"]
+R12-11-005 = ["tcpdump"]
+R12-11-006 = ["mtr"]
+R12-11-007 = ["bind"]
+R12-11-008 = ["traceroute"]
+R12-11-009 = ["wireguard-tools"]
+R12-11-010 = ["openvpn"]
+R12-11-011 = ["httpie"]
+R12-11-012 = ["bruno"]

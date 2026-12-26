@@ -182,7 +182,10 @@ class RegistryTests(unittest.TestCase):
     def test_dashboard_includes_every_session_newest_first(self):
         doc = dev.report(self.reg)
         sessions = sorted((ROOT / "development/sessions").glob("*.md"), reverse=True)
-        offsets = [doc.index(f'href="sessions/{path.name}"') for path in sessions]
+        titles = [html.escape(path.read_text(encoding="utf-8").strip()
+                              .split("\n\n", 1)[0].lstrip("# ").strip())
+                  for path in sessions]
+        offsets = [doc.index(f"<summary>{title}</summary>") for title in titles]
         self.assertEqual(offsets, sorted(offsets))
         for path in sessions:
             body = path.read_text(encoding="utf-8").strip().split("\n\n", 1)[1]

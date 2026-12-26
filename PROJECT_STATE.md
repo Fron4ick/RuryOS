@@ -1,4 +1,6 @@
-# Состояние RuryOS · 20 декабря 2026
+# Состояние RuryOS · 26 декабря 2026
+
+Сессия 48 · [Среды программирования](development/sessions/20261226-2225-EKT-48-languages.md). Профили §12 для M09-T02…T11 (python, rust, javascript, dotnet, java, languages, databases, containers, network) и шаблоны templates/python, templates/rust, templates/javascript. 283 теста, 2 пропущено, ошибок нет. Далее проверить packages/check/smoke в CachyOS.
 
 Сессия 47 · [Обновление системы](development/Fron-Upgrade.png) через Polkit на RuryOS-Review46. [341 пакет обновлён](development/Fron-History47.png), COSMIC загружен на 7.3.9-1-cachyos. Далее проверить LTS и перезапуск cosmic-files-applet. [Дневник](development/sessions/20261220-2117-EKT-47-upgrade.md).
 

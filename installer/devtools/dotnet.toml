@@ -1,0 +1,12 @@
+schema = 1
+
+# R12-5-001 and R12-5-002 introduce the list. NuGet, formatting, unit testing and
+# console/web templates are SDK capabilities verified in smoke, not separate
+# packages. R12-5-010 (Avalonia) resolves through NuGet; R12-5-012 notes that WPF
+# and Windows Forms have no full Linux support.
+
+[packages]
+R12-5-003 = ["dotnet-sdk"]
+R12-5-004 = ["aspnet-runtime"]
+R12-5-006 = ["csharp-ls"]
+R12-5-011 = ["rider", "code"]

@@ -1,0 +1,20 @@
+schema = 1
+
+# R12-6-001 introduces the list. Runtimes, package managers and global CLI
+# tools are system packages; Vite and Playwright resolve per project through
+# pnpm. R12-6-013 describes the project templates.
+
+[system]
+R12-6-002 = ["nodejs"]
+R12-6-003 = ["npm"]
+R12-6-004 = ["pnpm"]
+R12-6-005 = ["bun"]
+R12-6-006 = ["typescript"]
+R12-6-007 = ["biome"]
+R12-6-008 = ["eslint"]
+R12-6-009 = ["prettier"]
+R12-6-012 = ["chromium"]
+
+[tools]
+R12-6-010 = ["vite"]
+R12-6-011 = ["playwright"]

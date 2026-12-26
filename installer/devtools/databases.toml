@@ -1,0 +1,13 @@
+schema = 1
+
+# R12-9-001 introduces the list. R12-9-009 and R12-9-010 direct server databases
+# into rootless containers and keep them stopped by default; see databases.md.
+
+[packages]
+R12-9-002 = ["sqlite"]
+R12-9-003 = ["postgresql"]
+R12-9-004 = ["mariadb"]
+R12-9-005 = ["valkey"]
+R12-9-006 = ["mongodb-bin"]
+R12-9-007 = ["duckdb"]
+R12-9-008 = ["dbeaver"]

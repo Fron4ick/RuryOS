@@ -1,0 +1,23 @@
+schema = 1
+
+# R12-2-001 introduces the list and R12-2-015 forbids installing project
+# libraries into the system interpreter. Only the interpreter and its manager
+# are system packages; everything else is resolved through uv inside
+# per-project virtual environments.
+
+[system]
+R12-2-002 = ["uv"]
+
+[tools]
+R12-2-003 = ["ruff"]
+R12-2-004 = ["polars"]
+R12-2-005 = ["pyright"]
+R12-2-006 = ["pytest"]
+R12-2-007 = ["jupyterlab"]
+R12-2-008 = ["numpy"]
+R12-2-009 = ["matplotlib"]
+R12-2-010 = ["pandas"]
+R12-2-011 = ["scipy"]
+R12-2-012 = ["fastapi"]
+R12-2-013 = ["flask"]
+R12-2-014 = ["torch"]
