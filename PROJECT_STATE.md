@@ -1,5 +1,7 @@
 # Состояние RuryOS · 26 декабря 2026
 
+Сессия 50 · [Нейросети, резервные инструменты, документация](development/sessions/20261226-2253-EKT-50-profiles.md). Профиль нейросетей §13, 23 карточки §17, 18 источников §27. 310 тестов, 2 пропущено, ошибок нет. Далее проверить smoke в CachyOS.
+
 Сессия 49 · [Конфигурация mpv](development/sessions/20261226-2243-EKT-49-mpv.md). Готовая сборка в installer/mpv/ (пакеты, mpv.conf, input.conf, семь профилей, script-opts, README). 292 теста, 2 пропущено, ошибок нет. Далее проверить smoke в CachyOS и принять задачи.
 
 Сессия 48 · [Среды программирования](development/sessions/20261226-2225-EKT-48-languages.md). Профили §12 для M09-T02…T11 (python, rust, javascript, dotnet, java, languages, databases, containers, network) и шаблоны templates/python, templates/rust, templates/javascript. 283 теста, 2 пропущено, ошибок нет. Далее проверить packages/check/smoke в CachyOS.

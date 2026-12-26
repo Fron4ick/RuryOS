@@ -362,10 +362,11 @@ files = ["installer/devtools/network.py", "installer/devtools/network.toml", "in
 [tasks.M13-T01]
 title = "Нейросети и GPU-вычисления"
 section = "13"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/neural.py", "installer/devtools/neural.toml", "installer/devtools/neural.md", "tests/test_neural_env.py"]
 
 [tasks.M12-T01]
 title = "Назначение"
@@ -466,10 +467,11 @@ depends = []
 [tasks.M07-T06]
 title = "Резервные и перспективные инструменты"
 section = "17"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/reserve/reserve.py", "installer/reserve/reserve.toml", "installer/reserve/README.md", "tests/test_reserve.py"]
 
 [tasks.M05-T01]
 title = "Надёжность и восстановление"
@@ -565,10 +567,11 @@ evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.m
 [tasks.M14-T01]
 title = "Основные источники документации"
 section = "27"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "documentation"
 depends = []
+files = ["installer/wiki/wiki.py", "installer/wiki/sources.toml", "installer/wiki/README.md", "tests/test_wiki.py"]
 
 [tasks.M18-T03]
 title = "Главное требование"

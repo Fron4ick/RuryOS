@@ -1,5 +1,7 @@
 # Передача контекста · 2026-12-26
 
+Сессия 50 · [Нейросети, резервные инструменты, документация](development/sessions/20261226-2253-EKT-50-profiles.md). neural.py (§13), reserve.toml (23 карточки §17), sources.toml (18 источников §27). 310 тестов, 2 пропущено, ошибок нет. Далее в CachyOS: neural.py packages|check|smoke, reserve.py check, wiki.py check, сверить пакеты CUDA/PyTorch/ROCm.
+
 Сессия 49 · [Конфигурация mpv M10](development/sessions/20261226-2243-EKT-49-mpv.md). Готовая сборка в installer/mpv/ (mpv.toml, mpv.conf, input.conf, profiles/, script-opts/, scripts/ и shaders/ README). 292 теста, 2 пропущено, ошибок нет. Далее в CachyOS: python3 installer/mpv/mpv.py packages|check|smoke, зафиксировать версии uosc/thumbfast/Anime4K и принять M10-T01…T06.
 
 Сессия 48 · [Среды программирования M09](development/sessions/20261226-2225-EKT-48-languages.md). Профили §12 в installer/devtools/ (python, rust, javascript, dotnet, java, languages, databases, containers, network) с toolkit.py и шаблоны templates/python, templates/rust, templates/javascript со smoke.py. 283 теста, 2 пропущено, ошибок нет. Далее в CachyOS выполнить `python3 installer/devtools/<name>.py packages|check|smoke` для каждого профиля, сверить имена пакетов с репозиториями и принять задачи M09-T02…T11.
