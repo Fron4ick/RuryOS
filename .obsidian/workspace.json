@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "SPECIFICATION.md",
+                "file": "README.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "SPECIFICATION"
+              "title": "README"
             }
           }
         ]
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "SPECIFICATION.md",
+                "file": "README.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,6 +190,7 @@
   },
   "active": "42fd9dcce00983a1",
   "lastOpenFiles": [
+    "SPECIFICATION.md",
     "development/tmptyqaexm_.tmp",
     "development/tmpxtb1if32.tmp",
     "development/sessions/20261208-1956-EKT-23-development-tools.md",
