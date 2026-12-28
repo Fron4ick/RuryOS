@@ -1,0 +1,51 @@
+schema = 1
+
+# §6 Профили питания и производительности. Модуль только формирует план и
+# читает доступные интерфейсы; применение выполняется явно в целевой системе.
+
+[requirements]
+"R6-001" = {kind = "package", items = ["power-profiles-daemon"]}
+"R6-002" = {kind = "profile", items = ["Eco"]}
+"R6-003" = {kind = "profile", items = ["Balanced"]}
+"R6-004" = {kind = "profile", items = ["Performance"]}
+"R6-005" = {kind = "policy", items = ["Eco минимизирует dGPU и фоновые задачи."]}
+"R6-006" = {kind = "policy", items = ["Balanced — отзывчивость без избыточного энергопотребления."]}
+"R6-007" = {kind = "policy", items = ["Performance использует потенциал при штатных температурных лимитах."]}
+"R6-008" = {kind = "policy", items = ["Дополнительные настройки перечислены ниже."]}
+"R6-009" = {kind = "check", items = ["AMD P-State: /sys/devices/system/cpu/amd_pstate/status"]}
+"R6-010" = {kind = "policy", items = ["Штатный планировщик CachyOS не заменяется без измерений."]}
+"R6-011" = {kind = "policy", items = ["sched_ext подготавливается через профили CachyOS."]}
+"R6-012" = {kind = "research", items = ["Экспериментальные BORE, LAVD, BPFLand, Rusty — только при поддержке ядром."]}
+"R6-013" = {kind = "package", items = ["zram-generator"]}
+"R6-014" = {kind = "check", items = ["fstrim.timer и TRIM/LUKS"]}
+"R6-015" = {kind = "system", items = ["journald SystemMaxUse=200M"]}
+"R6-016" = {kind = "system", items = ["очистка старого кэша pacman через paccache"]}
+"R6-017" = {kind = "check", items = ["перечень необязательных фоновых служб"]}
+"R6-018" = {kind = "policy", items = ["аппаратное ускорение браузеров и приложений"]}
+"R6-019" = {kind = "check", items = ["проверка отсутствия активной NVIDIA без нагрузки"]}
+"R6-020" = {kind = "policy", items = ["Не отключать защитные механизмы процессора, SELinux/AppArmor и контрольные суммы."]}
+"R6-021" = {kind = "policy", items = ["Не использовать несколько конфликтующих менеджеров питания."]}
+
+[profiles.Eco]
+platform_profile = "low-power"
+energy_performance_preference = "power"
+amdgpu_power_dpm_force_performance_level = "low"
+nvidia_power_mode = "power-saver"
+
+[profiles.Balanced]
+platform_profile = "balanced"
+energy_performance_preference = "balance_power"
+amdgpu_power_dpm_force_performance_level = "auto"
+nvidia_power_mode = "on-demand"
+
+[profiles.Performance]
+platform_profile = "performance"
+energy_performance_preference = "performance"
+amdgpu_power_dpm_force_performance_level = "high"
+nvidia_power_mode = "performance"
+
+[system]
+zram = true
+journald_max_use = "200M"
+paccache_keep = 3
+fstrim_timer = "weekly"

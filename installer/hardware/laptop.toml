@@ -1,0 +1,30 @@
+schema = 1
+
+# §5.2 Поддержка ноутбука. Автоматические пробы только читают интерфейсы;
+# запись в EC и сторонние модули ядра без проверки на GA63H запрещены.
+
+[requirements]
+"R5-2-001" = {kind = "policy", items = ["Проверять интерфейсы перед настройкой; отсутствующую функцию не имитировать."]}
+"R5-2-002" = {kind = "check", items = ["/sys/class/backlight и brightnessctl"]}
+"R5-2-003" = {kind = "check", items = ["частота 165 Гц в /sys/class/drm/*/modes"]}
+"R5-2-004" = {kind = "policy", items = ["масштабирование COSMIC/Wayland"]}
+"R5-2-005" = {kind = "check", items = ["клавиши Fn: evtest/udev на GA63H"]}
+"R5-2-006" = {kind = "check", items = ["громкость через pactl/amixer"]}
+"R5-2-007" = {kind = "check", items = ["микрофон mute через pactl/amixer"]}
+"R5-2-008" = {kind = "check", items = ["libinput list-devices и жесты COSMIC"]}
+"R5-2-009" = {kind = "check", items = ["RGB-подсветка: только документированный интерфейс, без произвольной записи в EC"]}
+"R5-2-010" = {kind = "check", items = ["внешние дисплеи: drm connectors и nwg-displays"]}
+"R5-2-011" = {kind = "check", items = ["USB4/USB-C DisplayPort: lspci и drm connectors"]}
+"R5-2-012" = {kind = "check", items = ["Ethernet: ip link и NetworkManager"]}
+"R5-2-013" = {kind = "check", items = ["Wi-Fi/Bluetooth: nmcli и bluetoothctl"]}
+"R5-2-014" = {kind = "check", items = ["веб-камера: v4l2-ctl --list-devices"]}
+"R5-2-015" = {kind = "check", items = ["встроенные динамики: pactl и PipeWire"]}
+"R5-2-016" = {kind = "check", items = ["наушники: jack/pipewire"]}
+"R5-2-017" = {kind = "check", items = ["закрытие крышки: logind HandleLidSwitch"]}
+"R5-2-018" = {kind = "hardware", items = ["сон и пробуждение: не менее 20 циклов на GA63H"]}
+"R5-2-019" = {kind = "package", items = ["power-profiles-daemon"]}
+"R5-2-020" = {kind = "check", items = ["ограничение заряда: /sys/class/power_supply/BAT*/charge_control_end_threshold"]}
+"R5-2-021" = {kind = "check", items = ["охлаждение: /sys/class/thermal и вентиляторы"]}
+"R5-2-022" = {kind = "research", items = ["GiMate: исследовать актуальные WMI-драйверы GIGABYTE"]}
+"R5-2-023" = {kind = "policy", items = ["Не писать в Embedded Controller; сторонние модули только после проверки совместимости, аудита и отката."]}
+"R5-2-024" = {kind = "policy", items = ["Не имитировать поддержку аппаратной функции."]}

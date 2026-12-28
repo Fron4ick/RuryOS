@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-28 · сессия 57 · профили драйверов и питания
+
+Сессия 57 · [Дневник](development/sessions/20261228-1552-EKT-57-hardware-power.md). Добавлены профили §5 `installer/hardware/` (graphics, laptop, firmware) и §6 `installer/power/` (Eco/Balanced/Performance), 7 тестов `tests/test_hardware_power.py`. Проверка в RuryOS-Workstation53: тесты OK, `graphics check` честно показал отсутствующие GPU/CUDA/32-бит пакеты, `power check` прочитал sysfs без изменений. M04-T01…T03 — HARDWARE_PENDING до GA63H; M06-T01 — IN_PROGRESS.
+
 ## 2026-12-28 · сессия 56 · CI, бенчмарки и релизная документация
 
 Сессия 56 · [Дневник](development/sessions/20261228-1548-EKT-56-ci-benchmark-release.md). Добавлены CI-workflow, harness `benchmarks/bench.py` только с реальными замерами, `scripts/release/release_check.py` с SHA-256, `development/ACCEPTANCE.md`, `development/RELEASE-MATERIALS.md`, ADR-0013, `hub/PACKAGE.md`; проверка состава PKGBUILD в `hub/integration.py`. В RuryOS-Workstation53 подтверждены 23 теста, release_check, benchmark-пробы, staging-упаковка Fron Hub (18 файлов), wiki и reserve. 388 тестов на Windows, 2 пропущено; аппаратные критерии §24 остаются HARDWARE_PENDING.

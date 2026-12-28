@@ -123,34 +123,46 @@ evidence = ["development/test-reports/2026-12-08-install-journal.md", "developme
 [tasks.M04-T01]
 title = "Графическая подсистема"
 section = "5.1"
-status = "BACKLOG"
+status = "HARDWARE_PENDING"
 weight = 3
 dimension = "implementation"
 depends = ["M03-T01"]
+files = ["installer/hardware/hardware.py", "installer/hardware/graphics.toml", "installer/hardware/README.md", "tests/test_hardware_power.py"]
+evidence = ["development/sessions/20261228-1552-EKT-57-hardware-power.md"]
+blocker = "Требуется GIGABYTE GAMING A16 GA63H: проверить GPU, PRIME, CUDA, NVENC/NVDEC и оба ядра."
 
 [tasks.M04-T02]
 title = "Поддержка ноутбука"
 section = "5.2"
-status = "BACKLOG"
+status = "HARDWARE_PENDING"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/hardware/hardware.py", "installer/hardware/laptop.toml", "installer/hardware/README.md", "tests/test_hardware_power.py"]
+evidence = ["development/sessions/20261228-1552-EKT-57-hardware-power.md"]
+blocker = "Требуется GIGABYTE GAMING A16 GA63H: проверить яркость, 165 Гц, Fn, звук, тачпад, дисплеи, сон и охлаждение."
 
 [tasks.M04-T03]
 title = "Прошивки"
 section = "5.3"
-status = "BACKLOG"
+status = "HARDWARE_PENDING"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/hardware/hardware.py", "installer/hardware/firmware.toml", "installer/hardware/README.md", "tests/test_hardware_power.py"]
+evidence = ["development/sessions/20261228-1552-EKT-57-hardware-power.md"]
+blocker = "Требуется GA63H: сверить linux-firmware, AMD microcode, fwupd и доступность обновлений прошивок без автоматического BIOS."
 
 [tasks.M06-T01]
 title = "Производительность и энергопотребление"
 section = "6"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/power/power.py", "installer/power/power.toml", "installer/power/README.md", "tests/test_hardware_power.py"]
+evidence = ["development/sessions/20261228-1552-EKT-57-hardware-power.md"]
+blocker = "Профили не применялись на GA63H; нужны проверка AMD P-State, sched_ext, температур и энергопотребления."
 
 [tasks.M07-T01]
 title = "Универсальная поддержка накопителей"

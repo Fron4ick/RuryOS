@@ -1,0 +1,8 @@
+schema = 1
+
+# §5.3 Прошивки. BIOS не обновляется автоматически.
+
+[requirements]
+"R5-3-001" = {kind = "package", items = ["linux-firmware", "amd-ucode"]}
+"R5-3-002" = {kind = "package", items = ["fwupd"]}
+"R5-3-003" = {kind = "policy", items = ["BIOS обновляется вручную по официальной инструкции GIGABYTE; fwupd не обновляет BIOS автоматически."]}
