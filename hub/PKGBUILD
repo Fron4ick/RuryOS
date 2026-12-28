@@ -6,13 +6,16 @@ pkgdesc="Fron Hub — центр управления рабочей станц�
 arch=('any')
 url="https://github.com/ruryos"
 license=('MIT')
-depends=('python' 'python-gobject' 'gtk4' 'python-psutil' 'pacman-contrib')
+depends=('python' 'python-gobject' 'gtk4' 'python-psutil' 'pacman-contrib' 'libsecret')
 makedepends=()
 
 package() {
   install -Dm755 fron.py "${pkgdir}/opt/fron/hub/fron.py"
   install -Dm644 monitor.py "${pkgdir}/opt/fron/hub/monitor.py"
   install -Dm644 history.py "${pkgdir}/opt/fron/hub/history.py"
+  for module in __init__ config engine providers rag safety secrets view; do
+    install -Dm644 "assistant/${module}.py" "${pkgdir}/opt/fron/hub/assistant/${module}.py"
+  done
   install -Dm755 fron-snapshots "${pkgdir}/usr/local/libexec/fron-snapshots"
   install -Dm755 fron-upgrade "${pkgdir}/usr/local/libexec/fron-upgrade"
   install -Dm644 io.ruryos.Fron.desktop "${pkgdir}/usr/share/applications/io.ruryos.Fron.desktop"

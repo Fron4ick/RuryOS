@@ -1,5 +1,7 @@
 # Состояние RuryOS · 28 декабря 2026
 
+Сессия 54 · [Вкладка «Помощник» Fron Hub](development/sessions/20261228-1309-EKT-54-assistant-ui.md). В `hub/fron.py` добавлена вкладка «Помощник»: режимы disabled/local/cloud, провайдеры и модель, согласия для удалённых API, ответы с источниками и карточками команд; настройки хранятся в `~/.config/ruryos/assistant.toml`. В CachyOS RuryOS-Workstation53 проверены GTK-вкладка через Broadway, loopback-запрос к Ollama-совместимому серверу и блокировка mkfs.ext4. 381 тест на Windows, 8 новых проверок вкладки. Далее проверить реальный Secret Service, Ollama/llama.cpp и вкладку в COSMIC.
+
 Сессия 53 · [Профили пакетов и AI-помощник](development/sessions/20261228-0900-EKT-53-profiles-assistant.md). Backend AI-помощника Fron Hub §15 (M13-T02…T05): режимы disabled/local/cloud, 7 провайдеров, секреты через secret-tool, офлайн-RAG (1525 чанков из 103 документов), анализ безопасности команд, согласия для удалённого API. Исправлены профили §7, §8, §12, §13 и 5 багов `COMMANDS`/f-строк; в CachyOS проверены check профилей и smoke ассистента. 373 теста, 2 пропущено, ошибок нет. UI помощника и реальные провайдеры не проверены.
 
 Сессия 52 · [Накопители и форматы](development/sessions/20261226-2301-EKT-52-storage-formats.md). Профили §7 (storage.py) и §8 (formats.py). 325 тестов, 2 пропущено, ошибок нет.

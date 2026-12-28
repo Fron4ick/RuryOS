@@ -447,8 +447,8 @@ status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
-files = ["hub/assistant/__init__.py", "hub/assistant/config.py", "hub/assistant/secrets.py", "tests/test_assistant.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
+files = ["hub/assistant/__init__.py", "hub/assistant/config.py", "hub/assistant/secrets.py", "hub/assistant/view.py", "hub/fron.py", "tests/test_assistant.py", "tests/test_assistant_ui.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1309-EKT-54-assistant-ui.md"]
 
 [tasks.M13-T03]
 title = "Поддерживаемые провайдеры"
@@ -457,8 +457,8 @@ status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = ["M13-T02"]
-files = ["hub/assistant/providers.py", "hub/assistant/secrets.py", "tests/test_assistant.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
+files = ["hub/assistant/providers.py", "hub/assistant/secrets.py", "hub/assistant/view.py", "hub/fron.py", "tests/test_assistant.py", "tests/test_assistant_ui.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1309-EKT-54-assistant-ui.md"]
 
 [tasks.M13-T04]
 title = "Возможности помощника"
@@ -467,8 +467,8 @@ status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
-files = ["hub/assistant/rag.py", "hub/assistant/engine.py", "tests/test_assistant.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
+files = ["hub/assistant/rag.py", "hub/assistant/engine.py", "hub/assistant/view.py", "hub/fron.py", "hub/PKGBUILD", "hub/README.md", "tests/test_assistant.py", "tests/test_assistant_ui.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1309-EKT-54-assistant-ui.md"]
 
 [tasks.M13-T05]
 title = "Безопасность"
@@ -477,8 +477,8 @@ status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
-files = ["hub/assistant/safety.py", "hub/assistant/config.py", "hub/assistant/engine.py", "tests/test_assistant.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
+files = ["hub/assistant/safety.py", "hub/assistant/config.py", "hub/assistant/engine.py", "hub/assistant/view.py", "hub/fron.py", "tests/test_assistant.py", "tests/test_assistant_ui.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1309-EKT-54-assistant-ui.md"]
 
 [tasks.M12-T07]
 title = "Интеграция Fron Hub в COSMIC"
@@ -487,7 +487,8 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["hub/PKGBUILD", "hub/io.ruryos.Fron.metainfo.xml", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/integration.py", "tests/test_hub_integration.py"]
+files = ["hub/PKGBUILD", "hub/README.md", "hub/io.ruryos.Fron.metainfo.xml", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/integration.py", "tests/test_hub_integration.py"]
+evidence = ["development/sessions/20261226-2257-EKT-51-fron-integration.md", "development/sessions/20261228-1309-EKT-54-assistant-ui.md"]
 
 [tasks.M07-T06]
 title = "Резервные и перспективные инструменты"

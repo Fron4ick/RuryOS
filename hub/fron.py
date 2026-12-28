@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import monitor
 import history
+from assistant import view as assistant_view
 sys.path.append(str(ROOT))
 from installer.recovery.update_check import CRITICAL
 APP = Gtk.Application(application_id="io.ruryos.Fron")
@@ -142,11 +143,17 @@ class Panel:
         self.charts = []
         self.timer = None
         self.last_sample = 0
-        for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Команды", "Службы", "Снимки"):
+        self.assistant = None
+        self.assistant_busy = False
+        self.assistant_result = None
+        self.assistant_question = ""
+        self.assistant_message = ""
+        for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Команды", "Службы", "Снимки", "Помощник"):
             b = button(name, lambda n=name: self.go(n))
             side.append(b)
             icons = ["computer-symbolic", "utilities-system-monitor-symbolic", "emblem-system-symbolic",
-                     "view-grid-symbolic", "package-x-generic-symbolic", "utilities-terminal-symbolic", "system-run-symbolic", "document-revert-symbolic"]
+                     "view-grid-symbolic", "package-x-generic-symbolic", "utilities-terminal-symbolic", "system-run-symbolic", "document-revert-symbolic",
+                     "help-browser-symbolic"]
             content = box()
             content.append(Gtk.Image(icon_name=icons[len(self.buttons)]))
             content.append(label(name, "", True))
@@ -931,6 +938,122 @@ class Panel:
         self.filter_updates()
         self.body.append(self.update_output)
 
+    def assistant_page(self):
+        if self.assistant is None:
+            try:
+                from assistant.engine import Assistant
+                self.assistant = Assistant(ROOT)
+            except Exception as exc:
+                self.body.append(label("Помощник недоступен: " + type(exc).__name__, "bad"))
+                return
+        config = self.assistant.config
+        header = box()
+        header.add_css_class("section")
+        header.append(label("Помощник", "green", True))
+        header.append(label("AI только читает данные и предлагает команды; Fron Hub не исполняет их автоматически.", "muted"))
+        self.body.append(header)
+        self.body.append(label(assistant_view.status(config), "mono"))
+        settings = box()
+        mode_choices = assistant_view.modes()
+        mode_drop = Gtk.DropDown.new_from_strings([title for _, title in mode_choices])
+        keys = [key for key, _ in mode_choices]
+        mode_drop.set_selected(keys.index(config.get("mode", "disabled")) if config.get("mode") in keys else 0)
+        provider_choices = assistant_view.providers()
+        provider_ids = [key for key, _ in provider_choices]
+        provider_drop = Gtk.DropDown.new_from_strings([title for _, title in provider_choices])
+        provider_drop.set_selected(provider_ids.index(config["provider"]) if config.get("provider") in provider_ids else 0)
+        model_entry = Gtk.Entry(placeholder_text="Модель (например, llama3 или gpt-4o-mini)",
+                                text=config.get("model", ""), hexpand=True)
+
+        def save_settings():
+            mode = keys[mode_drop.get_selected()]
+            provider = provider_ids[provider_drop.get_selected()]
+            try:
+                assistant_view.update_settings(self.assistant, mode, provider, model_entry.get_text())
+                self.assistant_message = "Настройки сохранены"
+                self.assistant_result = None
+            except (OSError, ValueError) as exc:
+                self.assistant_message = "Ошибка настроек: " + str(exc)
+            self.render()
+
+        settings.append(label("Режим", "muted"))
+        settings.append(mode_drop)
+        settings.append(label("Провайдер", "muted"))
+        settings.append(provider_drop)
+        settings.append(model_entry)
+        settings.append(button("Применить", save_settings))
+        self.body.append(settings)
+        if self.assistant_message:
+            self.body.append(label(self.assistant_message, "muted"))
+        consents = config.get("privacy", {})
+        consent_row = box()
+        for key, title in assistant_view.CONSENT_LABELS:
+            check = Gtk.CheckButton(label=title)
+            check.set_active(bool(consents.get(key)))
+
+            def consent_toggled(btn, consent=key):
+                try:
+                    self.assistant.set_consent(consent, btn.get_active())
+                    self.assistant_message = "Согласие обновлено"
+                except (OSError, ValueError) as exc:
+                    self.assistant_message = "Ошибка сохранения согласия: " + str(exc)
+                self.render()
+
+            check.connect("toggled", consent_toggled)
+            consent_row.append(check)
+        self.body.append(label("Согласия для удалённых API (локальные запросы их не требуют)", "muted"))
+        self.body.append(consent_row)
+        ask_row = box()
+        self.assistant_input = Gtk.Entry(placeholder_text="Вопрос по системе или документации",
+                                         text=self.assistant_question, hexpand=True)
+        self.assistant_input.connect("changed", lambda entry: setattr(self, "assistant_question", entry.get_text()))
+        self.assistant_input.connect("activate", lambda _: self.ask_assistant())
+        ask_row.append(self.assistant_input)
+        ask_button = button("Спросить", self.ask_assistant)
+        ask_button.set_sensitive(not self.assistant_busy)
+        ask_row.append(ask_button)
+        self.body.append(ask_row)
+        if self.assistant_busy:
+            self.body.append(label("Подготовка ответа…", "muted"))
+            return
+        if self.assistant_result is not None:
+            output = label(assistant_view.format_result(self.assistant_result), "mono")
+            output.set_selectable(True)
+            output.set_wrap(True)
+            self.body.append(output)
+        else:
+            self.body.append(label("Задайте вопрос. В режиме «Отключён» ответ строится только по локальной документации проекта.", "muted"))
+
+    def ask_assistant(self):
+        if self.assistant_busy or self.assistant is None:
+            return
+        question = self.assistant_question.strip()
+        if not question:
+            self.assistant_message = "Введите вопрос."
+            self.render()
+            return
+        self.assistant_busy = True
+        self.assistant_message = ""
+        self.assistant_result = None
+        self.render()
+        assistant = self.assistant
+
+        def worker():
+            try:
+                result = assistant.ask(question)
+            except Exception as exc:
+                result = {"ok": False, "error": "Ошибка помощника: " + type(exc).__name__,
+                          "sources": [], "source_refs": "", "scenarios": [], "needs_consent": [], "facts": {}}
+            GLib.idle_add(self.assistant_ready, result)
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def assistant_ready(self, result):
+        self.assistant_busy = False
+        self.assistant_result = result
+        if self.current == "Помощник" and not self.search.get_text():
+            self.render()
+
     def render(self):
         self.close()
         self.charts.clear()
@@ -941,6 +1064,9 @@ class Panel:
         self.heading.set_text(page)
         for key, b in self.buttons.items():
             (b.add_css_class if key == page else b.remove_css_class)("active")
+        if page == "Помощник":
+            self.assistant_page()
+            return
         if not self.groups:
             return
         if page == "Снимки":
