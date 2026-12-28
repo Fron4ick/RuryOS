@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-29 · сессия 58 · COSMIC и профили в Workstation53
+
+Сессия 58 · [Дневник](development/sessions/20261229-0056-EKT-58-vm-cosmic.md). В RuryOS-Workstation53 установлены COSMIC 1.12.0 и графический вход, Fron Hub запущен из ярлыка `gtk-launch io.ruryos.Fron`; профили `workstation` и `developer` установлены полностью (1853 пакета, профиль 96/96). Исправлены `hub/PKGBUILD` (переход в `$startdir`, runtime-манифесты и `update_check.py` в `/opt/fron/installer`), `hub/integration.py`, документация и `installer/workstation/workstation.py` (удаление `DisableDownloadTimeout` в `strict_config`). В VM 396 тестов OK после удаления устаревшего gitfile копии, на Windows 396 тестов, 2 пропущено. M12-T07 и M11-T01 остаются IN_PROGRESS.
+
 ## 2026-12-28 · сессия 57 · профили драйверов и питания
 
 Сессия 57 · [Дневник](development/sessions/20261228-1552-EKT-57-hardware-power.md). Добавлены профили §5 `installer/hardware/` (graphics, laptop, firmware) и §6 `installer/power/` (Eco/Balanced/Performance), 7 тестов `tests/test_hardware_power.py`. Проверка в RuryOS-Workstation53: тесты OK, `graphics check` честно показал отсутствующие GPU/CUDA/32-бит пакеты, `power check` прочитал sysfs без изменений. M04-T01…T03 — HARDWARE_PENDING до GA63H; M06-T01 — IN_PROGRESS.

@@ -67,6 +67,14 @@ def check_package_files():
     for module in ("__init__", "config", "engine", "providers", "rag", "safety", "secrets", "view"):
         if module not in text:
             errors.append(f"PKGBUILD does not install assistant/{module}.py")
+    for asset in ("installer/__init__.py", "installer/recovery/update_check.py",
+                  "installer/workstation/workstation.toml",
+                  "installer/terminal/terminal.toml",
+                  "installer/devtools/devtools.toml"):
+        if asset not in text:
+            errors.append(f"PKGBUILD does not install {asset}")
+    if 'cd "$startdir"' not in text:
+        errors.append("PKGBUILD package() does not enter $startdir")
     if "libsecret" not in text:
         errors.append("PKGBUILD missing libsecret dependency")
     return errors

@@ -32,3 +32,12 @@ class HubIntegrationTests(unittest.TestCase):
         self.assertEqual(tools.check_package_files(), [])
         with patch.object(tools, "check_package_files", return_value=["missing"]):
             self.assertIn("missing", tools.check_package_files())
+
+    def test_pkgbuild_enters_startdir_and_ships_runtime_assets(self):
+        text = (tools.HERE / "PKGBUILD").read_text(encoding="utf-8")
+        self.assertIn('cd "$startdir"', text)
+        for asset in ("installer/__init__.py", "installer/recovery/update_check.py",
+                      "installer/workstation/workstation.toml",
+                      "installer/terminal/terminal.toml",
+                      "installer/devtools/devtools.toml"):
+            self.assertIn(asset, text)

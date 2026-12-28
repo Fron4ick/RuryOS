@@ -10,9 +10,15 @@ depends=('python' 'python-gobject' 'gtk4' 'python-psutil' 'pacman-contrib' 'libs
 makedepends=()
 
 package() {
+  cd "$startdir"
   install -Dm755 fron.py "${pkgdir}/opt/fron/hub/fron.py"
   install -Dm644 monitor.py "${pkgdir}/opt/fron/hub/monitor.py"
   install -Dm644 history.py "${pkgdir}/opt/fron/hub/history.py"
+  install -Dm644 "$startdir/../installer/__init__.py" "${pkgdir}/opt/fron/installer/__init__.py"
+  install -Dm644 "$startdir/../installer/recovery/update_check.py" "${pkgdir}/opt/fron/installer/recovery/update_check.py"
+  install -Dm644 "$startdir/../installer/workstation/workstation.toml" "${pkgdir}/opt/fron/installer/workstation/workstation.toml"
+  install -Dm644 "$startdir/../installer/terminal/terminal.toml" "${pkgdir}/opt/fron/installer/terminal/terminal.toml"
+  install -Dm644 "$startdir/../installer/devtools/devtools.toml" "${pkgdir}/opt/fron/installer/devtools/devtools.toml"
   for module in __init__ config engine providers rag safety secrets view; do
     install -Dm644 "assistant/${module}.py" "${pkgdir}/opt/fron/hub/assistant/${module}.py"
   done

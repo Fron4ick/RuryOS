@@ -1,4 +1,6 @@
-# Состояние RuryOS · 28 декабря 2026
+# Состояние RuryOS · 29 декабря 2026
+
+Сессия 58 · [COSMIC и установка профилей в VM](development/sessions/20261229-0056-EKT-58-vm-cosmic.md). В RuryOS-Workstation53 установлены COSMIC 1.12.0 и `cosmic-greeter`, выполнен вход в Wayland-сеанс и из ярлыка `gtk-launch` запущен Fron Hub; полностью установлены профили `workstation` (31 пакет) и `developer` (29 пакетов), всего 1853 пакета, Fron Hub показывает профиль 96/96. Исправлены `hub/PKGBUILD` (`cd "$startdir"`, runtime-манифесты профилей и `update_check.py` в `/opt/fron/installer`) и `strict_config` pacman (удаление `DisableDownloadTimeout`, чтобы зависшее зеркало не блокировало установку). В VM пройдены 396 тестов (после удаления устаревшего gitfile копии), на Windows — 396 тестов, 2 пропущено. M12-T07 и M11-T01 остаются IN_PROGRESS; перезагрузка VM и оставшиеся пункты §16 требуют проверки.
 
 Сессия 57 · [Профили драйверов и питания](development/sessions/20261228-1552-EKT-57-hardware-power.md). Добавлены профили §5 (graphics/laptop/firmware) и §6 (Eco/Balanced/Performance) с проверками без изменения системы; M04 переведены в HARDWARE_PENDING из-за отсутствия GA63H, M06-T01 в IN_PROGRESS. В RuryOS-Workstation53 прошли 7 тестов, graphics check показал отсутствующие GPU/32-бит пакеты, power check прочитал реальные интерфейсы. Далее нужны проверки на GA63H.
 
