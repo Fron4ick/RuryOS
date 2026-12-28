@@ -249,7 +249,7 @@ status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
-files = ["installer/terminal/terminal.py"]
+files = ["installer/terminal/terminal.py", "installer/terminal/terminal.toml", "installer/terminal/fron.fish", "installer/terminal/starship.toml", "installer/terminal/README.md", "tests/test_terminal.py"]
 evidence = ["development/sessions/20261220-1548-EKT-39-fron.md"]
 
 [tasks.M09-T01]
@@ -259,7 +259,7 @@ status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
-files = ["installer/devtools/devtools.py"]
+files = ["installer/devtools/devtools.py", "installer/devtools/devtools.toml", "installer/devtools/README.md", "tests/test_devtools.py"]
 evidence = ["development/sessions/20261220-1548-EKT-39-fron.md"]
 
 [tasks.M09-T02]
@@ -285,7 +285,7 @@ status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
-files = ["templates/cpp/smoke.py"]
+files = ["templates/cpp/CMakeLists.txt", "templates/cpp/CMakePresets.json", "templates/cpp/clamp.c", "templates/cpp/clamp.h", "templates/cpp/main.cpp", "templates/cpp/tests.cpp", "templates/cpp/smoke.py", "templates/cpp/README.md", "templates/cpp/.clang-format", "templates/cpp/.clang-tidy", "templates/cpp/.clangd", "templates/cpp/.gitignore", "tests/test_cpp_template.py"]
 evidence = ["development/sessions/20261220-1548-EKT-39-fron.md"]
 
 [tasks.M09-T05]
@@ -375,7 +375,7 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["hub/monitor.py", "tests/test_hub_monitor.py", "hub/fron.py", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/README.md", "development/Fron.html"]
+files = ["hub/monitor.py", "tests/test_hub_monitor.py", "hub/fron.py", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/README.md", "development/Fron.html", "development/fron-template.html", "development/decisions/0007-fron.md", "development/decisions/0008-hub.md"]
 evidence = ["development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261220-1558-EKT-40-hub.md", "development/sessions/20261220-1548-EKT-39-fron.md"]
 
 [tasks.M12-T04]
@@ -385,7 +385,7 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["hub/fron-upgrade", "hub/history.py", "hub/io.ruryos.fron.upgrade.policy", "tests/test_hub_upgrade.py", "development/decisions/0010-upgrade.md", "tests/test_hub_updates.py", "hub/monitor.py", "tests/test_hub_monitor.py", "hub/fron.py", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/README.md"]
+files = ["hub/fron-upgrade", "hub/history.py", "hub/io.ruryos.fron.upgrade.policy", "tests/test_hub_upgrade.py", "development/decisions/0010-upgrade.md", "tests/test_hub_updates.py", "hub/fron-snapshots", "hub/io.ruryos.fron.snapshots.policy", "tests/test_hub_snapshots.py", "development/decisions/0009-snapshots.md", "hub/monitor.py", "tests/test_hub_monitor.py", "hub/fron.py", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/README.md"]
 evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1745-EKT-46-review.md", "development/sessions/20261220-1723-EKT-45-snapshots.md", "development/sessions/20261220-1636-EKT-44-services.md", "development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261220-1558-EKT-40-hub.md"]
 
 [tasks.M12-T05]
@@ -463,7 +463,7 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["installer/recovery/snapper_policy.py", "installer/virtualbox/README.md", "installer/virtualbox/RECOVERY.md", "installer/virtualbox/check_recovery.py", "tests/test_recovery.py", "installer/virtualbox/restic_drill.py", "tests/test_restic_drill.py", "installer/workstation/export_config.py", "tests/test_export_config.py", "installer/workstation/CONFIG.md"]
+files = ["installer/recovery/snapper_policy.py", "installer/recovery/SNAPPER.md", "tests/test_snapper_policy.py", "installer/virtualbox/README.md", "installer/virtualbox/RECOVERY.md", "installer/virtualbox/check_recovery.py", "tests/test_recovery.py", "installer/virtualbox/restic_drill.py", "tests/test_restic_drill.py", "installer/workstation/export_config.py", "tests/test_export_config.py", "installer/workstation/CONFIG.md"]
 evidence = ["development/sessions/20261220-1548-EKT-39-fron.md", "development/sessions/20261212-2236-EKT-34-virtualbox.md", "development/sessions/20261213-2137-EKT-36-recovery.md", "development/sessions/20261213-2158-EKT-37-restic.md", "development/sessions/20261213-2240-EKT-38-external.md"]
 
 [tasks.M05-T02]
@@ -473,7 +473,7 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["hub/fron-upgrade", "hub/history.py", "hub/io.ruryos.fron.upgrade.policy", "tests/test_hub_upgrade.py", "development/decisions/0010-upgrade.md", "installer/recovery/update_check.py"]
+files = ["hub/fron-upgrade", "hub/history.py", "hub/io.ruryos.fron.upgrade.policy", "tests/test_hub_upgrade.py", "development/decisions/0010-upgrade.md", "installer/recovery/update_check.py", "installer/recovery/UPDATE.md", "tests/test_update_check.py"]
 evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1548-EKT-39-fron.md"]
 
 [tasks.M11-T01]
@@ -483,7 +483,7 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["cli/fronctl", "installer/workstation/workstation.toml", "installer/workstation/workstation.py", "tests/test_workstation.py"]
+files = ["cli/fronctl", "cli/__init__.py", "cli/main.py", "cli/archive.py", "cli/profiles.py", "cli/retention.py", "cli/README.md", "profiles/developer.toml", "profiles/workstation.toml", "installer/workstation/workstation.toml", "installer/workstation/workstation.py", "tests/test_workstation.py", "installer/virtualbox/workstation_bundle.py", "tests/test_workstation_bundle.py", "installer/virtualbox/verify_workstation.py", "development/decisions/0007-fron.md"]
 evidence = ["development/sessions/20261220-1548-EKT-39-fron.md", "development/sessions/20261213-2122-EKT-35-workstation.md"]
 
 [tasks.M00-T02]
@@ -750,7 +750,7 @@ status = "ACCEPTED"
 weight = 1
 dimension = "implementation"
 depends = []
-files = ["scripts/development/fron_dev.py","tests/test_fron_dev.py"]
+files = ["scripts/development/fron_dev.py", "scripts/development/fron-dev", "tests/test_fron_dev.py"]
 evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/sessions/20261208-1956-EKT-23-development-tools.md"]
 
 [tasks.M00-T23]
@@ -760,7 +760,7 @@ status = "ACCEPTED"
 weight = 1
 dimension = "implementation"
 depends = []
-files = ["scripts/development/fron_dev.py", "tests/test_fron_dev.py", "scripts/development/dashboard.html.in"]
+files = ["scripts/development/fron_dev.py", "scripts/development/fron-dev", "tests/test_fron_dev.py", "scripts/development/dashboard.html.in"]
 evidence = ["development/test-reports/2026-12-08-bookmarks-progress.md", "development/test-reports/2026-12-08-dashboard-issues-versions.md", "development/sessions/20261208-1929-EKT-20-dashboard.md", "development/sessions/20261208-1956-EKT-23-development-tools.md", "development/sessions/20261210-0955-EKT-27-migration-readiness.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261213-2122-EKT-35-workstation.md"]
 
 [tasks.M00-T24]

@@ -1,20 +1,42 @@
 # История изменений
 
+## 2026-12-28 · сессия 48 · M00-T09 / M00-T10 / M00-T22 / M00-T23
+
+Сессия 48 · [Наладка дашборда и дневника разработки](development/sessions/20261228-1228-EKT-48-dashboard-diary.md). Восстановлены заголовки CHANGELOG.md для сессий 39–47, добавлена проверка структуры дневника и последнего протокола, обновлены списки файлов и тестов в реестре задач, протоколы на дашборде отображаются с разделами, ссылками и блоками кода.
+
+## 2026-12-20 · сессия 47 · M05-T02 / M12-T04 / M12-T05
+
 Сессия 47 · [Обновление системы](development/Fron-Upgrade.png) через Polkit на RuryOS-Review46. [341 пакет обновлён](development/Fron-History47.png), COSMIC загружен на 7.3.9-1-cachyos. Далее проверить LTS и перезапуск cosmic-files-applet. [Дневник](development/sessions/20261220-2117-EKT-47-upgrade.md).
+
+## 2026-12-20 · сессия 46 · M12-T04 / M12-T05
 
 Сессия 46 · На RuryOS-Review46 доступна [подготовка к обновлению](development/Fron-Review.png) со снимком №14. [Дневник](development/sessions/20261220-1745-EKT-46-review.md). Далее проверить синхронизацию Limine.
 
+## 2026-12-20 · сессия 45 · M12-T04 / M12-T05
+
 Сессия 45 · [Снимки Snapper](development/Fron-Snapshots.png) через Polkit. [Дневник](development/sessions/20261220-1723-EKT-45-snapshots.md). Далее проверить видимость снимка в загрузочном меню клона.
+
+## 2026-12-20 · сессия 44 · M12-T04 / M12-T05
 
 Сессия 44 · [Службы systemd](development/Fron-Services.png) и [управление пользовательской службой](development/Fron-Service.png). [Дневник](development/sessions/20261220-1636-EKT-44-services.md). Фильтр сбоев проверен. Далее сверить системный список с systemctl --system --failed.
 
+## 2026-12-20 · сессия 43 · M12-T04 / M12-T05
+
 Сессия 43 · [Проверка обновлений](development/Fron-Updates.png) и [завершение своего процесса](development/Fron-Process.png) в COSMIC. [Дневник](development/sessions/20261220-1621-EKT-43-actions.md). Далее проверить недоступность зеркал на клоне.
+
+## 2026-12-20 · сессия 42 · M12-T03 / M12-T04 / M12-T06
 
 Сессия 42 · [Системный обзор Fron Hub](development/Fron-Desktop.png) в COSMIC, графики и фильтруемая таблица процессов. [Дневник](development/sessions/20261220-1615-EKT-42-desktop.md). Далее проверить 1024×768 и длительную нагрузку.
 
+## 2026-12-20 · сессия 41 · M12-T03 / M12-T04 / M12-T05 / M12-T06
+
 Сессия 41 · [Ресурсы](development/Fron-Resources.png) и [диагностика](development/Fron-Diagnostics.png) в COSMIC, экспорт JSON. [Дневник](development/sessions/20261220-1603-EKT-41-monitor.md). Далее измерить PSS на ноутбуке, проверить длительную работу и малые окна.
 
+## 2026-12-20 · сессия 40 · M12-T03 / M12-T04
+
 Сессия 40 · [Окно Fron Hub](development/Fron-Hub.png) · [Дневник](development/sessions/20261220-1558-EKT-40-hub.md). В RuryOS-Workstation39 установлен нативный прототип. Запуск через gtk-launch io.ruryos.Fron. Далее интегрировать диагностику и адаптивную компоновку.
+
+## 2026-12-20 · сессия 39 · M08-T01 / M09-T01 / M09-T04 / M11-T01 / M12-T03 / M05-T01 / M05-T02
 
 Сессия 39 · [Fron Workstation](development/Fron.html) · [Дневник](development/sessions/20261220-1548-EKT-39-fron.md). Профиль разработчика с 96 пакетами в RuryOS-Workstation39. В браузере доступен автономный обзор версий, поиск и копирование команд.
 

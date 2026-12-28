@@ -3,6 +3,7 @@ import html.parser
 import io
 import json
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 from pathlib import Path
@@ -168,6 +169,8 @@ class RegistryTests(unittest.TestCase):
             def handle_starttag(parser, tag, attrs):
                 if tag == "a":
                     path = dict(attrs)["href"]
+                    if path.startswith(("https://", "http://")):
+                        return
                     if path.startswith("#"):
                         self.assertIn(f'id="{path[1:]}"', doc)
                         return
@@ -181,12 +184,52 @@ class RegistryTests(unittest.TestCase):
 
     def test_dashboard_includes_every_session_newest_first(self):
         doc = dev.report(self.reg)
+        journal = doc[doc.index('<article id="sessions">'):doc.index('<article id="roadmap">')]
         sessions = sorted((ROOT / "development/sessions").glob("*.md"), reverse=True)
-        offsets = [doc.index(f'href="sessions/{path.name}"') for path in sessions]
+        offsets = [journal.index(f'href="sessions/{path.name}"') for path in sessions]
         self.assertEqual(offsets, sorted(offsets))
         for path in sessions:
             body = path.read_text(encoding="utf-8").strip().split("\n\n", 1)[1]
-            self.assertIn(html.escape(body.split("\n\n")[0]), doc)
+            first = body.split("\n\n")[0]
+            snippet = first[3:] if first.startswith("## ") else first
+            self.assertIn(html.escape(snippet.splitlines()[0]), journal)
+
+    def test_dashboard_renders_diary_sections_links_and_code(self):
+        doc = dev.report(self.reg)
+        self.assertIn("<h3>Проверено в VirtualBox</h3>", doc)
+        self.assertNotIn("<p>## Проверено в VirtualBox</p>", doc)
+        self.assertIn('<a href="Fron-Desktop.png">', doc)
+        self.assertIn("<pre>", doc)
+
+    def test_diary_validation_rejects_changelog_paragraph_before_heading(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            folder = root / "development/sessions"
+            folder.mkdir(parents=True)
+            latest = folder / "20261228-1228-EKT-01-check.md"
+            latest.write_text("# Сессия 1\n\n## Результат\n\nПроверка\n", encoding="utf-8")
+            relative = latest.relative_to(root).as_posix()
+            for name in ("PROJECT_STATE.md", "HANDOFF.md"):
+                (root / name).write_text(f"# Состояние\n\n[Дневник]({relative})\n", encoding="utf-8")
+            (root / "CHANGELOG.md").write_text("# История изменений\n\nСессия 1 · запись без заголовка\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "заголовка ##"):
+                dev.validate_diary(root)
+
+    def test_diary_validation_requires_latest_session_reference(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            folder = root / "development/sessions"
+            folder.mkdir(parents=True)
+            latest = folder / "20261228-1228-EKT-01-check.md"
+            latest.write_text("# Сессия 1\n\n## Результат\n\nПроверка\n", encoding="utf-8")
+            relative = latest.relative_to(root).as_posix()
+            (root / "CHANGELOG.md").write_text(
+                f"# История изменений\n\n## 2026-12-28 · сессия 1 · M00-T09\n\n[Дневник]({relative})\n",
+                encoding="utf-8")
+            (root / "PROJECT_STATE.md").write_text(f"# Состояние\n\n[Дневник]({relative})\n", encoding="utf-8")
+            (root / "HANDOFF.md").write_text("# Передача\n\nНет ссылки.\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "HANDOFF.md"):
+                dev.validate_diary(root)
 
     def test_progress_counts_only_accepted_requirements(self):
         for task in self.reg.tasks.values():
