@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-28 · сессия 55 · smoke-проверки профилей в Workstation53
+
+Сессия 55 · [Дневник](development/sessions/20261228-1535-EKT-55-vm-smoke.md). В RuryOS-Workstation53 прошли smoke `mpv`, `formats`, `languages`, `containers` и `storage` (6/6 после исправления поиска `/usr/lib/gvfsd` и кода возврата `mkfs.exfat --version`); в `toolkit.invoke/run` добавлен `check`. На Windows 382 теста, 2 пропущено, ошибок нет; `storage` покрыт тестом на команды версий.
+
 ## 2026-12-28 · сессия 54 · вкладка «Помощник» Fron Hub
 
 Сессия 54 · [Дневник](development/sessions/20261228-1309-EKT-54-assistant-ui.md). Вкладка «Помощник» в `hub/fron.py` (режимы, провайдеры, модель, согласия, вопрос и ответ с источниками и карточками команд), GTK-free представление `hub/assistant/view.py`, 8 тестов `tests/test_assistant_ui.py`, установка `assistant/*.py` и `libsecret` в `hub/PKGBUILD`, описание в `hub/README.md`. В RuryOS-Workstation53 проверены GTK через Broadway, локальный loopback-провайдер Ollama и блокировка опасной команды; 381 тест на Windows, 2 пропущено.

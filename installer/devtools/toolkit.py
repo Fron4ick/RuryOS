@@ -16,10 +16,10 @@ SYSTEM_PATH = "/usr/bin:/bin:/usr/bin/vendor_perl:/usr/bin/site_perl:/usr/bin/co
 PACKAGE_NAME = r"[a-z0-9][a-z0-9.+@_-]*"
 
 
-def invoke(directory, *cmd, **env):
+def invoke(directory, *cmd, check=True, **env):
     return subprocess.run(
         cmd, cwd=directory, stdin=subprocess.DEVNULL, text=True, capture_output=True,
-        check=True, timeout=600,
+        check=check, timeout=600,
         env={"PATH": SYSTEM_PATH, "LC_ALL": "C.UTF-8", "HOME": str(directory),
              "TMPDIR": str(directory), "GIT_CONFIG_NOSYSTEM": "1",
              "GIT_TERMINAL_PROMPT": "0", "GIT_CEILING_DIRECTORIES": str(directory.parent),
@@ -72,8 +72,8 @@ def smoke(root, checks):
         project = root / check.__name__
         project.mkdir()
 
-        def run(*cmd, **env):
-            return invoke(project, *cmd, **env)
+        def run(*cmd, check=True, **env):
+            return invoke(project, *cmd, check=check, **env)
 
         try:
             check(project, run)

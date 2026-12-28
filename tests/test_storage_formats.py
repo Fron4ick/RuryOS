@@ -46,6 +46,20 @@ class StorageProfileTests(unittest.TestCase):
             run.assert_not_called()
             self.assertIn("udisks2", out.getvalue().split())
 
+    def test_versions_probe_commands(self):
+        calls = []
+
+        def run(*args, **kwargs):
+            calls.append((args, kwargs))
+            return "exfatprogs version : 1.4.5" if args[0] == "mkfs.exfat" else ""
+
+        storage.versions(None, run)
+        self.assertEqual(calls[0][0], ("udisksctl", "dump"))
+        self.assertTrue(calls[1][0][0].endswith("gvfsd"))
+        self.assertEqual(calls[1][0][1], "--version")
+        self.assertEqual([item[0][0] for item in calls[2:]], ["cryptsetup", "btrfs", "mkfs.exfat"])
+        self.assertEqual(calls[-1][1], {"check": False})
+
     def test_failure_reaches_cli(self):
         total = len(storage.read_profile())
         good = {"complete": total, "total": total, "incomplete": [], "missing": [], "missing_commands": []}

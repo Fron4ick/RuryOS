@@ -159,8 +159,8 @@ status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
-files = ["installer/storage/README.md", "installer/storage/storage.py", "installer/storage/storage.toml"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
+files = ["installer/storage/README.md", "installer/storage/storage.py", "installer/storage/storage.toml", "tests/test_storage_formats.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-55-vm-smoke.md"]
 
 [tasks.M07-T02]
 title = "Файловые системы"
@@ -169,8 +169,8 @@ status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
-files = ["installer/storage/storage.toml", "installer/storage/storage.py", "installer/storage/README.md", "tests/test_storage_formats.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
+files = ["installer/storage/storage.toml", "installer/storage/storage.py", "installer/storage/README.md", "installer/devtools/toolkit.py", "tests/test_storage_formats.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-55-vm-smoke.md"]
 
 [tasks.M07-T03]
 title = "Внешние устройства"
@@ -179,8 +179,8 @@ status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
-files = ["installer/storage/storage.toml", "installer/storage/storage.py", "installer/storage/README.md", "tests/test_storage_formats.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
+files = ["installer/storage/storage.toml", "installer/storage/storage.py", "installer/storage/README.md", "installer/devtools/toolkit.py", "tests/test_storage_formats.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-55-vm-smoke.md"]
 
 [tasks.M07-T04]
 title = "Поддержка файловых форматов"
@@ -190,7 +190,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/formats/formats.toml", "installer/formats/formats.py", "installer/formats/README.md", "tests/test_storage_formats.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-55-vm-smoke.md"]
 
 [tasks.M07-T05]
 title = "Обязательный комплект пользовательских приложений"
@@ -210,6 +210,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/mpv/README.md", "installer/mpv/mpv.py"]
+evidence = ["development/sessions/20261228-1535-EKT-55-vm-smoke.md"]
 
 [tasks.M10-T02]
 title = "Компоненты"
@@ -219,6 +220,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/mpv/mpv.toml", "installer/mpv/scripts/README.md", "installer/mpv/shaders/README.md", "installer/mpv/mpv.py"]
+evidence = ["development/sessions/20261228-1535-EKT-55-vm-smoke.md"]
 
 [tasks.M10-T03]
 title = "Интерфейс проигрывателя"
@@ -228,6 +230,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/mpv/mpv.conf", "installer/mpv/script-opts/uosc.conf", "installer/mpv/script-opts/thumbfast.conf"]
+evidence = ["development/sessions/20261228-1535-EKT-55-vm-smoke.md"]
 
 [tasks.M10-T04]
 title = "Профили изображения"
@@ -237,6 +240,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/mpv/profiles/native.conf", "installer/mpv/profiles/battery.conf", "installer/mpv/profiles/cinema.conf", "installer/mpv/profiles/restoration.conf", "installer/mpv/profiles/anime.conf", "installer/mpv/profiles/hdr.conf", "installer/mpv/profiles/maximum-quality.conf"]
+evidence = ["development/sessions/20261228-1535-EKT-55-vm-smoke.md"]
 
 [tasks.M10-T05]
 title = "Горячие клавиши"
@@ -246,6 +250,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/mpv/input.conf"]
+evidence = ["development/sessions/20261228-1535-EKT-55-vm-smoke.md"]
 
 [tasks.M10-T06]
 title = "Технические требования"
@@ -255,6 +260,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/mpv/mpv.py", "installer/mpv/mpv.conf", "installer/mpv/input.conf", "installer/mpv/README.md", "tests/test_mpv.py"]
+evidence = ["development/sessions/20261228-1535-EKT-55-vm-smoke.md"]
 
 [tasks.M08-T01]
 title = "Современное терминальное окружение"
@@ -341,6 +347,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/languages.py", "installer/devtools/languages.toml", "installer/devtools/languages.md", "tests/test_languages_env.py"]
+evidence = ["development/sessions/20261228-1535-EKT-55-vm-smoke.md"]
 
 [tasks.M09-T09]
 title = "Базы данных"
@@ -360,7 +367,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/containers.py", "installer/devtools/containers.toml", "installer/devtools/containers.md", "tests/test_containers_env.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-55-vm-smoke.md"]
 
 [tasks.M09-T11]
 title = "Сетевые инструменты"

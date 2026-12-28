@@ -50,10 +50,14 @@ def coverage(packages, installed, find=shutil.which):
 
 def versions(project, run):
     run("udisksctl", "dump")
-    run("gvfsd", "--version")
+    gvfsd = shutil.which("gvfsd", path=SYSTEM_PATH) or (
+        "/usr/lib/gvfsd" if Path("/usr/lib/gvfsd").is_file() else "gvfsd")
+    run(gvfsd, "--version")
     run("cryptsetup", "--version")
     run("btrfs", "--version")
-    run("mkfs.exfat", "--version")
+    # exfatprogs prints the version correctly but returns status 1.
+    if "exfatprogs" not in run("mkfs.exfat", "--version", check=False):
+        raise ValueError("mkfs.exfat version unavailable")
 
 
 CHECKS = (versions,)
