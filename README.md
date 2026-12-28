@@ -1,4 +1,4 @@
-# RuryOS · Fron Linux Workstation
+﻿# RuryOS · Fron Linux Workstation
 
 Проект развёртывания персональной рабочей станции на CachyOS и COSMIC для GIGABYTE GAMING A16 GA63H. Исходные требования находятся в [SPECIFICATION.md](SPECIFICATION.md). Доступны утилиты аппаратного аудита для Windows и Linux и инструменты ведения разработки.
 
@@ -18,7 +18,7 @@
 | `templates/` | Шаблоны проектов | Планируется с M09 |
 | `packages/` | PKGBUILD | Планируется с M12 |
 | `wiki/` | Документация | Планируется с M14 |
-| `benchmarks/` | Измерение производительности | Каталог создан, наполнение с M17 |
+| `benchmarks/` | Измерение производительности | Реализован harness с реальными замерами |
 | `tests/` | Автоматические тесты | Реализован |
 | `reports/` | Отчёты проверок | Планируется с M15 |
 | `development/` | Процесс разработки | Реализован |
@@ -111,3 +111,4 @@ python scripts/development/fron-dev report
 ```
 
 Последняя команда обновляет [локальную панель](development/dashboard.html). Панель открывается в браузере без сервера. Для полного перечня команд выполните `python scripts/development/fron-dev --help`. Инструкции для продолжения работы находятся в [HANDOFF.md](HANDOFF.md), этапы — в [ROADMAP.md](ROADMAP.md).
+

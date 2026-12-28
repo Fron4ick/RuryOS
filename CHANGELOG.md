@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-28 · сессия 56 · CI, бенчмарки и релизная документация
+
+Сессия 56 · [Дневник](development/sessions/20261228-1548-EKT-56-ci-benchmark-release.md). Добавлены CI-workflow, harness `benchmarks/bench.py` только с реальными замерами, `scripts/release/release_check.py` с SHA-256, `development/ACCEPTANCE.md`, `development/RELEASE-MATERIALS.md`, ADR-0013, `hub/PACKAGE.md`; проверка состава PKGBUILD в `hub/integration.py`. В RuryOS-Workstation53 подтверждены 23 теста, release_check, benchmark-пробы, staging-упаковка Fron Hub (18 файлов), wiki и reserve. 388 тестов на Windows, 2 пропущено; аппаратные критерии §24 остаются HARDWARE_PENDING.
+
 ## 2026-12-28 · сессия 55 · smoke-проверки профилей в Workstation53
 
 Сессия 55 · [Дневник](development/sessions/20261228-1535-EKT-55-vm-smoke.md). В RuryOS-Workstation53 прошли smoke `mpv`, `formats`, `languages`, `containers` и `storage` (6/6 после исправления поиска `/usr/lib/gvfsd` и кода возврата `mkfs.exfat --version`); в `toolkit.invoke/run` добавлен `check`. На Windows 382 теста, 2 пропущено, ошибок нет; `storage` покрыт тестом на команды версий.

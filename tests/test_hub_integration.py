@@ -27,3 +27,8 @@ class HubIntegrationTests(unittest.TestCase):
         with patch("sys.stdout", new_callable=io.StringIO) as out:
             self.assertEqual(tools.main(["check"]), 0)
             self.assertTrue(json.loads(out.getvalue())["ok"])
+
+    def test_pkgbuild_covers_all_shipped_sources(self):
+        self.assertEqual(tools.check_package_files(), [])
+        with patch.object(tools, "check_package_files", return_value=["missing"]):
+            self.assertIn("missing", tools.check_package_files())

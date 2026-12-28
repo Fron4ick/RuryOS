@@ -500,11 +500,12 @@ evidence = ["development/sessions/20261226-2257-EKT-51-fron-integration.md", "de
 [tasks.M07-T06]
 title = "Резервные и перспективные инструменты"
 section = "17"
-status = "IN_PROGRESS"
+status = "VERIFIED"
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/reserve/reserve.py", "installer/reserve/reserve.toml", "installer/reserve/README.md", "tests/test_reserve.py"]
+evidence = ["development/sessions/20261228-1548-EKT-56-ci-benchmark-release.md"]
 
 [tasks.M05-T01]
 title = "Надёжность и восстановление"
@@ -549,10 +550,12 @@ evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.m
 [tasks.M15-T01]
 title = "Автоматические тесты"
 section = "22.1"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 3
 dimension = "testing"
 depends = []
+files = [".github/workflows/ci.yml", "tests/test_automation.py", "tests/test_hub_integration.py", "hub/integration.py", "hub/PACKAGE.md", "scripts/release/release_check.py"]
+evidence = ["development/sessions/20261228-1548-EKT-56-ci-benchmark-release.md"]
 
 [tasks.M16-T01]
 title = "Аппаратные тесты"
@@ -566,26 +569,32 @@ blocker = "Требуются целевой GA63H и загрузка подг�
 [tasks.M17-T01]
 title = "Измерение производительности"
 section = "23"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "testing"
 depends = []
+files = ["benchmarks/bench.py", "benchmarks/README.md", "tests/test_automation.py"]
+evidence = ["development/sessions/20261228-1548-EKT-56-ci-benchmark-release.md"]
 
 [tasks.M18-T01]
 title = "Критерии приёмки"
 section = "24"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "release"
 depends = ["M15-T01","M16-T01","M17-T01"]
+files = ["development/ACCEPTANCE.md"]
+evidence = ["development/sessions/20261228-1548-EKT-56-ci-benchmark-release.md"]
 
 [tasks.M18-T02]
 title = "Итоговые материалы"
 section = "25"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "release"
 depends = ["M18-T01"]
+files = ["development/RELEASE-MATERIALS.md", "scripts/release/release_check.py"]
+evidence = ["development/sessions/20261228-1548-EKT-56-ci-benchmark-release.md"]
 
 [tasks.M00-T03]
 title = "Порядок выполнения работ"
@@ -600,19 +609,22 @@ evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.m
 [tasks.M14-T01]
 title = "Основные источники документации"
 section = "27"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 3
 dimension = "documentation"
 depends = []
 files = ["installer/wiki/wiki.py", "installer/wiki/sources.toml", "installer/wiki/README.md", "tests/test_wiki.py"]
+evidence = ["development/sessions/20261228-1548-EKT-56-ci-benchmark-release.md"]
 
 [tasks.M18-T03]
 title = "Главное требование"
 section = "28"
-status = "BACKLOG"
+status = "ACCEPTED"
 weight = 5
 dimension = "release"
 depends = []
+files = ["development/decisions/0013-workstation-principle.md"]
+evidence = ["development/sessions/20261228-1548-EKT-56-ci-benchmark-release.md"]
 
 [tasks.M00-T04]
 title = "Основополагающий принцип"

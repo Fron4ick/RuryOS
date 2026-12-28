@@ -54,11 +54,30 @@ def check_icon():
     return []
 
 
+def check_package_files():
+    """Ensure every shipped hub file is installed by PKGBUILD (R22-1-011)."""
+    text = (HERE / "PKGBUILD").read_text(encoding="utf-8")
+    errors = []
+    for name in ("fron.py", "monitor.py", "history.py", "fron-snapshots", "fron-upgrade",
+                 "io.ruryos.Fron.desktop", "io.ruryos.Fron.svg",
+                 "io.ruryos.Fron.metainfo.xml", "io.ruryos.fron.snapshots.policy",
+                 "io.ruryos.fron.upgrade.policy"):
+        if name not in text:
+            errors.append(f"PKGBUILD does not install {name}")
+    for module in ("__init__", "config", "engine", "providers", "rag", "safety", "secrets", "view"):
+        if module not in text:
+            errors.append(f"PKGBUILD does not install assistant/{module}.py")
+    if "libsecret" not in text:
+        errors.append("PKGBUILD missing libsecret dependency")
+    return errors
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("check",))
     args = parser.parse_args(argv)
-    errors = check_desktop_entry() + check_metainfo() + check_pkgbuild() + check_icon()
+    errors = (check_desktop_entry() + check_metainfo() + check_pkgbuild()
+              + check_package_files() + check_icon())
     print(json.dumps({"ok": not errors, "errors": errors}))
     return 0 if not errors else 1
 
