@@ -159,7 +159,8 @@ status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
-files = ["installer/storage/README.md", "installer/storage/storage.py"]
+files = ["installer/storage/README.md", "installer/storage/storage.py", "installer/storage/storage.toml"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M07-T02]
 title = "Файловые системы"
@@ -169,6 +170,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/storage/storage.toml", "installer/storage/storage.py", "installer/storage/README.md", "tests/test_storage_formats.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M07-T03]
 title = "Внешние устройства"
@@ -178,6 +180,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/storage/storage.toml", "installer/storage/storage.py", "installer/storage/README.md", "tests/test_storage_formats.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M07-T04]
 title = "Поддержка файловых форматов"
@@ -187,6 +190,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/formats/formats.toml", "installer/formats/formats.py", "installer/formats/README.md", "tests/test_storage_formats.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M07-T05]
 title = "Обязательный комплект пользовательских приложений"
@@ -308,6 +312,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/dotnet.py", "installer/devtools/dotnet.toml", "installer/devtools/dotnet.md", "tests/test_dotnet_env.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M09-T06]
 title = "JavaScript, TypeScript и веб-разработка"
@@ -326,6 +331,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/java.py", "installer/devtools/java.toml", "installer/devtools/java.md", "tests/test_java_env.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M09-T08]
 title = "Дополнительные языки"
@@ -344,6 +350,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/databases.py", "installer/devtools/databases.toml", "installer/devtools/databases.md", "tests/test_databases_env.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M09-T10]
 title = "Контейнеризация и виртуализация"
@@ -353,6 +360,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/containers.py", "installer/devtools/containers.toml", "installer/devtools/containers.md", "tests/test_containers_env.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M09-T11]
 title = "Сетевые инструменты"
@@ -362,6 +370,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/network.py", "installer/devtools/network.toml", "installer/devtools/network.md", "tests/test_network_env.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M13-T01]
 title = "Нейросети и GPU-вычисления"
@@ -371,6 +380,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/neural.py", "installer/devtools/neural.toml", "installer/devtools/neural.md", "tests/test_neural_env.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M12-T01]
 title = "Назначение"
@@ -433,34 +443,42 @@ evidence = ["development/sessions/20261220-1615-EKT-42-desktop.md", "development
 [tasks.M13-T02]
 title = "Режимы работы"
 section = "15.1"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["hub/assistant/__init__.py", "hub/assistant/config.py", "hub/assistant/secrets.py", "tests/test_assistant.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M13-T03]
 title = "Поддерживаемые провайдеры"
 section = "15.2"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = ["M13-T02"]
+files = ["hub/assistant/providers.py", "hub/assistant/secrets.py", "tests/test_assistant.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M13-T04]
 title = "Возможности помощника"
 section = "15.3"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["hub/assistant/rag.py", "hub/assistant/engine.py", "tests/test_assistant.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M13-T05]
 title = "Безопасность"
 section = "15.4"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["hub/assistant/safety.py", "hub/assistant/config.py", "hub/assistant/engine.py", "tests/test_assistant.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M12-T07]
 title = "Интеграция Fron Hub в COSMIC"

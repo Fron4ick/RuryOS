@@ -14,11 +14,11 @@ from installer.devtools import toolkit as _tk
 PROFILE = Path(__file__).with_name("dotnet.toml")
 PACKAGE_IDS = {"R12-5-003", "R12-5-004", "R12-5-006", "R12-5-011"}
 COMMANDS = {
-    "dotnet-sdk": ("dotnet"),
-    "aspnet-runtime": ("dotnet"),
-    "csharp-ls": ("csharp-ls"),
+    "dotnet-sdk": ("dotnet",),
+    "aspnet-runtime": ("dotnet",),
+    "csharp-ls": ("csharp-ls",),
     "rider": (),
-    "code": ("code"),
+    "code": ("code",),
 }
 
 SYSTEM_PATH = _tk.SYSTEM_PATH
@@ -67,7 +67,7 @@ def main(argv=None):
         print(json.dumps({"ok": ok, **result, "checks": result_checks}))
         return 0 if ok else 1
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
-        print(f"Cannot verify the .NET environment ({{type(exc).__name__}})", file=sys.stderr)
+        print(f"Cannot verify the .NET environment ({type(exc).__name__})", file=sys.stderr)
         return 2
 
 

@@ -61,7 +61,7 @@ def main(argv=None):
         print(json.dumps({"ok": ok, **result, "checks": result_checks}))
         return 0 if ok else 1
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
-        print(f"Cannot verify the Go and Zig environment ({{type(exc).__name__}})", file=sys.stderr)
+        print(f"Cannot verify the Go and Zig environment ({type(exc).__name__})", file=sys.stderr)
         return 2
 
 

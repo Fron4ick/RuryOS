@@ -14,14 +14,14 @@ from installer.devtools import toolkit as _tk
 PROFILE = Path(__file__).with_name("containers.toml")
 PACKAGE_IDS = {"R12-10-002", "R12-10-003", "R12-10-004", "R12-10-005", "R12-10-006", "R12-10-007", "R12-10-008", "R12-10-009", "R12-10-010", "R12-10-011"}
 COMMANDS = {
-    "podman": ("podman"),
-    "buildah": ("buildah"),
-    "skopeo": ("skopeo"),
-    "podman-compose": ("podman-compose"),
-    "distrobox": ("distrobox"),
-    "qemu-full": ("qemu-system-x86_64"),
-    "libvirt": ("virsh"),
-    "virt-manager": ("virt-manager"),
+    "podman": ("podman",),
+    "buildah": ("buildah",),
+    "skopeo": ("skopeo",),
+    "podman-compose": ("podman-compose",),
+    "distrobox": ("distrobox",),
+    "qemu-full": ("qemu-system-x86_64",),
+    "libvirt": ("virsh",),
+    "virt-manager": ("virt-manager",),
     "edk2-ovmf": (),
 }
 
@@ -76,7 +76,7 @@ def main(argv=None):
         print(json.dumps({"ok": ok, **result, "checks": result_checks}))
         return 0 if ok else 1
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
-        print(f"Cannot verify the container tools ({{type(exc).__name__}})", file=sys.stderr)
+        print(f"Cannot verify the container tools ({type(exc).__name__})", file=sys.stderr)
         return 2
 
 

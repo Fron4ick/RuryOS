@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-28 · сессия 53 · профили пакетов и AI-помощник
+
+Сессия 53 · [Дневник](development/sessions/20261228-0900-EKT-53-profiles-assistant.md). Backend AI-помощника Fron Hub §15 (M13-T02…T05): конфиг с режимами disabled/local/cloud, 7 API-провайдеров, ключи через secret-tool, офлайн-RAG по 103 документам (1525 чанков), анализ безопасности команд и согласия перед отправкой в удалённый API. Исправлены профили пакетов §7, §8, §12, §13: python-onnxruntime-cuda, pandoc-cli, `COMMANDS`-кортежи в 5 профилях, f-строки сообщений, PATH в toolkit.py; добавлены tests/test_assistant.py (42) и tests/test_profile_commands.py (6). 373 теста, 2 пропущено, ошибок нет; в CachyOS проверены check профилей и smoke ассистента.
+
 ## 2026-12-26 · сессия 52 · накопители и форматы
 
 Сессия 52 · [Дневник](development/sessions/20261226-2301-EKT-52-storage-formats.md). Профили поддержки накопителей §7 (storage.py: файловые утилиты и внешние устройства) и форматов §8 (formats.py: FFmpeg, GStreamer, libarchive, 7-Zip, ImageMagick, Poppler, Pandoc, ExifTool). 325 тестов, 2 пропущено, ошибок нет; fron-dev validate актуален.

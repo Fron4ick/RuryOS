@@ -14,13 +14,13 @@ from installer.devtools import toolkit as _tk
 PROFILE = Path(__file__).with_name("databases.toml")
 PACKAGE_IDS = {"R12-9-002", "R12-9-003", "R12-9-004", "R12-9-005", "R12-9-006", "R12-9-007", "R12-9-008"}
 COMMANDS = {
-    "sqlite": ("sqlite3"),
-    "postgresql": ("psql"),
-    "mariadb": ("mariadb"),
-    "valkey": ("valkey-server"),
-    "mongodb-bin": ("mongod"),
-    "duckdb": ("duckdb"),
-    "dbeaver": ("dbeaver"),
+    "sqlite": ("sqlite3",),
+    "postgresql": ("psql",),
+    "mariadb": ("mariadb",),
+    "valkey": ("valkey-server",),
+    "mongodb-bin": ("mongod",),
+    "duckdb": ("duckdb",),
+    "dbeaver": ("dbeaver",),
 }
 
 SYSTEM_PATH = _tk.SYSTEM_PATH
@@ -73,7 +73,7 @@ def main(argv=None):
         print(json.dumps({"ok": ok, **result, "checks": result_checks}))
         return 0 if ok else 1
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
-        print(f"Cannot verify the database tools ({{type(exc).__name__}})", file=sys.stderr)
+        print(f"Cannot verify the database tools ({type(exc).__name__})", file=sys.stderr)
         return 2
 
 

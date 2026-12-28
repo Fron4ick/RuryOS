@@ -19,7 +19,7 @@ COMMANDS = {
     "python-pytorch-cuda": (),
     "python-cupy": (),
     "llama-cpp": ("llama-cli",),
-    "python-onnxruntime": (),
+    "python-onnxruntime-cuda": (),
     "vulkan-tools": ("vulkaninfo",),
 }
 

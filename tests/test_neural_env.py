@@ -56,7 +56,7 @@ class NeuralProfileTests(unittest.TestCase):
             run.assert_not_called()
             self.assertEqual(out.getvalue().split(),
                              ["cuda", "python-pytorch-cuda", "python-cupy", "llama-cpp",
-                              "python-onnxruntime", "vulkan-tools"])
+                              "python-onnxruntime-cuda", "vulkan-tools"])
 
     def test_smoke_refuses_root(self):
         with patch.object(tools.sys, "platform", "linux"), patch.object(

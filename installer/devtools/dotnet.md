@@ -28,3 +28,9 @@ pacman и ищет исполняемые файлы. `smoke` выводит в�
 требует расширения smoke на стенде. Avalonia собирается из исходников или через
 NuGet; Rider устанавливается из JetBrains Toolbox. Кроссплатформенные GUI на .NET
 строятся на Avalonia, так как WPF и Windows Forms не имеют полной поддержки Linux.
+
+В официальных репозиториях Arch/CachyOS нет пакетов `csharp-ls` и `rider`.
+`csharp-ls` ставится как глобальный инструмент .NET:
+`dotnet tool install --global csharp-ls` (каталог `~/.dotnet/tools` должен быть в
+PATH). `check` показывает их отсутствующими, пока они не установлены внешним
+способом; `dotnet-sdk`, `aspnet-runtime` и `code` ставятся из репозиториев.

@@ -12,7 +12,7 @@ import tempfile
 import tomllib
 
 
-SYSTEM_PATH = "/usr/bin:/bin"
+SYSTEM_PATH = "/usr/bin:/bin:/usr/bin/vendor_perl:/usr/bin/site_perl:/usr/bin/core_perl"
 PACKAGE_NAME = r"[a-z0-9][a-z0-9.+@_-]*"
 
 

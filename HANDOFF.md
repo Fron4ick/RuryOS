@@ -1,4 +1,6 @@
-# Передача контекста · 2026-12-26
+# Передача контекста · 2026-12-28
+
+Сессия 53 · [Профили пакетов и AI-помощник](development/sessions/20261228-0900-EKT-53-profiles-assistant.md). Backend Fron Hub AI §15: hub/assistant/ (config, secrets, providers, rag, engine, safety) — 7 провайдеров, офлайн-RAG, блокировка необратимых команд, согласия перед удалённым API; M13-T02…T05 переведены в IN_PROGRESS. Исправлены профили §7, §8, §12, §13 (python-onnxruntime-cuda, pandoc-cli, COMMANDS-кортежи, f-строки, PATH). 373 теста, 2 пропущено, ошибок нет. В RuryOS-Workstation53 пройдены check профилей (кроме задокументированных внешних пакетов и GPU) и smoke ассистента в режиме disabled; Secret Service недоступен, UI и реальные провайдеры не проверены. Далее: вкладка «Помощник» в hub/fron.py (GTK), реальный ключ через secret-tool, запрос к Ollama/llama.cpp на loopback, внешние пакеты и GPU-профиль.
 
 Сессия 52 · [Накопители и форматы](development/sessions/20261226-2301-EKT-52-storage-formats.md). storage.py (§7) и formats.py (§8). 325 тестов, 2 пропущено, ошибок нет. Далее в CachyOS: storage.py и formats.py packages|check|smoke, сверить пакеты и проверить монтирование.
 

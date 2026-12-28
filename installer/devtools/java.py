@@ -15,10 +15,10 @@ PROFILE = Path(__file__).with_name("java.toml")
 PACKAGE_IDS = {"R12-7-002", "R12-7-003", "R12-7-004", "R12-7-005", "R12-7-006", "R12-7-007", "R12-7-008", "R12-7-009", "R12-7-010"}
 COMMANDS = {
     "jdk-openjdk": ("java", "javac"),
-    "maven": ("mvn"),
-    "android-sdk-build-tools": ("aapt2"),
+    "maven": ("mvn",),
+    "android-sdk-build-tools": ("aapt2",),
     "android-tools": ("adb", "fastboot"),
-    "android-sdk-cmdline-tools-latest": ("sdkmanager"),
+    "android-sdk-cmdline-tools-latest": ("sdkmanager",),
     "android-studio": (),
 }
 
@@ -73,7 +73,7 @@ def main(argv=None):
         print(json.dumps({"ok": ok, **result, "checks": result_checks}))
         return 0 if ok else 1
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
-        print(f"Cannot verify the Java environment ({{type(exc).__name__}})", file=sys.stderr)
+        print(f"Cannot verify the Java environment ({type(exc).__name__})", file=sys.stderr)
         return 2
 
 

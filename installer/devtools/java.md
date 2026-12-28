@@ -18,3 +18,11 @@ OpenJDK LTS, Gradle, Maven и Kotlin ставятся из репозитори�
 sdkmanager по мере необходимости, а не все версии сразу. Эмулятор использует KVM
 через пакет qemu-full и группу kvm (см. containers.toml). Android Studio —
 графическая IDE; тяжёлые образы эмуляторов загружаются только при необходимости.
+
+В официальных репозиториях Arch/CachyOS есть `android-tools` (adb и fastboot),
+но нет `android-sdk-cmdline-tools-latest`, `android-sdk-build-tools` и
+`android-studio`. Command-line tools и Android Studio устанавливаются с
+официального сайта Android Developers (распаковкой zip/архива в `~/Android/Sdk`),
+после чего `sdkmanager "platform-tools" "build-tools;36.0.0"` ставит Build Tools
+по необходимости. `check` сообщает об их отсутствии, пока они не установлены
+внешним способом; OpenJDK, Gradle, Maven, Kotlin и android-tools — из репозиториев.

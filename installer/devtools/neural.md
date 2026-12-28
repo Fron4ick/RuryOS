@@ -14,7 +14,9 @@ python3 installer/devtools/neural.py smoke
 
 `packages` печатает пакеты для pacman. `check` сверяет их с базой pacman и ищет
 исполняемые файлы nvcc, llama-cli и vulkaninfo. `smoke` дополнительно проверяет
-импорт torch, cupy и onnxruntime в Python.
+импорт torch, cupy и onnxruntime в Python. Пакет ONNX Runtime для GPU из
+официальных репозиториев называется `python-onnxruntime-cuda` (предоставляет
+`python-onnxruntime`); CPU-вариант — `python-onnxruntime-cpu`.
 
 ## Необязательные профили R13-009…R13-015
 

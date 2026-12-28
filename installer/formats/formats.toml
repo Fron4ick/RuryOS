@@ -5,4 +5,4 @@ schema = 1
 # documented in formats.md.
 
 [packages]
-R8-018 = ["ffmpeg", "gst-plugins-good", "gst-plugins-bad", "gst-plugins-ugly", "libarchive", "7zip", "unrar", "imagemagick", "libheif", "libjxl", "poppler", "djvulibre", "pandoc", "perl-image-exiftool"]
+R8-018 = ["ffmpeg", "gst-plugins-good", "gst-plugins-bad", "gst-plugins-ugly", "libarchive", "7zip", "unrar", "imagemagick", "libheif", "libjxl", "poppler", "djvulibre", "pandoc-cli", "perl-image-exiftool"]

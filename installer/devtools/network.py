@@ -14,10 +14,10 @@ from installer.devtools import toolkit as _tk
 PROFILE = Path(__file__).with_name("network.toml")
 PACKAGE_IDS = {"R12-11-002", "R12-11-003", "R12-11-004", "R12-11-005", "R12-11-006", "R12-11-007", "R12-11-008", "R12-11-009", "R12-11-010", "R12-11-011", "R12-11-012"}
 COMMANDS = {
-    "wireshark-qt": ("wireshark"),
-    "bind": ("dig"),
-    "wireguard-tools": ("wg"),
-    "httpie": ("http"),
+    "wireshark-qt": ("wireshark",),
+    "bind": ("dig",),
+    "wireguard-tools": ("wg",),
+    "httpie": ("http",),
 }
 
 SYSTEM_PATH = _tk.SYSTEM_PATH
@@ -74,7 +74,7 @@ def main(argv=None):
         print(json.dumps({"ok": ok, **result, "checks": result_checks}))
         return 0 if ok else 1
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
-        print(f"Cannot verify the network tools ({{type(exc).__name__}})", file=sys.stderr)
+        print(f"Cannot verify the network tools ({type(exc).__name__})", file=sys.stderr)
         return 2
 
 

@@ -17,3 +17,7 @@ Wireshark и tcpdump требуют прав на захват трафика: �
 а не запускайте GUI от root. Bruno — HTTP-клиент с графическим интерфейсом;
 httpie — для командной строки. dig берётся из пакета bind, WireGuard — из
 wireguard-tools.
+
+В официальных репозиториях Arch/CachyOS пакета `bruno` нет: Bruno ставится из
+GitHub Releases (AppImage/tarball) или из AUR (`bruno-bin`). `check` показывает
+его отсутствующим, пока он не установлен внешним способом.
