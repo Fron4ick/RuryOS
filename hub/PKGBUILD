@@ -21,6 +21,8 @@ package() {
   install -Dm644 "$startdir/../installer/__init__.py" "${pkgdir}/opt/fron/installer/__init__.py"
   install -Dm644 "$startdir/../installer/reserve/reserve.py" "${pkgdir}/opt/fron/installer/reserve/reserve.py"
   install -Dm644 "$startdir/../installer/reserve/reserve.toml" "${pkgdir}/opt/fron/installer/reserve/reserve.toml"
+  install -Dm644 "$startdir/../installer/wiki/wiki.py" "${pkgdir}/opt/fron/installer/wiki/wiki.py"
+  install -Dm644 "$startdir/../installer/wiki/sources.toml" "${pkgdir}/opt/fron/installer/wiki/sources.toml"
   install -Dm644 "$startdir/../installer/recovery/update_check.py" "${pkgdir}/opt/fron/installer/recovery/update_check.py"
   install -Dm644 "$startdir/../installer/workstation/workstation.toml" "${pkgdir}/opt/fron/installer/workstation/workstation.toml"
   install -Dm644 "$startdir/../installer/terminal/terminal.toml" "${pkgdir}/opt/fron/installer/terminal/terminal.toml"

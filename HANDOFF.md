@@ -1,5 +1,7 @@
 # Передача контекста · 2026-12-30
 
+Сессия 71 · [Раздел «Wiki»](development/sessions/20261230-0136-EKT-71-wiki.md). `catalog.wiki_topics/format_wiki`; PKGBUILD включает installer/wiki. Далее: пересборка makepkg в VM, оставшиеся разделы §14.4 (Горячие клавиши, Производительность, Разработка, Мультимедиа, Диски; Мой ноутбук — GA63H), torch/GPU, внешние пакеты, GA63H.
+
 Сессия 70 · [Раздел «Экспериментальные технологии»](development/sessions/20261230-0132-EKT-70-experimental-catalog.md). `hub/catalog.py` + навигация; PKGBUILD включает reserve. Далее: пересборка makepkg в VM, оставшиеся разделы §14.4 (Wiki, Горячие клавиши, Производительность, Разработка, Мультимедиа, Диски; Мой ноутбук — GA63H), torch/GPU, внешние пакеты, GA63H.
 
 Сессия 69 · [VM-верификация установщика](development/sessions/20261230-0124-EKT-69-installer-vm-verify.md). В CachyOS 441 тест OK (и 60 по установщику). Далее: реальное исполнение на UEFI-VM, pacstrap/Limine; torch/GPU, внешние пакеты, скриншоты, GA63H.

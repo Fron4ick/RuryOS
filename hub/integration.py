@@ -69,6 +69,7 @@ def check_package_files():
             errors.append(f"PKGBUILD does not install assistant/{module}.py")
     for asset in ("installer/__init__.py", "installer/recovery/update_check.py",
                   "installer/reserve/reserve.py", "installer/reserve/reserve.toml",
+                  "installer/wiki/wiki.py", "installer/wiki/sources.toml",
                   "installer/workstation/workstation.toml",
                   "installer/terminal/terminal.toml",
                   "installer/devtools/devtools.toml"):

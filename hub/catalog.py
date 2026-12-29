@@ -1,6 +1,7 @@
-"""GTK-free catalog data for Fron Hub sections (§14.4, §17)."""
+"""GTK-free catalog data for Fron Hub sections (§14.4, §17, §27)."""
 
 from installer.reserve import reserve
+from installer.wiki import wiki
 
 
 def reserve_cards():
@@ -33,3 +34,22 @@ def format_reserve(query=""):
             continue
         blocks.append(rid + " · " + format_card(card))
     return "\n\n".join(blocks)
+
+
+def wiki_topics():
+    """Return §27 documentation sources grouped by topic (topic -> [url])."""
+    return wiki.by_topic(wiki.read_sources())
+
+
+def format_wiki(query=""):
+    """Return the Wiki as readable text: §27 sources grouped by topic."""
+    needle = (query or "").casefold()
+    lines = []
+    for topic, urls in wiki_topics().items():
+        haystack = (topic + " " + " ".join(urls)).casefold()
+        if needle and needle not in haystack:
+            continue
+        lines.append(topic)
+        for url in urls:
+            lines.append("  " + url)
+    return "\n".join(lines)

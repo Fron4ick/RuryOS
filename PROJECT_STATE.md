@@ -1,5 +1,7 @@
 # Состояние RuryOS · 30 декабря 2026
 
+Сессия 71 · [Раздел «Wiki» Fron Hub](development/sessions/20261230-0136-EKT-71-wiki.md). `catalog.wiki_topics/format_wiki`. 451 тест OK. M12-T04 остаётся IN_PROGRESS (5 разделов §14.4 ещё не реализованы).
+
 Сессия 70 · [Раздел «Экспериментальные технологии» Fron Hub](development/sessions/20261230-0132-EKT-70-experimental-catalog.md). `hub/catalog.py` + пункт навигации. 447 тестов OK. M12-T04 остаётся IN_PROGRESS (7 разделов §14.4 ещё не реализованы).
 
 Сессия 69 · [VM-верификация установщика](development/sessions/20261230-0124-EKT-69-installer-vm-verify.md). В CachyOS 441 тест OK и тесты установщика 60 OK — кросс-платформенно.

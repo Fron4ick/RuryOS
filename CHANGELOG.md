@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-30 · сессия 71 · раздел «Wiki» Fron Hub
+
+Сессия 71 · [Дневник](development/sessions/20261230-0136-EKT-71-wiki.md). Раздел «Wiki» §14.4: `catalog.wiki_topics/format_wiki` (18 источников §27 по темам). PKGBUILD/integration дополнены. 4 новых теста; 451 тест OK. Продвигает M12-T04.
+
 ## 2026-12-30 · сессия 70 · раздел «Экспериментальные технологии» Fron Hub
 
 Сессия 70 · [Дневник](development/sessions/20261230-0132-EKT-70-experimental-catalog.md). Новый раздел Hub §14.4 на основе `hub/catalog.py` (23 карточки §17, поиск); PKGBUILD/integration дополнены (catalog.py + installer/reserve). 6 новых тестов; 447 тестов OK. Продвигает M12-T04.

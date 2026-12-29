@@ -35,5 +35,26 @@ class ReserveCatalogTests(unittest.TestCase):
         self.assertEqual(catalog.format_reserve("неттакогоинструмента"), "")
 
 
+class WikiCatalogTests(unittest.TestCase):
+    def test_wiki_topics_group_sources(self):
+        topics = catalog.wiki_topics()
+        self.assertIn("CachyOS", topics)
+        self.assertIn("COSMIC", topics)
+        self.assertIn("Восстановление", topics)
+
+    def test_format_wiki_lists_sources(self):
+        text = catalog.format_wiki()
+        self.assertIn("CachyOS", text)
+        self.assertIn("https://wiki.archlinux.org/", text)
+
+    def test_format_wiki_filter(self):
+        text = catalog.format_wiki("ghostty")
+        self.assertIn("Терминал", text)
+        self.assertNotIn("CachyOS", text)
+
+    def test_format_wiki_empty_when_no_match(self):
+        self.assertEqual(catalog.format_wiki("неттакойтемы"), "")
+
+
 if __name__ == "__main__":
     unittest.main()

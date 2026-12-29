@@ -153,12 +153,12 @@ class Panel:
         self.assistant_result = None
         self.assistant_question = ""
         self.assistant_message = ""
-        for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Команды", "Службы", "Снимки", "Экспериментальные", "Помощник"):
+        for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Команды", "Службы", "Снимки", "Wiki", "Экспериментальные", "Помощник"):
             b = button(name, lambda n=name: self.go(n))
             side.append(b)
             icons = ["computer-symbolic", "utilities-system-monitor-symbolic", "emblem-system-symbolic",
                      "view-grid-symbolic", "package-x-generic-symbolic", "utilities-terminal-symbolic", "system-run-symbolic", "document-revert-symbolic",
-                     "applications-science-symbolic", "help-browser-symbolic"]
+                     "emblem-documents-symbolic", "applications-science-symbolic", "help-browser-symbolic"]
             content = box()
             content.append(Gtk.Image(icon_name=icons[len(self.buttons)]))
             content.append(label(name, "", True))
@@ -947,6 +947,21 @@ class Panel:
         self.filter_updates()
         self.body.append(self.update_output)
 
+    def wiki_page(self):
+        header = box()
+        header.add_css_class("section")
+        header.append(label("Wiki", "green", True))
+        header.append(label("Офлайн-база знаний: основные источники документации §27.", "muted"))
+        self.body.append(header)
+        text = catalog.format_wiki(self.search.get_text().strip())
+        if not text:
+            self.body.append(label("Совпадений нет", "muted"))
+            return
+        output = label(text, "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
     def experimental_page(self):
         header = box()
         header.add_css_class("section")
@@ -1090,6 +1105,9 @@ class Panel:
             (b.add_css_class if key == page else b.remove_css_class)("active")
         if page == "Экспериментальные":
             self.experimental_page()
+            return
+        if page == "Wiki":
+            self.wiki_page()
             return
         if page == "Помощник":
             self.assistant_page()
