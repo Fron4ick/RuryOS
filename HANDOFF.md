@@ -1,5 +1,7 @@
 # Передача контекста · 2026-12-30
 
+Сессия 67 · [Режим dual установщика](development/sessions/20261230-0117-EKT-67-dual-mode.md). `install_execute` поддерживает clean/second/dual. Далее: реальное исполнение на одноразовом диске UEFI-VM, torch/GPU, внешние пакеты, скриншоты, GA63H.
+
 Сессия 66 · [Журнал прогресса установщика](development/sessions/20261230-0113-EKT-66-install-journal.md). `install_execute.run_staged` (этапы, возобновление, `journal.rerun`). Далее: проверка на одноразовом диске UEFI-VM, режим `dual`, torch/GPU, внешние пакеты, скриншоты, GA63H.
 
 Сессия 65 · [Безопасное исполнение разметки](development/sessions/20261230-0107-EKT-65-install-execute-safe.md). `install_execute.execute()` (подтверждение необратимых, аргументы без shell) и режим `second`. Далее: интеграция с install_journal, режим `dual`, проверка на одноразовом диске UEFI-VM; плюс torch/GPU, внешние пакеты, скриншоты, GA63H.

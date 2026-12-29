@@ -75,7 +75,7 @@ class SequenceTests(unittest.TestCase):
         self.assertIn("[confirm]", text)
         self.assertIn("sgdisk --zap-all /dev/sda", text)
 
-    def test_rejects_non_clean_mode(self):
+    def test_dual_requires_extent(self):
         with self.assertRaises(ValueError):
             execute.sequence(self.layout, "/dev/sda", mode="dual")
 
@@ -93,6 +93,29 @@ class SequenceTests(unittest.TestCase):
         second = execute.sequence(self.layout, "/dev/sda", mode="second")
         self.assertEqual([step["command"] for step in clean],
                          [step["command"] for step in second])
+
+    def test_dual_preserves_existing_table(self):
+        steps = execute.sequence(self.layout, "/dev/sda", mode="dual",
+                                 extent={"first_sector": 2048, "sector_count": 100 * 2097152},
+                                 start_number=5)
+        commands = [step["command"] for step in steps]
+        self.assertNotIn("sgdisk --zap-all /dev/sda", commands)
+        self.assertNotIn("sgdisk --clear /dev/sda", commands)
+        self.assertIn("sgdisk -n 5:2048:+8388608 -t 5:ef00 -c 5:EFI /dev/sda", commands)
+
+    def test_dual_uses_shifted_partition_numbers(self):
+        steps = execute.sequence(self.layout, "/dev/sda", mode="dual",
+                                 extent={"first_sector": 2048, "sector_count": 100 * 2097152},
+                                 start_number=5)
+        commands = [step["command"] for step in steps]
+        self.assertTrue(any(c.startswith("cryptsetup luksFormat --type luks2 /dev/sda6") for c in commands))
+        self.assertTrue(any(c.startswith("mkfs.vfat -F 32 /dev/sda5") for c in commands))
+
+    def test_dual_rejects_non_positive_start(self):
+        with self.assertRaises(ValueError):
+            execute.sequence(self.layout, "/dev/sda", mode="dual",
+                             extent={"first_sector": 2048, "sector_count": 100 * 2097152},
+                             start_number=0)
 
 
 class ExecuteTests(unittest.TestCase):

@@ -33,43 +33,70 @@ def _step(command, purpose, stage, irreversible=False):
             "irreversible": irreversible}
 
 
-def sequence(layout, device, mode="clean"):
+def sequence(layout, device, mode="clean", extent=None, start_number=1):
     """Return ordered dry-run steps that materialize layout on device."""
     if not device.startswith("/dev/"):
         raise ValueError("device must be an absolute path under /dev")
-    if mode not in ("clean", "second"):
-        raise ValueError("only clean and second modes are implemented")
+    if mode not in ("clean", "second", "dual"):
+        raise ValueError("only clean, second and dual modes are implemented")
+    if mode == "dual":
+        if (extent is None or type(extent.get("first_sector")) is not int
+                or type(extent.get("sector_count")) is not int):
+            raise ValueError("dual mode requires the free extent")
+        if start_number < 1:
+            raise ValueError("start_number must be a positive partition number")
+    elif extent is not None or start_number != 1:
+        raise ValueError("extent and start_number apply only to dual mode")
     partitions = layout["partitions"]
-    boot = swap = root = None
-    number = 0
-    for part in partitions:
-        number += 1
+    boot_idx = swap_idx = root_idx = None
+    for idx, part in enumerate(partitions):
         if part["type"] == "boot":
-            boot = number
+            boot_idx = idx
         elif part["type"] == "swap":
-            swap = number
+            swap_idx = idx
         elif part["type"] == "root":
-            root = number
-    if boot is None or root is None:
+            root_idx = idx
+    if boot_idx is None or root_idx is None:
         raise ValueError("layout must contain boot and root partitions")
+    boot = start_number + boot_idx
+    swap = start_number + swap_idx if swap_idx is not None else None
+    root = start_number + root_idx
 
     steps = []
-    steps.append(_step("sgdisk --zap-all " + device, "Стереть таблицу разделов", "partition", True))
-    steps.append(_step("sgdisk --clear " + device, "Создать GPT", "partition", True))
     efi = partition_path(device, boot)
-    steps.append(_step(
-        "sgdisk -n {}:0:+{}G -t {}:{} -c {}:EFI {}".format(
-            boot, partitions[boot - 1]["size_gib"], boot, EFI_PART_TYPE, boot, device),
-        "EFI-раздел", "partition", True))
-    if swap is not None:
+    if mode in ("clean", "second"):
+        steps.append(_step("sgdisk --zap-all " + device, "Стереть таблицу разделов", "partition", True))
+        steps.append(_step("sgdisk --clear " + device, "Создать GPT", "partition", True))
         steps.append(_step(
-            "sgdisk -n {}:0:+{}G -t {}:{} -c {}:swap {}".format(
-                swap, partitions[swap - 1]["size_gib"], swap, SWAP_PART_TYPE, swap, device),
-            "Раздел подкачки", "partition", True))
-    steps.append(_step(
-        "sgdisk -n {}:0:0 -t {}:{} -c {}:cryptroot {}".format(
-            root, root, ROOT_PART_TYPE, root, device),
-        "Корневой раздел LUKS", "partition", True))
+            "sgdisk -n {}:0:+{}G -t {}:{} -c {}:EFI {}".format(
+                boot, partitions[boot_idx]["size_gib"], boot, EFI_PART_TYPE, boot, device),
+            "EFI-раздел", "partition", True))
+        if swap is not None:
+            steps.append(_step(
+                "sgdisk -n {}:0:+{}G -t {}:{} -c {}:swap {}".format(
+                    swap, partitions[swap_idx]["size_gib"], swap, SWAP_PART_TYPE, swap, device),
+                "Раздел подкачки", "partition", True))
+        steps.append(_step(
+            "sgdisk -n {}:0:0 -t {}:{} -c {}:cryptroot {}".format(
+                root, root, ROOT_PART_TYPE, root, device),
+            "Корневой раздел LUKS", "partition", True))
+    else:
+        first = extent["first_sector"]
+        esp = partitions[boot_idx]["size_gib"] * 2097152
+        steps.append(_step(
+            "sgdisk -n {}:{}:+{} -t {}:{} -c {}:EFI {}".format(
+                boot, first, esp, boot, EFI_PART_TYPE, boot, device),
+            "EFI-раздел в свободном интервале", "partition", True))
+        if swap is not None:
+            sw = partitions[swap_idx]["size_gib"] * 2097152
+            steps.append(_step(
+                "sgdisk -n {}:0:+{} -t {}:{} -c {}:swap {}".format(
+                    swap, sw, swap, SWAP_PART_TYPE, swap, device),
+                "Раздел подкачки", "partition", True))
+        steps.append(_step(
+            "sgdisk -n {}:0:0 -t {}:{} -c {}:cryptroot {}".format(
+                root, root, ROOT_PART_TYPE, root, device),
+            "Корневой раздел LUKS", "partition", True))
 
     crypt = partition_path(device, root)
     mapper = "/dev/mapper/" + LUKS_NAME

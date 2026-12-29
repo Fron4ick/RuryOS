@@ -1,5 +1,7 @@
 # Состояние RuryOS · 30 декабря 2026
 
+Сессия 67 · [Режим dual установщика](development/sessions/20261230-0117-EKT-67-dual-mode.md). `install_execute` поддерживает все три режима (clean/second/dual). 437 тестов OK. M03-T04 остаётся IN_PROGRESS.
+
 Сессия 66 · [Журнал прогресса установщика](development/sessions/20261230-0113-EKT-66-install-journal.md). `install_execute` с этапами и `run_staged` (прогресс/возобновление через install_journal). 434 теста OK. M03-T05 остаётся IN_PROGRESS.
 
 Сессия 65 · [Безопасное исполнение разметки](development/sessions/20261230-0107-EKT-65-install-execute-safe.md). `install_execute.execute()` с подтверждением необратимых шагов и режим `second`. 428 тестов OK. M03-T05 остаётся IN_PROGRESS.
