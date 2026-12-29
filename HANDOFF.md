@@ -1,5 +1,7 @@
 # Передача контекста · 2026-12-30
 
+Сессия 65 · [Безопасное исполнение разметки](development/sessions/20261230-0107-EKT-65-install-execute-safe.md). `install_execute.execute()` (подтверждение необратимых, аргументы без shell) и режим `second`. Далее: интеграция с install_journal, режим `dual`, проверка на одноразовом диске UEFI-VM; плюс torch/GPU, внешние пакеты, скриншоты, GA63H.
+
 Сессия 64 · [Dry-run исполнитель разметки установщика](development/sessions/20261230-0102-EKT-64-install-execute.md). `install_execute.py` генерирует команды разметки (sgdisk/cryptsetup/mkfs/подтомы/монтаж) dry-run с пометкой `[confirm]`. Далее: реальный исполнитель с подтверждением + install_journal, проверка на одноразовом диске UEFI-VM, режимы dual/second. Также остаются torch/GPU, внешние пакеты, визуальные скриншоты, GA63H.
 
 Сессия 63 · [python smoke и GUI-запуск Fron Hub](development/sessions/20261230-0053-EKT-63-python-gui.md). python smoke 7/8 (torch/CUDA — ограничение GPU); новый Fron Hub запущен в COSMIC Wayland без падений (окно приветствия). Далее: torch CPU/GPU-машина, визуальное подтверждение окон и маркера, внешние пакеты (Android SDK, csharp-ls, mongodb, bruno), физический стенд GA63H.

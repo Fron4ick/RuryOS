@@ -88,6 +88,54 @@ class SequenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             execute.sequence(bad, "/dev/sda")
 
+    def test_second_mode_matches_clean(self):
+        clean = execute.sequence(self.layout, "/dev/sda", mode="clean")
+        second = execute.sequence(self.layout, "/dev/sda", mode="second")
+        self.assertEqual([step["command"] for step in clean],
+                         [step["command"] for step in second])
+
+
+class ExecuteTests(unittest.TestCase):
+    def setUp(self):
+        import install_plan
+        self.layout = install_plan.storage_layout(500 * 2**30)
+        self.steps = execute.sequence(self.layout, "/dev/sda")
+        self.calls = []
+
+    def make_run(self):
+        def run(argv):
+            self.calls.append(argv)
+        return run
+
+    def test_skips_irreversible_without_confirm(self):
+        results = execute.execute(self.steps, run=self.make_run())
+        ran = [r for r in results if r["ran"]]
+        skipped = [r for r in results if not r["ran"]]
+        self.assertTrue(ran)
+        self.assertTrue(skipped)
+        self.assertTrue(all(r["skipped_reason"] == "requires confirmation" for r in skipped))
+        self.assertTrue(all(not execute.sequence(self.layout, "/dev/sda")[i]["irreversible"]
+                            for i, r in enumerate(results) if r["ran"]))
+
+    def test_confirm_allows_irreversible(self):
+        results = execute.execute(self.steps, run=self.make_run(), confirm=lambda s: True)
+        self.assertTrue(all(r["ran"] for r in results))
+        self.assertEqual(len(self.calls), len(self.steps))
+
+    def test_selective_confirm(self):
+        results = execute.execute(self.steps, run=self.make_run(),
+                                  confirm=lambda s: s["command"].startswith("sgdisk"))
+        ran_cmds = [r["command"] for r in results if r["ran"]]
+        self.assertTrue(any(c.startswith("sgdisk") for c in ran_cmds))
+        self.assertTrue(any(c.startswith("cryptsetup luksFormat") for c in
+                            [r["command"] for r in results if not r["ran"]]))
+
+    def test_runner_gets_arg_list(self):
+        execute.execute(self.steps, run=self.make_run(), confirm=lambda s: True)
+        self.assertTrue(self.calls)
+        self.assertTrue(all(isinstance(argv, list) and argv for argv in self.calls))
+        self.assertTrue(any("sgdisk" in argv[0] for argv in self.calls))
+
 
 if __name__ == "__main__":
     unittest.main()

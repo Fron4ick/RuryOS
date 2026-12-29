@@ -1,7 +1,9 @@
-"""Generate the ordered storage commands for section 4.4 as a dry-run (never executes)."""
+"""Generate and optionally execute the ordered storage commands for section 4.4."""
 
 import argparse
 import json
+import shlex
+import subprocess
 
 from install_plan import storage_layout
 
@@ -34,8 +36,8 @@ def sequence(layout, device, mode="clean"):
     """Return ordered dry-run steps that materialize layout on device."""
     if not device.startswith("/dev/"):
         raise ValueError("device must be an absolute path under /dev")
-    if mode != "clean":
-        raise ValueError("only clean mode is implemented")
+    if mode not in ("clean", "second"):
+        raise ValueError("only clean and second modes are implemented")
     partitions = layout["partitions"]
     boot = swap = root = None
     number = 0
@@ -108,6 +110,26 @@ def render(steps):
         marker = " [confirm]" if step["irreversible"] else ""
         lines.append(step["command"] + marker + "  # " + step["purpose"])
     return "\n".join(lines)
+
+
+def execute(steps, run=None, confirm=None):
+    """Run safe steps; ask confirm(step) before each irreversible step.
+
+    run(argv) receives a pre-split argument list (no shell). confirm(step)
+    must return True to allow an irreversible step; when confirm is None every
+    irreversible step is skipped. Returns a list of result dicts.
+    """
+    runner = run or (lambda argv: subprocess.run(argv, check=True))
+    results = []
+    for step in steps:
+        if step["irreversible"] and (confirm is None or not confirm(step)):
+            results.append({"command": step["command"], "ran": False,
+                            "skipped_reason": "requires confirmation"})
+            continue
+        argv = shlex.split(step["command"])
+        runner(argv)
+        results.append({"command": step["command"], "ran": True, "skipped_reason": ""})
+    return results
 
 
 def main(argv=None):
