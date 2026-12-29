@@ -127,6 +127,29 @@ def sequence(layout, device, mode="clean", extent=None, start_number=1):
     return steps
 
 
+def fstab_lines(layout, device, mapper=None):
+    """Return /etc/fstab lines for layout on device (dry-run, never writes)."""
+    mapper = mapper or "/dev/mapper/" + LUKS_NAME
+    mount_opts = layout.get("mount_opts", "compress=zstd:3,noatime")
+    lines = []
+    for sub in layout["subvolumes"]:
+        opts = "subvol=" + sub["subvolume"] + "," + mount_opts
+        lines.append("{}\t{}\tbtrfs\t{}\t0 0".format(mapper, sub["mountpoint"], opts))
+    number = 0
+    for part in layout["partitions"]:
+        number += 1
+        if part["type"] == "boot":
+            lines.append("{}\t/boot\tvfat\tdefaults\t0 2".format(partition_path(device, number)))
+        elif part["type"] == "swap":
+            lines.append("{}\tnone\tswap\tdefaults\t0 0".format(partition_path(device, number)))
+    return lines
+
+
+def fstab_text(layout, device, mapper=None):
+    """Return the complete fstab as text for layout on device."""
+    return "\n".join(fstab_lines(layout, device, mapper))
+
+
 def journal_stages():
     """Return the stage DAG for Journal.create."""
     return {

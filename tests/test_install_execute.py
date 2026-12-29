@@ -118,6 +118,34 @@ class SequenceTests(unittest.TestCase):
                              start_number=0)
 
 
+class FstabTests(unittest.TestCase):
+    def setUp(self):
+        import install_plan
+        self.layout = install_plan.storage_layout(500 * 2**30)
+
+    def test_fstab_covers_all_subvolumes(self):
+        lines = execute.fstab_lines(self.layout, "/dev/sda")
+        mounts = {line.split()[1] for line in lines if "btrfs" in line}
+        self.assertEqual(mounts, {s["mountpoint"] for s in self.layout["subvolumes"]})
+
+    def test_fstab_boot_is_vfat(self):
+        lines = execute.fstab_lines(self.layout, "/dev/sda")
+        boot = [line for line in lines if "/boot" in line.split()[1]]
+        self.assertEqual(len(boot), 1)
+        self.assertIn("vfat", boot[0])
+
+    def test_fstab_swap_when_swap_requested(self):
+        import install_plan
+        layout = install_plan.storage_layout(500 * 2**30, swap_gib=16)
+        lines = execute.fstab_lines(layout, "/dev/sda")
+        self.assertTrue(any("swap" in line for line in lines))
+
+    def test_fstab_passes_check_target_validator(self):
+        import check_target
+        text = execute.fstab_text(self.layout, "/dev/sda")
+        self.assertEqual(check_target.check_fstab(text), [])
+
+
 class ExecuteTests(unittest.TestCase):
     def setUp(self):
         import install_plan

@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-30 · сессия 68 · генератор fstab установщика
+
+Сессия 68 · [Дневник](development/sessions/20261230-0121-EKT-68-fstab.md). `install_execute.fstab_lines/text` формирует `/etc/fstab` (подтомы Btrfs, EFI vfat, swap), согласованный с `check_target.check_fstab`. 4 новых теста; 441 тест OK. Продвигает M03-T04.
+
 ## 2026-12-30 · сессия 67 · режим dual установщика
 
 Сессия 67 · [Дневник](development/sessions/20261230-0117-EKT-67-dual-mode.md). `install_execute.sequence` поддерживает `dual` (свободный интервал занятого диска): без zap/clear, явный стартовый сектор, сдвиг номеров разделов. 3 новых теста; 437 тестов OK. Продвигает M03-T04.
