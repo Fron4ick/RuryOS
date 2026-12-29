@@ -1,5 +1,7 @@
 # Состояние RuryOS · 30 декабря 2026
 
+Сессия 77 · [UI избранных инструкций Fron Hub](development/sessions/20261230-0211-EKT-77-favorites-ui.md). Звёздочки избранного в «Командах». 470 тестов OK. M12-T03 остаётся IN_PROGRESS.
+
 Сессия 76 · [История разделов и избранное Fron Hub](development/sessions/20261230-0208-EKT-76-nav-favorites.md). `hub/nav.py` (History/Favorites). 470 тестов OK. M12-T03 остаётся IN_PROGRESS.
 
 Сессия 75 · [VM-верификация разделов Fron Hub](development/sessions/20261230-0156-EKT-75-hub-vm-verify.md). Пакет пересобран со всеми 12 разделами §14.4; 463 теста OK в CachyOS.

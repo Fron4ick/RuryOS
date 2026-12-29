@@ -1261,6 +1261,14 @@ class Panel:
                         row.append(label(group, "muted"))
                         row.append(label(self.installed.get(name, "Не установлен")))
                         self.body.append(row)
+        if page == "Команды" and not q and self.favorites.list():
+            self.body.append(label("Избранное", "green", True))
+            for command in self.favorites.list():
+                row = box()
+                row.append(label(command, "mono", True))
+                row.append(button("☆", lambda c=command: self.toggle_favorite(c)))
+                row.append(button("Копировать", lambda c=command: self.copy(c)))
+                self.body.append(row)
         if page in ("Команды", "Поиск"):
             for action, title in (("status", "Состояние профиля"), ("plan", "План изменений"),
                                   ("doctor", "Диагностика"), ("benchmark", "Скорость поиска"),
@@ -1271,6 +1279,8 @@ class Panel:
                 row = box()
                 row.append(label(title, "", True))
                 row.append(label(command, "green"))
+                star = "★" if self.favorites.contains(command) else "☆"
+                row.append(button(star, lambda c=command: self.toggle_favorite(c)))
                 row.append(button("Копировать", lambda c=command: self.copy(c)))
                 self.body.append(row)
         if not self.body.get_first_child():
@@ -1279,6 +1289,13 @@ class Panel:
     def copy(self, command):
         self.window.get_clipboard().set(command)
         self.stamp.set_text("Скопировано")
+
+    def toggle_favorite(self, command):
+        if self.favorites.contains(command):
+            self.favorites.remove(command)
+        else:
+            self.favorites.add(command)
+        self.render()
 
     def show_help(self):
         window = Gtk.Window(title=help_text.title(self.current), modal=True, transient_for=self.window)
