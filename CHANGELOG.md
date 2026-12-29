@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-29 · сессия 59 · справка и приветственное окно Fron Hub
+
+Сессия 59 · [Дневник](development/sessions/20261229-2348-EKT-59-help-welcome.md). Реализованы два пункта §16: контекстная справка (hub/help.py, кнопка «Справка» по каждому из девяти разделов) и приветственное окно первого входа (hub/welcome.py, маркер ~/.config/ruryos/fron-welcome-shown). Модули без GTK и покрыты tests/test_hub_help_welcome.py; hub/PKGBUILD и hub/integration.py дополнены. 404 теста, 2 пропущено, ошибок нет. M12-T07 остаётся IN_PROGRESS (R16-008 горячая клавиша и R16-010 Applet).
+
 ## 2026-12-29 · сессия 58 · COSMIC и профили в Workstation53
 
 Сессия 58 · [Дневник](development/sessions/20261229-0056-EKT-58-vm-cosmic.md). В RuryOS-Workstation53 установлены COSMIC 1.12.0 и графический вход, Fron Hub запущен из ярлыка `gtk-launch io.ruryos.Fron`; профили `workstation` и `developer` установлены полностью (1853 пакета, профиль 96/96). Исправлены `hub/PKGBUILD` (переход в `$startdir`, runtime-манифесты и `update_check.py` в `/opt/fron/installer`), `hub/integration.py`, документация и `installer/workstation/workstation.py` (удаление `DisableDownloadTimeout` в `strict_config`). В VM 396 тестов OK после удаления устаревшего gitfile копии, на Windows 396 тестов, 2 пропущено. M12-T07 и M11-T01 остаются IN_PROGRESS.

@@ -23,6 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import monitor
 import history
+import help as help_text
+import welcome
 from assistant import view as assistant_view
 sys.path.append(str(ROOT))
 from installer.recovery.update_check import CRITICAL
@@ -143,6 +145,7 @@ class Panel:
         self.charts = []
         self.timer = None
         self.last_sample = 0
+        self.welcome_shown = False
         self.assistant = None
         self.assistant_busy = False
         self.assistant_result = None
@@ -177,6 +180,7 @@ class Panel:
         self.search.set_size_request(290, -1)
         self.search.connect("search-changed", lambda _: self.render())
         bar.append(self.search)
+        bar.append(button("Справка", self.show_help))
         page.append(bar)
         scroll = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
         self.body = box(True, 7)
@@ -207,6 +211,9 @@ class Panel:
         self.installed, self.groups, self.transaction = data
         self.stamp.set_text(datetime.datetime.now().strftime("Обновлено   %H:%M:%S"))
         self.render()
+        if not self.welcome_shown and welcome.should_show():
+            self.welcome_shown = True
+            self.show_welcome()
 
     def go(self, name):
         self.current = name
@@ -1130,6 +1137,55 @@ class Panel:
     def copy(self, command):
         self.window.get_clipboard().set(command)
         self.stamp.set_text("Скопировано")
+
+    def show_help(self):
+        window = Gtk.Window(title=help_text.title(self.current), modal=True, transient_for=self.window)
+        window.set_default_size(520, 420)
+        page = box(True, 10)
+        page.set_margin_start(14)
+        page.set_margin_end(14)
+        page.set_margin_top(14)
+        page.set_margin_bottom(14)
+        page.append(label(help_text.title(self.current), "title", True))
+        content = label(help_text.text_for(self.current))
+        content.set_wrap(True)
+        content.set_selectable(True)
+        content.set_xalign(0)
+        content.set_yalign(0)
+        scroll = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
+        scroll.set_child(content)
+        page.append(scroll)
+        page.append(button("Закрыть", window.close))
+        window.set_child(page)
+        window.present()
+
+    def show_welcome(self):
+        summary = ""
+        report = self.report
+        if isinstance(report, dict) and isinstance(report.get("checks"), dict):
+            checks = report["checks"]
+            passed = sum(1 for value in checks.values() if value is True)
+            summary = "проверок пройдено {}/{}".format(passed, len(checks))
+        text = welcome.build_welcome(len(self.installed), self.groups, summary)
+        window = Gtk.Window(title="Fron Hub — первый запуск", modal=True, transient_for=self.window)
+        window.set_default_size(560, 460)
+        page = box(True, 10)
+        page.set_margin_start(14)
+        page.set_margin_end(14)
+        page.set_margin_top(14)
+        page.set_margin_bottom(14)
+        page.append(label("Добро пожаловать", "title", True))
+        content = label(text)
+        content.set_wrap(True)
+        content.set_selectable(True)
+        content.set_xalign(0)
+        content.set_yalign(0)
+        scroll = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
+        scroll.set_child(content)
+        page.append(scroll)
+        page.append(button("Начать работу", lambda: (welcome.mark_shown(), window.close())))
+        window.set_child(page)
+        window.present()
 
 
 def activate(app):
