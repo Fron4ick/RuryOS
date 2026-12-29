@@ -1,5 +1,7 @@
 # Состояние RuryOS · 30 декабря 2026
 
+Сессия 69 · [VM-верификация установщика](development/sessions/20261230-0124-EKT-69-installer-vm-verify.md). В CachyOS 441 тест OK и тесты установщика 60 OK — кросс-платформенно.
+
 Сессия 68 · [Генератор fstab установщика](development/sessions/20261230-0121-EKT-68-fstab.md). `install_execute.fstab_lines/text`, согласованный с валидатором check_target. 441 тест OK. M03-T04 остаётся IN_PROGRESS.
 
 Сессия 67 · [Режим dual установщика](development/sessions/20261230-0117-EKT-67-dual-mode.md). `install_execute` поддерживает все три режима (clean/second/dual). 437 тестов OK. M03-T04 остаётся IN_PROGRESS.

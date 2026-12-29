@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-30 · сессия 69 · VM-верификация установщика
+
+Сессия 69 · [Дневник](development/sessions/20261230-0124-EKT-69-installer-vm-verify.md). В RuryOS-Workstation53 пройден полный набор 441 тест OK и тесты установщика 60 OK — кросс-платформенно с Windows. Подтверждает install_execute (dry-run/execution/journal/dual/fstab).
+
 ## 2026-12-30 · сессия 68 · генератор fstab установщика
 
 Сессия 68 · [Дневник](development/sessions/20261230-0121-EKT-68-fstab.md). `install_execute.fstab_lines/text` формирует `/etc/fstab` (подтомы Btrfs, EFI vfat, swap), согласованный с `check_target.check_fstab`. 4 новых теста; 441 тест OK. Продвигает M03-T04.

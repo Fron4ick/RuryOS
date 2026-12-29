@@ -1,5 +1,7 @@
 # Передача контекста · 2026-12-30
 
+Сессия 69 · [VM-верификация установщика](development/sessions/20261230-0124-EKT-69-installer-vm-verify.md). В CachyOS 441 тест OK (и 60 по установщику). Далее: реальное исполнение на UEFI-VM, pacstrap/Limine; torch/GPU, внешние пакеты, скриншоты, GA63H.
+
 Сессия 68 · [Генератор fstab установщика](development/sessions/20261230-0121-EKT-68-fstab.md). `install_execute.fstab_lines/text`. Далее: запись fstab в /mnt, pacstrap, Limine; реальное исполнение на UEFI-VM; torch/GPU, внешние пакеты, скриншоты, GA63H.
 
 Сессия 67 · [Режим dual установщика](development/sessions/20261230-0117-EKT-67-dual-mode.md). `install_execute` поддерживает clean/second/dual. Далее: реальное исполнение на одноразовом диске UEFI-VM, torch/GPU, внешние пакеты, скриншоты, GA63H.
