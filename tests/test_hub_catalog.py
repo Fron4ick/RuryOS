@@ -105,5 +105,31 @@ class DisksCatalogTests(unittest.TestCase):
         self.assertNotIn("Btrfs", text)
 
 
+class HotkeysCatalogTests(unittest.TestCase):
+    def test_format_hotkeys_lists_mpv(self):
+        text = catalog.format_hotkeys()
+        self.assertIn("Ctrl+0", text)
+        self.assertIn("F8", text)
+        self.assertIn("uosc", text)
+
+    def test_format_hotkeys_filter(self):
+        text = catalog.format_hotkeys("ctrl+1")
+        self.assertIn("Cinema", text)
+        self.assertNotIn("Native", text)
+
+
+class PerformanceCatalogTests(unittest.TestCase):
+    def test_format_performance_lists_profiles(self):
+        text = catalog.format_performance()
+        self.assertIn("Eco", text)
+        self.assertIn("Balanced", text)
+        self.assertIn("Performance", text)
+
+    def test_format_performance_filter(self):
+        text = catalog.format_performance("eco")
+        self.assertIn("Eco", text)
+        self.assertNotIn("Balanced", text)
+
+
 if __name__ == "__main__":
     unittest.main()

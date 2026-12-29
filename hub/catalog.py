@@ -89,6 +89,43 @@ DEVELOPMENT = [
     ]),
 ]
 
+HOTKEYS = [
+    ("mpv", [
+        ("Ctrl+0", "Профиль Native"),
+        ("Ctrl+1", "Профиль Cinema"),
+        ("Ctrl+2", "Профиль Restoration"),
+        ("Ctrl+3", "Профиль Anime"),
+        ("Ctrl+4", "Профиль Maximum Quality"),
+        ("Ctrl+5", "Профиль Battery"),
+        ("Ctrl+6", "Переключение tone-mapping"),
+        ("Ctrl+7", "Переключение интерполяции"),
+        ("Ctrl+8", "Переключение масштабирования"),
+        ("Ctrl+9", "Переключение deband"),
+        ("F8", "Справка по профилям"),
+        ("F9", "Клавиши uosc"),
+    ]),
+    ("Прочие приложения", [
+        ("Ghostty", "по умолчанию"),
+        ("Zed", "по умолчанию"),
+        ("Yazi", "по умолчанию"),
+        ("Fish", "по умолчанию"),
+    ]),
+]
+
+PERFORMANCE = [
+    ("Профили питания", [
+        ("Eco", "Минимальное энергопотребление"),
+        ("Balanced", "Баланс по умолчанию"),
+        ("Performance", "Максимальная производительность"),
+    ]),
+    ("Планировщики", [
+        ("sched_ext", "Расширяемый планировщик"),
+    ]),
+    ("Бенчмарки", [
+        ("fronctl benchmark", "Замеры производительности на целевом ноутбуке"),
+    ]),
+]
+
 DISKS = [
     ("Файловые системы", [
         ("exFAT", "exfatprogs"),
@@ -145,6 +182,16 @@ def format_development(query=""):
 def format_disks(query=""):
     """Return the disks catalog as readable text, optionally filtered."""
     return _format_sections(DISKS, query)
+
+
+def format_hotkeys(query=""):
+    """Return the hotkeys catalog as readable text, optionally filtered."""
+    return _format_sections(HOTKEYS, query)
+
+
+def format_performance(query=""):
+    """Return the performance catalog as readable text, optionally filtered."""
+    return _format_sections(PERFORMANCE, query)
 
 
 def wiki_topics():

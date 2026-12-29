@@ -153,11 +153,11 @@ class Panel:
         self.assistant_result = None
         self.assistant_question = ""
         self.assistant_message = ""
-        for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Разработка", "Команды", "Службы", "Снимки", "Диски", "Wiki", "Мультимедиа", "Экспериментальные", "Помощник"):
+        for name in ("Обзор", "Ресурсы", "Производительность", "Диагностика", "Программы", "Пакеты", "Разработка", "Команды", "Горячие клавиши", "Службы", "Снимки", "Диски", "Wiki", "Мультимедиа", "Экспериментальные", "Помощник"):
             b = button(name, lambda n=name: self.go(n))
             side.append(b)
-            icons = ["computer-symbolic", "utilities-system-monitor-symbolic", "emblem-system-symbolic",
-                     "view-grid-symbolic", "package-x-generic-symbolic", "applications-development-symbolic", "utilities-terminal-symbolic", "system-run-symbolic", "document-revert-symbolic",
+            icons = ["computer-symbolic", "utilities-system-monitor-symbolic", "speedometer-symbolic", "emblem-system-symbolic",
+                     "view-grid-symbolic", "package-x-generic-symbolic", "applications-development-symbolic", "utilities-terminal-symbolic", "input-keyboard-symbolic", "system-run-symbolic", "document-revert-symbolic",
                      "drive-harddisk-symbolic", "emblem-documents-symbolic", "applications-multimedia-symbolic", "applications-science-symbolic", "help-browser-symbolic"]
             content = box()
             content.append(Gtk.Image(icon_name=icons[len(self.buttons)]))
@@ -947,6 +947,36 @@ class Panel:
         self.filter_updates()
         self.body.append(self.update_output)
 
+    def hotkeys_page(self):
+        header = box()
+        header.add_css_class("section")
+        header.append(label("Горячие клавиши", "green", True))
+        header.append(label("Сочетания mpv §10.4 и приложений по умолчанию.", "muted"))
+        self.body.append(header)
+        text = catalog.format_hotkeys(self.search.get_text().strip())
+        if not text:
+            self.body.append(label("Совпадений нет", "muted"))
+            return
+        output = label(text, "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
+    def performance_page(self):
+        header = box()
+        header.add_css_class("section")
+        header.append(label("Производительность", "green", True))
+        header.append(label("Профили питания и планировщики §6.", "muted"))
+        self.body.append(header)
+        text = catalog.format_performance(self.search.get_text().strip())
+        if not text:
+            self.body.append(label("Совпадений нет", "muted"))
+            return
+        output = label(text, "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
     def development_page(self):
         header = box()
         header.add_css_class("section")
@@ -1162,6 +1192,12 @@ class Panel:
             return
         if page == "Диски":
             self.disks_page()
+            return
+        if page == "Горячие клавиши":
+            self.hotkeys_page()
+            return
+        if page == "Производительность":
+            self.performance_page()
             return
         if page == "Помощник":
             self.assistant_page()
