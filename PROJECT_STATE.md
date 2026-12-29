@@ -1,5 +1,7 @@
 # Состояние RuryOS · 30 декабря 2026
 
+Сессия 64 · [Dry-run исполнитель разметки установщика](development/sessions/20261230-0102-EKT-64-install-execute.md). `installer/preflight/install_execute.py` формирует команды разметки §4.4 (dry-run, пометка деструктивных шагов). 423 теста OK. M03-T04/T05 остаются IN_PROGRESS.
+
 Сессия 63 · [python smoke и GUI-запуск Fron Hub](development/sessions/20261230-0053-EKT-63-python-gui.md). python smoke 7/8 (только torch/CUDA); новый Fron Hub запускается в COSMIC Wayland без падений. Свидетельства M09-T02, M12-T07.
 
 Сессия 62 · [Исправление Kotlin и smoke профилей](development/sessions/20261230-0043-EKT-62-java-kotlin-smoke.md). Исправлен java.py (`kotlinc -version`); smoke java/dotnet/databases/network падают только на внешние пакеты. 410 тестов OK. Свидетельство M09-T07.

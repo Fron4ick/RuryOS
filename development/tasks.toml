@@ -107,8 +107,8 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = ["M03-T03"]
-files = ["installer/preflight/install_plan.py", "installer/preflight/INSTALL-PLAN.md", "tests/test_install_plan.py"]
-evidence = ["development/test-reports/2026-12-08-storage-layout.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261212-2236-EKT-34-virtualbox.md"]
+files = ["installer/preflight/install_plan.py", "installer/preflight/INSTALL-PLAN.md", "installer/preflight/install_execute.py", "tests/test_install_plan.py", "tests/test_install_execute.py"]
+evidence = ["development/test-reports/2026-12-08-storage-layout.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261212-2236-EKT-34-virtualbox.md", "development/sessions/20261230-0102-EKT-64-install-execute.md"]
 
 [tasks.M03-T05]
 title = "Автономность"
@@ -117,8 +117,8 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = ["M03-T02"]
-files = ["installer/preflight/install_journal.py", "installer/preflight/INSTALL-JOURNAL.md", "tests/test_install_journal.py", "installer/preflight/install_plan.py", "tests/test_install_plan.py", "installer/preflight/offline_kit.py", "tests/test_offline_kit.py", "installer/workstation/workstation.py", "tests/test_workstation.py"]
-evidence = ["development/test-reports/2026-12-08-install-journal.md", "development/sessions/20261208-1628-EKT-15-preview-journal.md", "development/sessions/20261208-1633-EKT-16-package-signatures.md", "development/sessions/20261208-1636-EKT-17-offline-kit.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261213-2122-EKT-35-workstation.md"]
+files = ["installer/preflight/install_journal.py", "installer/preflight/INSTALL-JOURNAL.md", "tests/test_install_journal.py", "installer/preflight/install_plan.py", "installer/preflight/install_execute.py", "tests/test_install_plan.py", "tests/test_install_execute.py", "installer/preflight/offline_kit.py", "tests/test_offline_kit.py", "installer/workstation/workstation.py", "tests/test_workstation.py"]
+evidence = ["development/test-reports/2026-12-08-install-journal.md", "development/sessions/20261208-1628-EKT-15-preview-journal.md", "development/sessions/20261208-1633-EKT-16-package-signatures.md", "development/sessions/20261208-1636-EKT-17-offline-kit.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261213-2122-EKT-35-workstation.md", "development/sessions/20261230-0102-EKT-64-install-execute.md"]
 
 [tasks.M04-T01]
 title = "Графическая подсистема"

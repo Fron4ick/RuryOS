@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-30 · сессия 64 · dry-run исполнитель разметки установщика
+
+Сессия 64 · [Дневник](development/sessions/20261230-0102-EKT-64-install-execute.md). Новый `installer/preflight/install_execute.py`: по плану §4.4 генерирует упорядоченные команды разметки (sgdisk, cryptsetup LUKS2, mkfs, подтомы Btrfs, монтаж под /mnt) в режиме dry-run, помечая деструктивные шаги для подтверждения. 13 тестов; полный набор 423 теста, 2 пропущено. Продвигает M03-T04/T05.
+
 ## 2026-12-30 · сессия 63 · python smoke и GUI-запуск Fron Hub
 
 Сессия 63 · [Дневник](development/sessions/20261230-0053-EKT-63-python-gui.md). python smoke прошёл 7/8 (только ml/torch падает из-за CUDA-сборки без GPU); новый Fron Hub (help/welcome/shortcut) запущен в COSMIC-сеансе Wayland без падений и GTK-ошибок. Ревизия остальных профилей — других ошибок команд нет. Свидетельства для M09-T02 и M12-T07.
