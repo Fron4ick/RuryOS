@@ -1,5 +1,7 @@
 # Передача контекста · 2026-12-30
 
+Сессия 62 · [Исправление Kotlin и smoke профилей](development/sessions/20261230-0043-EKT-62-java-kotlin-smoke.md). java.py: `kotlinc -version`; smoke java/dotnet/databases/network — только внешние пакеты. Далее: python smoke при сети, внешние пакеты (Android SDK, csharp-ls, mongodb, bruno), визуальная проверка приветствия/справки в COSMIC.
+
 Сессия 61 · [VM-проверка: LUKS/greeter и smoke Rust/JavaScript](development/sessions/20261230-0037-EKT-61-vm-verify.md). VM поднята холодным запуском (не saved-состояние): LUKS разблокирован инъекцией клавиатуры, cosmic-greeter active. В VM 410 тестов OK; rust и javascript smoke 9/9 после исправления rust.py (RUSTUP_HOME → реальный `~/.rustup`, `#[test]` в крейте) и `rustup default stable`; python smoke требует PyPI/uv. Далее: визуально проверить приветствие/справку в COSMIC, прогнать python smoke при сети, проверить горячую клавишу через cosmic-config.
 
 Сессия 60 · [Глобальная горячая клавиша и ADR по Applet](development/sessions/20261230-0011-EKT-60-shortcut.md). R16-008: hub/shortcut.py (доступность cosmic-config + RON Spawn), статус в «Справке»; ADR-0013 — портал GlobalShortcuts в COSMIC отсутствует, регистрация вручную, R16-010 (Applet) отложен до libcosmic. 410 тестов, 2 пропущено, ошибок нет. Далее в VM: проверить shortcut.availability, применить RON-запись и убедиться, что Super+F открывает Fron Hub, а также проверить приветствие и справку из сессии 59.

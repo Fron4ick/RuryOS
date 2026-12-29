@@ -351,7 +351,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/java.py", "installer/devtools/java.toml", "installer/devtools/java.md", "tests/test_java_env.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261230-0043-EKT-62-java-kotlin-smoke.md"]
 
 [tasks.M09-T08]
 title = "Дополнительные языки"

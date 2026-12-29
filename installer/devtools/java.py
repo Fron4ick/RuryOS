@@ -42,7 +42,7 @@ def versions(project, run):
     run("javac", "--version")
     run("gradle", "--version")
     run("mvn", "--version")
-    run("kotlin", "--version")
+    run("kotlinc", "-version")
     run("adb", "--version")
     run("fastboot", "--version")
     run("sdkmanager", "--version")
