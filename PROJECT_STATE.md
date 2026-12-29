@@ -1,5 +1,7 @@
 # Состояние RuryOS · 30 декабря 2026
 
+Сессия 61 · [VM-проверка: LUKS/greeter и smoke Rust/JavaScript](development/sessions/20261230-0037-EKT-61-vm-verify.md). Холодный запуск подтвердил LUKS-вход и cosmic-greeter; в VM 410 тестов OK, пакет fron-hub собирается с новыми модулями. Исправлен rust.py (RUSTUP_HOME + тест в крейте); rust и javascript smoke — 9/9. python smoke требует сети. Свидетельства M09-T03, M09-T06.
+
 Сессия 60 · [Глобальная горячая клавиша и ADR по Applet](development/sessions/20261230-0011-EKT-60-shortcut.md). Реализован R16-008 (hub/shortcut.py: доступность cosmic-config + RON-запись Spawn), ADR-0013 фиксирует отсутствие портала GlobalShortcuts в COSMIC и откладывает R16-010 (Applet) до libcosmic. 410 тестов, 2 пропущено, ошибок нет. M12-T07 остаётся IN_PROGRESS до VM-проверки.
 
 Сессия 59 · [Справка и приветственное окно Fron Hub](development/sessions/20261229-2348-EKT-59-help-welcome.md). Реализованы контекстная справка (hub/help.py) и приветственное окно первого входа (hub/welcome.py) для §16; PKGBUILD и интеграция дополнены, добавлены tests/test_hub_help_welcome.py. 404 теста, 2 пропущено, ошибок нет. M12-T07 остаётся IN_PROGRESS: горячая клавиша (R16-008) и COSMIC Applet (R16-010), а также визуальная проверка в VM.

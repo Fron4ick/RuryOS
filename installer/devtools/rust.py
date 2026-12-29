@@ -14,6 +14,7 @@ import tomllib
 
 PROFILE = Path(__file__).with_name("rust.toml")
 SYSTEM_PATH = "/usr/bin:/bin"
+RUSTUP_HOME_REAL = str(Path.home() / ".rustup")
 TOOLCHAIN_IDS = {f"R12-3-{n:03}" for n in range(3, 7)}
 SYSTEM_IDS = {f"R12-3-{n:03}" for n in (2, 7, 8, 9, 10, 11, 12, 13)}
 PACKAGE_NAME = r"[a-z0-9][a-z0-9.+@_-]*"
@@ -68,7 +69,7 @@ def invoke(directory, *cmd, **env):
         env={"PATH": SYSTEM_PATH, "LC_ALL": "C.UTF-8", "HOME": str(directory),
              "TMPDIR": str(directory), "GIT_CONFIG_NOSYSTEM": "1",
              "GIT_TERMINAL_PROMPT": "0", "GIT_CEILING_DIRECTORIES": str(directory.parent),
-             "CARGO_HOME": str(directory / "cargo"), "RUSTUP_HOME": str(directory / "rustup"),
+             "CARGO_HOME": str(directory / "cargo"), "RUSTUP_HOME": RUSTUP_HOME_REAL,
              "DEBUGINFOD_URLS": "", **env},
     ).stdout.strip()
 
@@ -82,7 +83,18 @@ def project(project, run):
     (project / "src").mkdir()
     (project / "src" / "lib.rs").write_text(
         "pub fn clamp(value: i32, lower: i32, upper: i32) -> i32 {\n"
-        "    value.max(lower).min(upper)\n}\n")
+        "    value.max(lower).min(upper)\n}\n"
+        "\n"
+        "#[cfg(test)]\n"
+        "mod tests {\n"
+        "    use super::clamp;\n"
+        "    #[test]\n"
+        "    fn clamps_to_bounds() {\n"
+        "        assert_eq!(clamp(5, 0, 10), 5);\n"
+        "        assert_eq!(clamp(-1, 0, 10), 0);\n"
+        "        assert_eq!(clamp(11, 0, 10), 10);\n"
+        "    }\n"
+        "}\n")
     (project / "Cargo.toml").write_text(
         "[package]\nname = \"sample\"\nversion = \"0.1.0\"\nedition = \"2021\"\n")
     run("cargo", "build")

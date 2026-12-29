@@ -311,6 +311,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/rust.py", "installer/devtools/rust.toml", "installer/devtools/rust.md", "templates/rust/smoke.py", "tests/test_rust_env.py", "tests/test_rust_templates.py"]
+evidence = ["development/sessions/20261230-0037-EKT-61-vm-verify.md"]
 
 [tasks.M09-T04]
 title = "C и C++"
@@ -340,6 +341,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/javascript.py", "installer/devtools/javascript.toml", "installer/devtools/javascript.md", "templates/javascript/smoke.py", "tests/test_javascript_env.py", "tests/test_javascript_templates.py"]
+evidence = ["development/sessions/20261230-0037-EKT-61-vm-verify.md"]
 
 [tasks.M09-T07]
 title = "Java, Kotlin и Android"
@@ -507,7 +509,7 @@ weight = 5
 dimension = "implementation"
 depends = []
 files = ["hub/PKGBUILD", "hub/README.md", "hub/io.ruryos.Fron.metainfo.xml", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/integration.py", "hub/fron.py", "hub/help.py", "hub/welcome.py", "hub/shortcut.py", "development/decisions/0013-shortcut-applet.md", "tests/test_hub_integration.py", "tests/test_hub_help_welcome.py", "tests/test_hub_shortcut.py"]
-evidence = ["development/sessions/20261226-2257-EKT-51-fron-integration.md", "development/sessions/20261228-1309-EKT-54-assistant-ui.md", "development/sessions/20261229-0056-EKT-58-vm-cosmic.md", "development/sessions/20261229-2348-EKT-59-help-welcome.md", "development/sessions/20261230-0011-EKT-60-shortcut.md"]
+evidence = ["development/sessions/20261226-2257-EKT-51-fron-integration.md", "development/sessions/20261228-1309-EKT-54-assistant-ui.md", "development/sessions/20261229-0056-EKT-58-vm-cosmic.md", "development/sessions/20261229-2348-EKT-59-help-welcome.md", "development/sessions/20261230-0011-EKT-60-shortcut.md", "development/sessions/20261230-0037-EKT-61-vm-verify.md"]
 
 [tasks.M07-T06]
 title = "Резервные и перспективные инструменты"

@@ -36,9 +36,13 @@ rustup. Команда `check` сверяет системные пакеты с
 | mold | mold: вывод версии |
 
 Группа toolchain дополнительно проверяет, что в списке установленных каналов
-rustup нет nightly (R12-3-014). Для дочерних процессов задаётся временный HOME,
-CARGO_HOME и RUSTUP_HOME. Результаты выводятся в JSON без личных путей; код 0
-означает успех, 1 — неполный набор или сбой, 2 — ошибку запуска.
+rustup нет nightly (R12-3-014). Для дочерних процессов задаётся временный HOME и
+CARGO_HOME, а RUSTUP_HOME указывает на реальный `~/.rustup`, чтобы shim-команды
+rustc/cargo находили установленный toolchain. Перед smoke выполните
+`rustup default stable` (или `rustup toolchain install stable --component cargo,
+rustfmt, clippy`) — иначе версии rustc/cargo не разрешатся. Результаты выводятся
+в JSON без личных путей; код 0 означает успех, 1 — неполный набор или сбой,
+2 — ошибку запуска.
 
 Шаблоны проектов описаны в [templates/rust/README.md](../../templates/rust/README.md).
 Аудит уязвимостей cargo-audit требует доступа к базе RustSec при первом запуске;

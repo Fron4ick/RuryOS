@@ -79,7 +79,7 @@ class RustProfileTests(unittest.TestCase):
         args = run.call_args.kwargs
         self.assertEqual(args["env"]["HOME"], str(self.root))
         self.assertEqual(args["env"]["CARGO_HOME"], str(self.root / "cargo"))
-        self.assertEqual(args["env"]["RUSTUP_HOME"], str(self.root / "rustup"))
+        self.assertEqual(args["env"]["RUSTUP_HOME"], tools.RUSTUP_HOME_REAL)
         self.assertEqual(args["cwd"], self.root)
 
     def test_independent_checks_and_sanitized_error(self):

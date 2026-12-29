@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-30 · сессия 61 · VM-проверка: LUKS/greeter и smoke Rust/JavaScript
+
+Сессия 61 · [Дневник](development/sessions/20261230-0037-EKT-61-vm-verify.md). Холодный запуск VM подтвердил LUKS-вход и автозапуск cosmic-greeter (пункт сессии 58); в VM 410 тестов OK, makepkg собрал fron-hub с help/welcome/shortcut. Исправлен rust.py (реальный RUSTUP_HOME и `#[test]` в образцовом крейте) — после `rustup default stable` rust smoke 9/9; javascript smoke 9/9. Свидетельства для M09-T03 и M09-T06. python smoke требует PyPI/uv — задокументировано.
+
 ## 2026-12-30 · сессия 60 · глобальная горячая клавиша и ADR по Applet
 
 Сессия 60 · [Дневник](development/sessions/20261230-0011-EKT-60-shortcut.md). Реализован R16-008: hub/shortcut.py проверяет доступность COSMIC global shortcut (cosmic-config) и формирует RON-запись Spawn(...); кнопка «Справка» показывает статус. ADR-0013 фиксирует, что портал GlobalShortcuts в COSMIC отсутствует (регистрация вручную), а R16-010 (Applet) отложен до libcosmic-компонента. README, PKGBUILD и integration.py дополнены; tests/test_hub_shortcut.py (6). 410 тестов, 2 пропущено, ошибок нет. M12-T07 остаётся IN_PROGRESS.
