@@ -440,7 +440,7 @@ weight = 5
 dimension = "implementation"
 depends = []
 files = ["hub/fron-upgrade", "hub/history.py", "hub/io.ruryos.fron.upgrade.policy", "tests/test_hub_upgrade.py", "development/decisions/0010-upgrade.md", "tests/test_hub_updates.py", "hub/monitor.py", "tests/test_hub_monitor.py", "hub/fron.py", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/README.md", "hub/catalog.py", "tests/test_hub_catalog.py"]
-evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1745-EKT-46-review.md", "development/sessions/20261220-1723-EKT-45-snapshots.md", "development/sessions/20261220-1636-EKT-44-services.md", "development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261220-1558-EKT-40-hub.md"]
+evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1745-EKT-46-review.md", "development/sessions/20261220-1723-EKT-45-snapshots.md", "development/sessions/20261220-1636-EKT-44-services.md", "development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261220-1558-EKT-40-hub.md", "development/sessions/20261230-0156-EKT-75-hub-vm-verify.md"]
 
 [tasks.M12-T05]
 title = "Управление системой"
