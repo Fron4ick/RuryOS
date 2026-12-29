@@ -25,6 +25,7 @@ import monitor
 import history
 import catalog
 import help as help_text
+import nav
 import shortcut
 import welcome
 from assistant import view as assistant_view
@@ -148,6 +149,8 @@ class Panel:
         self.timer = None
         self.last_sample = 0
         self.welcome_shown = False
+        self.history = nav.History()
+        self.favorites = nav.Favorites(Path.home() / ".config" / "ruryos" / "favorites.txt")
         self.assistant = None
         self.assistant_busy = False
         self.assistant_result = None
@@ -182,6 +185,7 @@ class Panel:
         self.search.set_size_request(290, -1)
         self.search.connect("search-changed", lambda _: self.render())
         bar.append(self.search)
+        bar.append(button("Назад", self.go_back))
         bar.append(button("Справка", self.show_help))
         page.append(bar)
         scroll = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
@@ -218,11 +222,21 @@ class Panel:
             self.show_welcome()
 
     def go(self, name):
+        self.history.visit(name)
         self.current = name
         self.search.set_text("")
         self.render()
         if name == "Диагностика" and not self.report and not self.busy:
             self.check(False)
+
+    def go_back(self):
+        previous = self.history.back()
+        if previous is None:
+            self.stamp.set_text("Нет предыдущего раздела")
+            return
+        self.current = previous
+        self.search.set_text("")
+        self.render()
 
     def close(self, *_):
         if self.timer:

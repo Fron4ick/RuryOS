@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-30 · сессия 76 · история разделов и избранное Fron Hub
+
+Сессия 76 · [Дневник](development/sessions/20261230-0208-EKT-76-nav-favorites.md). `hub/nav.py` (History с кнопкой «Назад» и Favorites), PKGBUILD/integration дополнены. 7 новых тестов; 470 тестов OK. Продвигает M12-T03 (§14.3).
+
 ## 2026-12-30 · сессия 75 · VM-верификация разделов Fron Hub
 
 Сессия 75 · [Дневник](development/sessions/20261230-0156-EKT-75-hub-vm-verify.md). Пакет `fron-hub 0.1.0-1` пересобран в VM со всеми разделами §14.4 (70177 байт); в архиве catalog.py и installer/reserve + installer/wiki; 463 теста OK в CachyOS. Подтверждает сессии 70–74.
