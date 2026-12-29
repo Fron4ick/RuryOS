@@ -56,5 +56,28 @@ class WikiCatalogTests(unittest.TestCase):
         self.assertEqual(catalog.format_wiki("неттакойтемы"), "")
 
 
+class MultimediaCatalogTests(unittest.TestCase):
+    def test_format_multimedia_lists_profiles(self):
+        text = catalog.format_multimedia()
+        self.assertIn("Профили изображения", text)
+        self.assertIn("Native", text)
+        self.assertIn("Anime", text)
+        self.assertIn("HDR", text)
+
+    def test_format_multimedia_lists_scripts_and_codecs(self):
+        text = catalog.format_multimedia()
+        self.assertIn("uosc", text)
+        self.assertIn("thumbfast", text)
+        self.assertIn("ffmpeg", text)
+
+    def test_format_multimedia_filter(self):
+        text = catalog.format_multimedia("anime")
+        self.assertIn("Anime", text)
+        self.assertNotIn("Native", text)
+
+    def test_format_multimedia_empty_when_no_match(self):
+        self.assertEqual(catalog.format_multimedia("неттакого"), "")
+
+
 if __name__ == "__main__":
     unittest.main()
