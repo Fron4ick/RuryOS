@@ -153,12 +153,12 @@ class Panel:
         self.assistant_result = None
         self.assistant_question = ""
         self.assistant_message = ""
-        for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Команды", "Службы", "Снимки", "Wiki", "Мультимедиа", "Экспериментальные", "Помощник"):
+        for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Разработка", "Команды", "Службы", "Снимки", "Диски", "Wiki", "Мультимедиа", "Экспериментальные", "Помощник"):
             b = button(name, lambda n=name: self.go(n))
             side.append(b)
             icons = ["computer-symbolic", "utilities-system-monitor-symbolic", "emblem-system-symbolic",
-                     "view-grid-symbolic", "package-x-generic-symbolic", "utilities-terminal-symbolic", "system-run-symbolic", "document-revert-symbolic",
-                     "emblem-documents-symbolic", "applications-multimedia-symbolic", "applications-science-symbolic", "help-browser-symbolic"]
+                     "view-grid-symbolic", "package-x-generic-symbolic", "applications-development-symbolic", "utilities-terminal-symbolic", "system-run-symbolic", "document-revert-symbolic",
+                     "drive-harddisk-symbolic", "emblem-documents-symbolic", "applications-multimedia-symbolic", "applications-science-symbolic", "help-browser-symbolic"]
             content = box()
             content.append(Gtk.Image(icon_name=icons[len(self.buttons)]))
             content.append(label(name, "", True))
@@ -947,6 +947,36 @@ class Panel:
         self.filter_updates()
         self.body.append(self.update_output)
 
+    def development_page(self):
+        header = box()
+        header.add_css_class("section")
+        header.append(label("Разработка", "green", True))
+        header.append(label("Языки, базы данных, контейнеры и сетевые инструменты §12.", "muted"))
+        self.body.append(header)
+        text = catalog.format_development(self.search.get_text().strip())
+        if not text:
+            self.body.append(label("Совпадений нет", "muted"))
+            return
+        output = label(text, "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
+    def disks_page(self):
+        header = box()
+        header.add_css_class("section")
+        header.append(label("Диски", "green", True))
+        header.append(label("Файловые системы, тома и внешние устройства §7.", "muted"))
+        self.body.append(header)
+        text = catalog.format_disks(self.search.get_text().strip())
+        if not text:
+            self.body.append(label("Совпадений нет", "muted"))
+            return
+        output = label(text, "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
     def multimedia_page(self):
         header = box()
         header.add_css_class("section")
@@ -1126,6 +1156,12 @@ class Panel:
             return
         if page == "Мультимедиа":
             self.multimedia_page()
+            return
+        if page == "Разработка":
+            self.development_page()
+            return
+        if page == "Диски":
+            self.disks_page()
             return
         if page == "Помощник":
             self.assistant_page()

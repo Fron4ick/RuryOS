@@ -61,12 +61,67 @@ MULTIMEDIA = [
     ]),
 ]
 
+DEVELOPMENT = [
+    ("Языки и среды", [
+        ("Python", "uv, ruff, pyright, pytest, jupyter"),
+        ("Rust", "rustup, cargo, rust-analyzer, clippy"),
+        ("JavaScript/TypeScript", "pnpm, vite, playwright, biome"),
+        ("C и C++", "шаблоны проектов"),
+        ("C#/.NET", "dotnet SDK, ASP.NET Core"),
+        ("Java/Kotlin", "OpenJDK, Gradle, Maven, Kotlin"),
+    ]),
+    ("Базы данных", [
+        ("PostgreSQL", "psql"),
+        ("MariaDB", "mariadb"),
+        ("SQLite", "sqlite3"),
+        ("Valkey/Redis", "valkey-server"),
+        ("DuckDB", "duckdb"),
+    ]),
+    ("Контейнеры", [
+        ("Podman", "rootless-контейнеры"),
+        ("Docker", "совместимый CLI"),
+    ]),
+    ("Сетевые инструменты", [
+        ("Wireshark", "анализ трафика"),
+        ("nmap", "сканирование сети"),
+        ("iperf3", "тест пропускной способности"),
+        ("Bruno", "API-клиент (внешний)"),
+    ]),
+]
 
-def format_multimedia(query=""):
-    """Return the multimedia catalog as readable text, optionally filtered."""
+DISKS = [
+    ("Файловые системы", [
+        ("exFAT", "exfatprogs"),
+        ("NTFS", "ntfs-3g"),
+        ("FAT", "dosfstools, mtools"),
+        ("ext4", "e2fsprogs"),
+        ("Btrfs", "btrfs-progs, Snapper"),
+        ("XFS", "xfsprogs"),
+        ("F2FS", "f2fs-tools"),
+        ("UDF", "udftools"),
+    ]),
+    ("Шифрование и тома", [
+        ("LUKS2", "cryptsetup"),
+        ("LVM", "lvm2"),
+        ("RAID", "mdadm"),
+    ]),
+    ("Внешние устройства", [
+        ("MTP", "gvfs-mtp"),
+        ("iOS", "libimobiledevice, ifuse"),
+        ("SMB", "gvfs-smb"),
+        ("NFS", "nfs-utils"),
+    ]),
+    ("Инструменты", [
+        ("GParted", "разметка дисков"),
+        ("udisks2", "монтирование и безопасное извлечение"),
+    ]),
+]
+
+
+def _format_sections(sections, query=""):
     needle = (query or "").casefold()
     lines = []
-    for category, items in MULTIMEDIA:
+    for category, items in sections:
         matched = [item for item in items
                    if not needle or needle in (item[0] + " " + item[1]).casefold()]
         if not matched:
@@ -75,6 +130,21 @@ def format_multimedia(query=""):
         for name, purpose in matched:
             lines.append("  " + name + " — " + purpose)
     return "\n".join(lines)
+
+
+def format_multimedia(query=""):
+    """Return the multimedia catalog as readable text, optionally filtered."""
+    return _format_sections(MULTIMEDIA, query)
+
+
+def format_development(query=""):
+    """Return the development catalog as readable text, optionally filtered."""
+    return _format_sections(DEVELOPMENT, query)
+
+
+def format_disks(query=""):
+    """Return the disks catalog as readable text, optionally filtered."""
+    return _format_sections(DISKS, query)
 
 
 def wiki_topics():

@@ -1,5 +1,7 @@
 # Состояние RuryOS · 30 декабря 2026
 
+Сессия 73 · [Разделы «Разработка» и «Диски» Fron Hub](development/sessions/20261230-0145-EKT-73-dev-disks.md). 459 тестов OK. M12-T04 остаётся IN_PROGRESS (Горячие клавиши и Производительность ещё не реализованы; Мой ноутбук — GA63H).
+
 Сессия 72 · [Раздел «Мультимедиа» Fron Hub](development/sessions/20261230-0141-EKT-72-multimedia.md). `catalog.format_multimedia`. 455 тестов OK. M12-T04 остаётся IN_PROGRESS (4 раздела §14.4 ещё не реализованы).
 
 Сессия 71 · [Раздел «Wiki» Fron Hub](development/sessions/20261230-0136-EKT-71-wiki.md). `catalog.wiki_topics/format_wiki`. 451 тест OK. M12-T04 остаётся IN_PROGRESS (5 разделов §14.4 ещё не реализованы).

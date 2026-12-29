@@ -79,5 +79,31 @@ class MultimediaCatalogTests(unittest.TestCase):
         self.assertEqual(catalog.format_multimedia("неттакого"), "")
 
 
+class DevelopmentCatalogTests(unittest.TestCase):
+    def test_format_development_lists_languages(self):
+        text = catalog.format_development()
+        self.assertIn("Python", text)
+        self.assertIn("Rust", text)
+        self.assertIn("Базы данных", text)
+
+    def test_format_development_filter(self):
+        text = catalog.format_development("podman")
+        self.assertIn("Podman", text)
+        self.assertNotIn("Python", text)
+
+
+class DisksCatalogTests(unittest.TestCase):
+    def test_format_disks_lists_filesystems(self):
+        text = catalog.format_disks()
+        self.assertIn("Btrfs", text)
+        self.assertIn("NTFS", text)
+        self.assertIn("Шифрование и тома", text)
+
+    def test_format_disks_filter(self):
+        text = catalog.format_disks("ios")
+        self.assertIn("iOS", text)
+        self.assertNotIn("Btrfs", text)
+
+
 if __name__ == "__main__":
     unittest.main()
