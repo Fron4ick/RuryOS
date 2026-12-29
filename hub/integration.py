@@ -58,7 +58,7 @@ def check_package_files():
     """Ensure every shipped hub file is installed by PKGBUILD (R22-1-011)."""
     text = (HERE / "PKGBUILD").read_text(encoding="utf-8")
     errors = []
-    for name in ("fron.py", "monitor.py", "history.py", "help.py", "welcome.py", "shortcut.py", "fron-snapshots", "fron-upgrade",
+    for name in ("fron.py", "monitor.py", "history.py", "help.py", "welcome.py", "shortcut.py", "catalog.py", "fron-snapshots", "fron-upgrade",
                  "io.ruryos.Fron.desktop", "io.ruryos.Fron.svg",
                  "io.ruryos.Fron.metainfo.xml", "io.ruryos.fron.snapshots.policy",
                  "io.ruryos.fron.upgrade.policy"):
@@ -68,6 +68,7 @@ def check_package_files():
         if module not in text:
             errors.append(f"PKGBUILD does not install assistant/{module}.py")
     for asset in ("installer/__init__.py", "installer/recovery/update_check.py",
+                  "installer/reserve/reserve.py", "installer/reserve/reserve.toml",
                   "installer/workstation/workstation.toml",
                   "installer/terminal/terminal.toml",
                   "installer/devtools/devtools.toml"):

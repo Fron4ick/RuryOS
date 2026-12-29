@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import monitor
 import history
+import catalog
 import help as help_text
 import shortcut
 import welcome
@@ -152,12 +153,12 @@ class Panel:
         self.assistant_result = None
         self.assistant_question = ""
         self.assistant_message = ""
-        for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Команды", "Службы", "Снимки", "Помощник"):
+        for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Команды", "Службы", "Снимки", "Экспериментальные", "Помощник"):
             b = button(name, lambda n=name: self.go(n))
             side.append(b)
             icons = ["computer-symbolic", "utilities-system-monitor-symbolic", "emblem-system-symbolic",
                      "view-grid-symbolic", "package-x-generic-symbolic", "utilities-terminal-symbolic", "system-run-symbolic", "document-revert-symbolic",
-                     "help-browser-symbolic"]
+                     "applications-science-symbolic", "help-browser-symbolic"]
             content = box()
             content.append(Gtk.Image(icon_name=icons[len(self.buttons)]))
             content.append(label(name, "", True))
@@ -946,6 +947,21 @@ class Panel:
         self.filter_updates()
         self.body.append(self.update_output)
 
+    def experimental_page(self):
+        header = box()
+        header.add_css_class("section")
+        header.append(label("Экспериментальные технологии", "green", True))
+        header.append(label("Каталог §17: описание, установка, удаление и ограничения.", "muted"))
+        self.body.append(header)
+        text = catalog.format_reserve(self.search.get_text().strip())
+        if not text:
+            self.body.append(label("Совпадений нет", "muted"))
+            return
+        output = label(text, "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
     def assistant_page(self):
         if self.assistant is None:
             try:
@@ -1072,6 +1088,9 @@ class Panel:
         self.heading.set_text(page)
         for key, b in self.buttons.items():
             (b.add_css_class if key == page else b.remove_css_class)("active")
+        if page == "Экспериментальные":
+            self.experimental_page()
+            return
         if page == "Помощник":
             self.assistant_page()
             return

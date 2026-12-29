@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-30 · сессия 70 · раздел «Экспериментальные технологии» Fron Hub
+
+Сессия 70 · [Дневник](development/sessions/20261230-0132-EKT-70-experimental-catalog.md). Новый раздел Hub §14.4 на основе `hub/catalog.py` (23 карточки §17, поиск); PKGBUILD/integration дополнены (catalog.py + installer/reserve). 6 новых тестов; 447 тестов OK. Продвигает M12-T04.
+
 ## 2026-12-30 · сессия 69 · VM-верификация установщика
 
 Сессия 69 · [Дневник](development/sessions/20261230-0124-EKT-69-installer-vm-verify.md). В RuryOS-Workstation53 пройден полный набор 441 тест OK и тесты установщика 60 OK — кросс-платформенно с Windows. Подтверждает install_execute (dry-run/execution/journal/dual/fstab).
