@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-30 · сессия 63 · python smoke и GUI-запуск Fron Hub
+
+Сессия 63 · [Дневник](development/sessions/20261230-0053-EKT-63-python-gui.md). python smoke прошёл 7/8 (только ml/torch падает из-за CUDA-сборки без GPU); новый Fron Hub (help/welcome/shortcut) запущен в COSMIC-сеансе Wayland без падений и GTK-ошибок. Ревизия остальных профилей — других ошибок команд нет. Свидетельства для M09-T02 и M12-T07.
+
 ## 2026-12-30 · сессия 62 · исправление Kotlin и smoke оставшихся профилей
 
 Сессия 62 · [Дневник](development/sessions/20261230-0043-EKT-62-java-kotlin-smoke.md). Исправлен java.py (`kotlinc -version` вместо `kotlin --version`); smoke java/dotnet/databases/network теперь падают только на задокументированные внешние пакеты (sdkmanager, csharp-ls, mongod, bruno). 410 тестов, 2 пропущено, ошибок нет. Свидетельство для M09-T07.

@@ -1,5 +1,7 @@
 # Состояние RuryOS · 30 декабря 2026
 
+Сессия 63 · [python smoke и GUI-запуск Fron Hub](development/sessions/20261230-0053-EKT-63-python-gui.md). python smoke 7/8 (только torch/CUDA); новый Fron Hub запускается в COSMIC Wayland без падений. Свидетельства M09-T02, M12-T07.
+
 Сессия 62 · [Исправление Kotlin и smoke профилей](development/sessions/20261230-0043-EKT-62-java-kotlin-smoke.md). Исправлен java.py (`kotlinc -version`); smoke java/dotnet/databases/network падают только на внешние пакеты. 410 тестов OK. Свидетельство M09-T07.
 
 Сессия 61 · [VM-проверка: LUKS/greeter и smoke Rust/JavaScript](development/sessions/20261230-0037-EKT-61-vm-verify.md). Холодный запуск подтвердил LUKS-вход и cosmic-greeter; в VM 410 тестов OK, пакет fron-hub собирается с новыми модулями. Исправлен rust.py (RUSTUP_HOME + тест в крейте); rust и javascript smoke — 9/9. python smoke требует сети. Свидетельства M09-T03, M09-T06.

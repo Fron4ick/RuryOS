@@ -302,6 +302,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/python.py", "installer/devtools/python.toml", "installer/devtools/python.md", "templates/python/smoke.py", "tests/test_python_env.py", "tests/test_python_templates.py"]
+evidence = ["development/sessions/20261230-0053-EKT-63-python-gui.md"]
 
 [tasks.M09-T03]
 title = "Rust"
@@ -509,7 +510,7 @@ weight = 5
 dimension = "implementation"
 depends = []
 files = ["hub/PKGBUILD", "hub/README.md", "hub/io.ruryos.Fron.metainfo.xml", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/integration.py", "hub/fron.py", "hub/help.py", "hub/welcome.py", "hub/shortcut.py", "development/decisions/0013-shortcut-applet.md", "tests/test_hub_integration.py", "tests/test_hub_help_welcome.py", "tests/test_hub_shortcut.py"]
-evidence = ["development/sessions/20261226-2257-EKT-51-fron-integration.md", "development/sessions/20261228-1309-EKT-54-assistant-ui.md", "development/sessions/20261229-0056-EKT-58-vm-cosmic.md", "development/sessions/20261229-2348-EKT-59-help-welcome.md", "development/sessions/20261230-0011-EKT-60-shortcut.md", "development/sessions/20261230-0037-EKT-61-vm-verify.md"]
+evidence = ["development/sessions/20261226-2257-EKT-51-fron-integration.md", "development/sessions/20261228-1309-EKT-54-assistant-ui.md", "development/sessions/20261229-0056-EKT-58-vm-cosmic.md", "development/sessions/20261229-2348-EKT-59-help-welcome.md", "development/sessions/20261230-0011-EKT-60-shortcut.md", "development/sessions/20261230-0037-EKT-61-vm-verify.md", "development/sessions/20261230-0053-EKT-63-python-gui.md"]
 
 [tasks.M07-T06]
 title = "Резервные и перспективные инструменты"
