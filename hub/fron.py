@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import monitor
 import history
 import help as help_text
+import shortcut
 import welcome
 from assistant import view as assistant_view
 sys.path.append(str(ROOT))
@@ -1155,6 +1156,11 @@ class Panel:
         scroll = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
         scroll.set_child(content)
         page.append(scroll)
+        hotkey = shortcut.availability()
+        if hotkey["available"]:
+            page.append(label("Глобальная горячая клавиша: доступна (cosmic-config найден)", "muted"))
+        else:
+            page.append(label("Глобальная горячая клавиша: недоступна — " + "; ".join(hotkey["reasons"]), "muted"))
         page.append(button("Закрыть", window.close))
         window.set_child(page)
         window.present()

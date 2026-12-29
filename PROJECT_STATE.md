@@ -1,4 +1,6 @@
-# Состояние RuryOS · 29 декабря 2026
+# Состояние RuryOS · 30 декабря 2026
+
+Сессия 60 · [Глобальная горячая клавиша и ADR по Applet](development/sessions/20261230-0011-EKT-60-shortcut.md). Реализован R16-008 (hub/shortcut.py: доступность cosmic-config + RON-запись Spawn), ADR-0013 фиксирует отсутствие портала GlobalShortcuts в COSMIC и откладывает R16-010 (Applet) до libcosmic. 410 тестов, 2 пропущено, ошибок нет. M12-T07 остаётся IN_PROGRESS до VM-проверки.
 
 Сессия 59 · [Справка и приветственное окно Fron Hub](development/sessions/20261229-2348-EKT-59-help-welcome.md). Реализованы контекстная справка (hub/help.py) и приветственное окно первого входа (hub/welcome.py) для §16; PKGBUILD и интеграция дополнены, добавлены tests/test_hub_help_welcome.py. 404 теста, 2 пропущено, ошибок нет. M12-T07 остаётся IN_PROGRESS: горячая клавиша (R16-008) и COSMIC Applet (R16-010), а также визуальная проверка в VM.
 

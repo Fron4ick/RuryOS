@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-30 · сессия 60 · глобальная горячая клавиша и ADR по Applet
+
+Сессия 60 · [Дневник](development/sessions/20261230-0011-EKT-60-shortcut.md). Реализован R16-008: hub/shortcut.py проверяет доступность COSMIC global shortcut (cosmic-config) и формирует RON-запись Spawn(...); кнопка «Справка» показывает статус. ADR-0013 фиксирует, что портал GlobalShortcuts в COSMIC отсутствует (регистрация вручную), а R16-010 (Applet) отложен до libcosmic-компонента. README, PKGBUILD и integration.py дополнены; tests/test_hub_shortcut.py (6). 410 тестов, 2 пропущено, ошибок нет. M12-T07 остаётся IN_PROGRESS.
+
 ## 2026-12-29 · сессия 59 · справка и приветственное окно Fron Hub
 
 Сессия 59 · [Дневник](development/sessions/20261229-2348-EKT-59-help-welcome.md). Реализованы два пункта §16: контекстная справка (hub/help.py, кнопка «Справка» по каждому из девяти разделов) и приветственное окно первого входа (hub/welcome.py, маркер ~/.config/ruryos/fron-welcome-shown). Модули без GTK и покрыты tests/test_hub_help_welcome.py; hub/PKGBUILD и hub/integration.py дополнены. 404 теста, 2 пропущено, ошибок нет. M12-T07 остаётся IN_PROGRESS (R16-008 горячая клавиша и R16-010 Applet).

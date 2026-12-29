@@ -1,4 +1,6 @@
-# Передача контекста · 2026-12-29
+# Передача контекста · 2026-12-30
+
+Сессия 60 · [Глобальная горячая клавиша и ADR по Applet](development/sessions/20261230-0011-EKT-60-shortcut.md). R16-008: hub/shortcut.py (доступность cosmic-config + RON Spawn), статус в «Справке»; ADR-0013 — портал GlobalShortcuts в COSMIC отсутствует, регистрация вручную, R16-010 (Applet) отложен до libcosmic. 410 тестов, 2 пропущено, ошибок нет. Далее в VM: проверить shortcut.availability, применить RON-запись и убедиться, что Super+F открывает Fron Hub, а также проверить приветствие и справку из сессии 59.
 
 Сессия 59 · [Справка и приветственное окно](development/sessions/20261229-2348-EKT-59-help-welcome.md). Добавлены контекстная справка (hub/help.py, кнопка «Справка») и приветственное окно первого входа (hub/welcome.py, маркер ~/.config/ruryos/fron-welcome-shown); PKGBUILD и integration.py дополнены, тесты tests/test_hub_help_welcome.py. 404 теста, 2 пропущено, ошибок нет. Далее в VM: пересобрать пакет, проверить приветствие и справку в GTK-сеансе, затем R16-008 (горячая клавиша) и R16-010 (Applet).
 
