@@ -137,5 +137,63 @@ class ExecuteTests(unittest.TestCase):
         self.assertTrue(any("sgdisk" in argv[0] for argv in self.calls))
 
 
+class StagedTests(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        import install_plan
+        import install_journal
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.layout = install_plan.storage_layout(500 * 2**30)
+        self.steps = execute.sequence(self.layout, "/dev/sda")
+        self.calls = []
+        self.journal = install_journal.Journal.create(
+            Path(self.tmp.name) / "journal.json", execute.journal_stages())
+
+    def make_run(self):
+        def run(argv):
+            self.calls.append(argv)
+        return run
+
+    def test_stage_summary_covers_five_stages(self):
+        totals = execute.stage_summary(self.steps)
+        self.assertEqual(set(totals), {"partition", "encrypt", "filesystem", "subvolumes", "mount"})
+        self.assertEqual(totals["encrypt"], 2)
+        self.assertGreaterEqual(totals["partition"], 4)
+
+    def test_group_steps_are_contiguous_and_ordered(self):
+        groups = execute.group_steps(self.steps)
+        flattened = [step for _, group in groups for step in group]
+        self.assertEqual(flattened, self.steps)
+        for name, group in groups:
+            self.assertTrue(all(step["stage"] == name for step in group))
+
+    def test_journal_stages_have_dag(self):
+        stages = execute.journal_stages()
+        self.assertEqual(set(stages), {"partition", "encrypt", "filesystem", "subvolumes", "mount"})
+        self.assertIn("partition", stages["encrypt"]["depends"])
+        self.assertIn("subvolumes", stages["mount"]["depends"])
+
+    def test_run_staged_resumes_done_stage(self):
+        self.journal.set("partition", "DONE")
+        results = execute.run_staged(self.steps, self.journal, run=self.make_run(), confirm=lambda s: True)
+        skipped = [r for r in results if r["skipped_reason"] == "already done"]
+        self.assertTrue(skipped)
+        self.assertTrue(all(r["command"].startswith("sgdisk") for r in skipped))
+
+    def test_run_staged_fails_without_confirm(self):
+        results = execute.run_staged(self.steps, self.journal, run=self.make_run())
+        self.assertEqual(self.journal.data["stages"]["partition"]["status"], "FAILED")
+        self.assertFalse(any(r["ran"] for r in results))
+        self.assertEqual(self.journal.data["stages"]["mount"]["status"], "PENDING")
+
+    def test_run_staged_completes_all_stages(self):
+        results = execute.run_staged(self.steps, self.journal, run=self.make_run(), confirm=lambda s: True)
+        self.assertTrue(all(r["ran"] for r in results))
+        self.assertEqual(len(self.calls), len(self.steps))
+        for name in ("partition", "encrypt", "filesystem", "subvolumes", "mount"):
+            self.assertEqual(self.journal.data["stages"][name]["status"], "DONE")
+
+
 if __name__ == "__main__":
     unittest.main()
