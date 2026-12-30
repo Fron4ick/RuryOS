@@ -58,7 +58,7 @@ def check_package_files():
     """Ensure every shipped hub file is installed by PKGBUILD (R22-1-011)."""
     text = (HERE / "PKGBUILD").read_text(encoding="utf-8")
     errors = []
-    for name in ("fron.py", "monitor.py", "history.py", "help.py", "welcome.py", "shortcut.py", "catalog.py", "nav.py", "fron-snapshots", "fron-upgrade",
+    for name in ("fron.py", "monitor.py", "history.py", "help.py", "welcome.py", "shortcut.py", "catalog.py", "nav.py", "theme.py", "fron-snapshots", "fron-upgrade",
                  "io.ruryos.Fron.desktop", "io.ruryos.Fron.svg",
                  "io.ruryos.Fron.metainfo.xml", "io.ruryos.fron.snapshots.policy",
                  "io.ruryos.fron.upgrade.policy"):

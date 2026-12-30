@@ -52,33 +52,7 @@ CATALOG = [
     ("Darktable", "org.darktable.darktable", "darktable"),
     ("mpv", "mpv", "mpv"),
 ]
-CSS = b"""
-window, viewport, scrolledwindow {background:#171a1e;color:#e3e7ed;}
-label {color:#dae0e8;font-size:14px;}
-.side {background:#22262c;border-right:1px solid #44494f;padding:10px 0;}
-.page {padding:10px 14px;}
-.title {font-size:18px;font-weight:600;}
-.muted {color:#a7b2c1;font-size:13px;}
-.green {color:#8ac8fa;font-weight:bold;}
-.warn {color:#ffc57c;}
-.bad {color:#ff9797;}
-.card {background:#1d2126; border:1px solid #41464e; padding:9px;}
-.page button,.side button,entry {background:#30353d;border:1px solid #4b515a;
- border-radius:2px;box-shadow:none;padding:5px 10px;min-height:20px;}
-.side button {background:transparent;border:0;border-left:3px solid transparent;
- border-radius:0;padding:8px 12px;}
-.page button:hover,.side button:hover {background:#384658;}
-.side button.active {background:#284766;border-left-color:#61b8ff;}
-.side button.active label {color:white;}
-.section {background:#292e35;border-bottom:1px solid #4b515a;padding:6px 10px;}
-.strip {background:#21252a;padding:4px 9px;border-bottom:1px solid #31373e;}
-.mono {font-family:monospace;font-size:13px;}
-.even {background:#20242a;}
-.table label.mono {padding:0 6px;}
-.table label.hot {color:#ffd27a;}
-.table label.memory {color:#9bcaff;}
-.table button {border-radius:0;padding:2px 6px;}
-"""
+from theme import DARK_CSS, LIGHT_CSS, theme_css
 
 
 def box(vertical=False, spacing=12):
@@ -116,9 +90,10 @@ class Panel:
     def __init__(self):
         self.window = Gtk.ApplicationWindow(application=APP, title="Fron Hub")
         self.window.set_default_size(1100, 710)
-        css = Gtk.CssProvider()
-        css.load_from_data(CSS)
-        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css, 600)
+        self.dark_theme = True
+        self.css_provider = Gtk.CssProvider()
+        self.css_provider.load_from_data(theme_css(self.dark_theme))
+        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), self.css_provider, 600)
         shell = box(False, 0)
         self.window.set_child(shell)
         side = box(True, 1)
@@ -185,6 +160,7 @@ class Panel:
         self.search.set_size_request(290, -1)
         self.search.connect("search-changed", lambda _: self.render())
         bar.append(self.search)
+        bar.append(button("Тема", self.toggle_theme))
         bar.append(button("Назад", self.go_back))
         bar.append(button("Справка", self.show_help))
         page.append(bar)
@@ -237,6 +213,11 @@ class Panel:
         self.current = previous
         self.search.set_text("")
         self.render()
+
+    def toggle_theme(self):
+        self.dark_theme = not self.dark_theme
+        self.css_provider.load_from_data(theme_css(self.dark_theme))
+        self.stamp.set_text("Тёмная тема" if self.dark_theme else "Светлая тема")
 
     def close(self, *_):
         if self.timer:
