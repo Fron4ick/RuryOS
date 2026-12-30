@@ -4,6 +4,11 @@ from collections import deque
 from pathlib import Path
 
 
+SECTIONS = ("Обзор", "Ресурсы", "Производительность", "Диагностика", "Программы", "Пакеты",
+            "Разработка", "Команды", "Управление", "Горячие клавиши", "Службы", "Снимки",
+            "Диски", "Wiki", "Мультимедиа", "Экспериментальные", "Помощник")
+
+
 class History:
     """A bounded back stack of visited sections."""
 

@@ -135,7 +135,7 @@ class Panel:
         self.assistant_result = None
         self.assistant_question = ""
         self.assistant_message = ""
-        for name in ("Обзор", "Ресурсы", "Производительность", "Диагностика", "Программы", "Пакеты", "Разработка", "Команды", "Управление", "Горячие клавиши", "Службы", "Снимки", "Диски", "Wiki", "Мультимедиа", "Экспериментальные", "Помощник"):
+        for name in nav.SECTIONS:
             b = button(i18n.tr(name, self.lang), lambda n=name: self.go(n))
             side.append(b)
             icons = ["computer-symbolic", "utilities-system-monitor-symbolic", "speedometer-symbolic", "emblem-system-symbolic",
@@ -143,7 +143,7 @@ class Panel:
                      "drive-harddisk-symbolic", "emblem-documents-symbolic", "applications-multimedia-symbolic", "applications-science-symbolic", "help-browser-symbolic"]
             content = box()
             content.append(Gtk.Image(icon_name=icons[len(self.buttons)]))
-            content.append(label(name, "", True))
+            content.append(label(i18n.tr(name, self.lang), "", True))
             b.set_child(content)
             self.buttons[name] = b
         spacer = box()
