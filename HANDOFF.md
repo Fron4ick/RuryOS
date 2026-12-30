@@ -1,5 +1,7 @@
 # Передача контекста · 2026-12-31
 
+Сессия 87 · [Документация разделов и интерфейса](development/sessions/20261231-0044-EKT-87-hub-readme.md). `hub/README.md` дополнен. Далее: визуальная проверка в COSMIC, pacstrap/Limine, torch/GPU, внешние пакеты, GA63H.
+
 Сессия 86 · [VM-верификация модулей Fron Hub](development/sessions/20261231-0040-EKT-86-hub-vm-verify2.md). В CachyOS 494 теста OK, пакет пересобран. Далее: визуальная проверка в COSMIC, pacstrap/Limine, torch/GPU, внешние пакеты, GA63H.
 
 Сессия 85 · [Раздел «Управление системой»](development/sessions/20261231-0033-EKT-85-management.md). §14.5 каталог действий. Далее: Polkit-помощники для резервного копирования/питания (§14.5), pacstrap/Limine, torch/GPU, внешние пакеты, GA63H.
