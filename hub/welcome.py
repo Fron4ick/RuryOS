@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from hub import i18n
+
 
 MARKER_NAME = "fron-welcome-shown"
 
@@ -37,34 +39,34 @@ def mark_shown(home=None):
     return path
 
 
-def guide_text():
-    return "\n".join("• " + line for line in GUIDE)
+def guide_text(lang="ru"):
+    return "\n".join("• " + i18n.tr(line, lang) for line in GUIDE)
 
 
-def build_summary(installed_count, groups, doctor):
+def build_summary(installed_count, groups, doctor, lang="ru"):
     """One-paragraph install status and check summary from live data."""
     lines = []
-    lines.append("Установлено пакетов в системе: " + str(installed_count) + ".")
+    lines.append(i18n.tr("Установлено пакетов в системе: ", lang) + str(installed_count) + ".")
     if groups:
         per = "; ".join("{}: {}".format(name, len(names)) for name, names in sorted(groups.items()))
-        lines.append("Пакеты профилей: " + per + ".")
+        lines.append(i18n.tr("Пакеты профилей: ", lang) + per + ".")
     else:
-        lines.append("Состав профилей пока не прочитан — обновите данные в панели.")
+        lines.append(i18n.tr("Состав профилей пока не прочитан — обновите данные в панели.", lang))
     if doctor:
-        lines.append("Результаты проверки: " + str(doctor).strip())
+        lines.append(i18n.tr("Результаты проверки: ", lang) + str(doctor).strip())
     else:
-        lines.append("Диагностика ещё не выполнялась — запустите её из раздела «Диагностика».")
+        lines.append(i18n.tr("Диагностика ещё не выполнялась — запустите её из раздела «Диагностика».", lang))
     return " ".join(lines)
 
 
-def build_welcome(installed_count, groups, doctor):
+def build_welcome(installed_count, groups, doctor, lang="ru"):
     """Full welcome text shown on first login."""
     parts = [
-        "Добро пожаловать в Fron Hub — центр системы RuryOS.",
+        i18n.tr("Добро пожаловать в Fron Hub — центр системы RuryOS.", lang),
         "",
-        "Разделы панели:",
-        guide_text(),
+        i18n.tr("Разделы панели:", lang),
+        guide_text(lang),
         "",
-        build_summary(installed_count, groups, doctor),
+        build_summary(installed_count, groups, doctor, lang),
     ]
     return "\n".join(parts)

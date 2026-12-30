@@ -69,6 +69,16 @@ class WelcomeTests(unittest.TestCase):
         text = welcome.build_welcome(10, {}, "проверок пройдено 7/8")
         self.assertIn("проверок пройдено 7/8", text)
 
+    def test_guide_english(self):
+        text = welcome.guide_text(lang="en")
+        self.assertIn("Overview", text)
+        self.assertNotIn("Обзор", text)
+
+    def test_welcome_english(self):
+        text = welcome.build_welcome(10, {}, "", lang="en")
+        self.assertIn("Welcome to Fron Hub", text)
+        self.assertIn("Panel sections", text)
+
 
 if __name__ == "__main__":
     unittest.main()

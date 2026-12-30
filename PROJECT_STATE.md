@@ -1,5 +1,7 @@
 # Состояние RuryOS · 31 декабря 2026
 
+Сессия 81 · [Английская локализация приветствия](development/sessions/20261231-0017-EKT-81-i18n-welcome.md). `hub/welcome.py` + `lang`. 482 теста OK. M12-T03 остаётся IN_PROGRESS.
+
 Сессия 80 · [Английская локализация справки](development/sessions/20261231-0014-EKT-80-i18n-help.md). `hub/help.py` + `lang`. 480 тестов OK. M12-T03 остаётся IN_PROGRESS.
 
 Сессия 79 · [Английская локализация каталога](development/sessions/20261231-0011-EKT-79-i18n.md). `hub/i18n.py` + `lang` в каталоге. 478 тестов OK. M12-T03 остаётся IN_PROGRESS.

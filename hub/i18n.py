@@ -95,6 +95,22 @@ TRANSLATIONS = {
     "AI-помощник; по умолчанию отключён и отвечает только по локальной документации проекта.": "AI assistant; disabled by default and answering only from local project documentation.",
     "Предложенные команды показываются с назначением, полномочиями, файлами, последствиями и риском; Fron Hub не исполняет их.": "Suggested commands show purpose, privileges, files, consequences and risk; Fron Hub does not run them.",
     "Передача журналов, файлов и сведений о системе в облачный API требует явного согласия.": "Sending logs, files and system information to a cloud API requires explicit consent.",
+    # welcome guide and summary
+    "Обзор — сводка системы, процессы и последняя транзакция pacman.": "Overview — system summary, processes and the latest pacman transaction.",
+    "Ресурсы — графики процессора, памяти и диска /.": "Resources — CPU, memory and disk / charts.",
+    "Диагностика — проверка зеркал и новостей, отчёт в JSON.": "Diagnostics — mirror and news checks, JSON report.",
+    "Пакеты — версии профилей и проверка обновлений.": "Packages — profile versions and update checks.",
+    "Команды — готовые команды fronctl с копированием в буфер.": "Commands — ready fronctl commands with copy to clipboard.",
+    "Службы — systemd list-units и действия пользовательских служб.": "Services — systemd list-units and user service actions.",
+    "Снимки — снимки Btrfs через Snapper с подтверждением Polkit.": "Snapshots — Btrfs snapshots via Snapper with Polkit confirmation.",
+    "Помощник — AI-ассистент; по умолчанию отвечает по локальной документации.": "Assistant — AI assistant; by default answers from local documentation.",
+    "Добро пожаловать в Fron Hub — центр системы RuryOS.": "Welcome to Fron Hub — the RuryOS system center.",
+    "Разделы панели:": "Panel sections:",
+    "Установлено пакетов в системе: ": "Packages installed on the system: ",
+    "Пакеты профилей: ": "Profile packages: ",
+    "Состав профилей пока не прочитан — обновите данные в панели.": "Profile contents not read yet — refresh data in the panel.",
+    "Результаты проверки: ": "Check results: ",
+    "Диагностика ещё не выполнялась — запустите её из раздела «Диагностика».": "Diagnostics not run yet — start it from the Diagnostics section.",
 }
 
 
