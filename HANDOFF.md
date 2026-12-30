@@ -1,5 +1,7 @@
 # Передача контекста · 2026-12-31
 
+Сессия 89 · [VM-замеры поиска по документации](development/sessions/20261231-0054-EKT-89-hub-perf-vm.md). CachyOS: поиск 38–59 мс, 498 тестов OK. Далее: на GA63H измерить холодный/тёплый запуск, RAM PSS, CPU в покое; визуальная проверка COSMIC; torch/GPU; внешние пакеты.
+
 Сессия 88 · [Замеры производительности Fron Hub](development/sessions/20261231-0050-EKT-88-hub-perf.md). `hub/perf.py` + 4 теста. Далее: на GA63H измерить холодный/тёплый запуск, RAM PSS, CPU в покое; визуальная проверка в COSMIC; pacstrap/Limine, torch/GPU, внешние пакеты.
 
 Сессия 87 · [Документация разделов и интерфейса](development/sessions/20261231-0044-EKT-87-hub-readme.md). `hub/README.md` дополнен. Далее: визуальная проверка в COSMIC, pacstrap/Limine, torch/GPU, внешние пакеты, GA63H.

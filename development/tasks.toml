@@ -460,7 +460,7 @@ weight = 5
 dimension = "implementation"
 depends = []
 files = ["hub/monitor.py", "tests/test_hub_monitor.py", "hub/perf.py", "tests/test_hub_perf.py"]
-evidence = ["development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md"]
+evidence = ["development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261231-0050-EKT-88-hub-perf.md", "development/sessions/20261231-0054-EKT-89-hub-perf-vm.md"]
 
 [tasks.M13-T02]
 title = "Режимы работы"
