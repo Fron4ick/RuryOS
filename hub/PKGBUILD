@@ -42,4 +42,6 @@ package() {
   install -Dm644 io.ruryos.Fron.metainfo.xml "${pkgdir}/usr/share/metainfo/io.ruryos.Fron.metainfo.xml"
   install -Dm644 io.ruryos.fron.snapshots.policy "${pkgdir}/usr/share/polkit-1/actions/io.ruryos.fron.snapshots.policy"
   install -Dm644 io.ruryos.fron.upgrade.policy "${pkgdir}/usr/share/polkit-1/actions/io.ruryos.fron.upgrade.policy"
+  install -Dm755 fron-power "${pkgdir}/usr/local/libexec/fron-power"
+  install -Dm644 io.ruryos.fron.power.policy "${pkgdir}/usr/share/polkit-1/actions/io.ruryos.fron.power.policy"
 }

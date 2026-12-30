@@ -449,8 +449,8 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = ["M11-T01"]
-files = ["hub/fron-upgrade", "hub/history.py", "hub/io.ruryos.fron.upgrade.policy", "tests/test_hub_upgrade.py", "development/decisions/0010-upgrade.md", "hub/fron-snapshots", "hub/io.ruryos.fron.snapshots.policy", "tests/test_hub_snapshots.py", "development/decisions/0009-snapshots.md", "hub/fron.py", "hub/monitor.py", "tests/test_hub_monitor.py"]
-evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1745-EKT-46-review.md", "development/sessions/20261220-1723-EKT-45-snapshots.md", "development/sessions/20261220-1636-EKT-44-services.md", "development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1603-EKT-41-monitor.md"]
+files = ["hub/fron-upgrade", "hub/history.py", "hub/io.ruryos.fron.upgrade.policy", "tests/test_hub_upgrade.py", "development/decisions/0010-upgrade.md", "hub/fron-snapshots", "hub/io.ruryos.fron.snapshots.policy", "tests/test_hub_snapshots.py", "development/decisions/0009-snapshots.md", "hub/fron-power", "hub/io.ruryos.fron.power.policy", "tests/test_hub_power.py", "development/decisions/0011-power.md", "hub/fron.py", "hub/monitor.py", "tests/test_hub_monitor.py"]
+evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1745-EKT-46-review.md", "development/sessions/20261220-1723-EKT-45-snapshots.md", "development/sessions/20261220-1636-EKT-44-services.md", "development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261231-0033-EKT-85-management.md", "development/sessions/20261231-0103-EKT-90-power-polkit.md"]
 
 [tasks.M12-T06]
 title = "Требования к производительности Fron Hub"

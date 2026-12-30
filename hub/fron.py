@@ -951,12 +951,62 @@ class Panel:
         self.filter_updates()
         self.body.append(self.update_output)
 
+    def run_power(self, verb, profile=None):
+        if getattr(self, "power_busy", False):
+            return
+        self.power_busy = True
+        self.power_message = "Ожидание Polkit…"
+        self.render()
+
+        def done(message, profile_name):
+            self.power_busy = False
+            self.power_message = time.strftime("%H:%M:%S   ·   ") + message
+            if profile_name:
+                self.power_profile = profile_name
+            if self.current == "Управление" and not self.search.get_text():
+                self.render()
+
+        def worker():
+            argv = ["/usr/bin/pkexec", "--disable-internal-agent",
+                    "/usr/local/libexec/fron-power", verb]
+            if profile:
+                argv.append(profile)
+            message, name = "Нет ответа помощника.", None
+            try:
+                result = subprocess.run(argv, capture_output=True, timeout=60)
+                if result.returncode == 126:
+                    message = "Действие отменено."
+                elif result.returncode == 127:
+                    message = "Нет авторизации. Проверьте агент Polkit и установку помощника."
+                elif result.returncode:
+                    message = "Профиль не подтверждён."
+                else:
+                    name = json.loads(result.stdout)["profile"]
+                    message = f"Профиль: {name}"
+            except (OSError, subprocess.TimeoutExpired, ValueError, KeyError):
+                message = "Нет ответа помощника."
+                name = None
+            GLib.idle_add(done, message, name)
+        threading.Thread(target=worker, daemon=True).start()
+
     def management_page(self):
         header = box()
         header.add_css_class("section")
         header.append(label("Управление системой", "green", True))
         header.append(label("Действия §14.5; системные операции выполняются через Polkit.", "muted"))
         self.body.append(header)
+        self.body.append(label("Профиль питания", "green", True))
+        profile_row = box()
+        for display, ident in (("Eco", "power-saver"), ("Balanced", "balanced"), ("Performance", "performance")):
+            action = button(display, lambda i=ident: self.run_power("set", i))
+            action.set_sensitive(not getattr(self, "power_busy", False))
+            profile_row.append(action)
+        refresh = button("Показать", lambda: self.run_power("get"))
+        refresh.set_sensitive(not getattr(self, "power_busy", False))
+        profile_row.append(refresh)
+        self.body.append(profile_row)
+        status = getattr(self, "power_message", "Измените профиль питания; действие подтверждается в Polkit.")
+        self.body.append(label(status, "green"))
         text = catalog.format_management(self.search.get_text().strip(), self.lang)
         if not text:
             self.body.append(label("Совпадений нет", "muted"))

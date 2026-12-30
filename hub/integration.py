@@ -61,7 +61,7 @@ def check_package_files():
     for name in ("fron.py", "monitor.py", "history.py", "help.py", "welcome.py", "shortcut.py", "catalog.py", "nav.py", "theme.py", "i18n.py", "accent.py", "perf.py", "fron-snapshots", "fron-upgrade",
                  "io.ruryos.Fron.desktop", "io.ruryos.Fron.svg",
                  "io.ruryos.Fron.metainfo.xml", "io.ruryos.fron.snapshots.policy",
-                 "io.ruryos.fron.upgrade.policy"):
+                 "io.ruryos.fron.upgrade.policy", "io.ruryos.fron.power.policy", "fron-power"):
         if name not in text:
             errors.append(f"PKGBUILD does not install {name}")
     for module in ("__init__", "config", "engine", "providers", "rag", "safety", "secrets", "view"):

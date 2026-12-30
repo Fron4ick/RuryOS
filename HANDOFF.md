@@ -1,5 +1,7 @@
 # Передача контекста · 2026-12-31
 
+Сессия 90 · [Polkit-помощник профиля питания](development/sessions/20261231-0103-EKT-90-power-polkit.md). `fron-power` + политика + кнопки; ADR-0011. Далее: на GA63H проверить смену профиля через GUI, визуальная проверка COSMIC, torch/GPU, внешние пакеты.
+
 Сессия 89 · [VM-замеры поиска по документации](development/sessions/20261231-0054-EKT-89-hub-perf-vm.md). CachyOS: поиск 38–59 мс, 498 тестов OK. Далее: на GA63H измерить холодный/тёплый запуск, RAM PSS, CPU в покое; визуальная проверка COSMIC; torch/GPU; внешние пакеты.
 
 Сессия 88 · [Замеры производительности Fron Hub](development/sessions/20261231-0050-EKT-88-hub-perf.md). `hub/perf.py` + 4 теста. Далее: на GA63H измерить холодный/тёплый запуск, RAM PSS, CPU в покое; визуальная проверка в COSMIC; pacstrap/Limine, torch/GPU, внешние пакеты.
