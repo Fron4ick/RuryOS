@@ -1,5 +1,7 @@
 # Состояние RuryOS · 31 декабря 2026
 
+Сессия 79 · [Английская локализация каталога](development/sessions/20261231-0011-EKT-79-i18n.md). `hub/i18n.py` + `lang` в каталоге. 478 тестов OK. M12-T03 остаётся IN_PROGRESS.
+
 Сессия 78 · [Светлая и тёмная темы Fron Hub](development/sessions/20261231-0007-EKT-78-theme.md). `hub/theme.py` + кнопка «Тема». 474 теста OK. M12-T03 остаётся IN_PROGRESS.
 
 Сессия 77 · [UI избранных инструкций Fron Hub](development/sessions/20261230-0211-EKT-77-favorites-ui.md). Звёздочки избранного в «Командах». 470 тестов OK. M12-T03 остаётся IN_PROGRESS.

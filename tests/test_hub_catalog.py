@@ -131,5 +131,27 @@ class PerformanceCatalogTests(unittest.TestCase):
         self.assertNotIn("Balanced", text)
 
 
+class LocalizationTests(unittest.TestCase):
+    def test_default_is_russian(self):
+        text = catalog.format_multimedia()
+        self.assertIn("Профили изображения", text)
+
+    def test_multimedia_english(self):
+        text = catalog.format_multimedia(lang="en")
+        self.assertIn("Image profiles", text)
+        self.assertIn("Scripts", text)
+        self.assertNotIn("Профили изображения", text)
+
+    def test_development_english(self):
+        text = catalog.format_development(lang="en")
+        self.assertIn("Databases", text)
+        self.assertIn("Network tools", text)
+
+    def test_disks_english(self):
+        text = catalog.format_disks(lang="en")
+        self.assertIn("Filesystems", text)
+        self.assertIn("Encryption and volumes", text)
+
+
 if __name__ == "__main__":
     unittest.main()

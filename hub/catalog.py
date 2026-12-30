@@ -3,6 +3,8 @@
 from installer.reserve import reserve
 from installer.wiki import wiki
 
+from hub import i18n
+
 
 def reserve_cards():
     """Return the §17 reserve cards as (id, card) pairs sorted by name."""
@@ -155,7 +157,7 @@ DISKS = [
 ]
 
 
-def _format_sections(sections, query=""):
+def _format_sections(sections, query="", lang="ru"):
     needle = (query or "").casefold()
     lines = []
     for category, items in sections:
@@ -163,35 +165,35 @@ def _format_sections(sections, query=""):
                    if not needle or needle in (item[0] + " " + item[1]).casefold()]
         if not matched:
             continue
-        lines.append(category + ":")
+        lines.append(i18n.tr(category, lang) + ":")
         for name, purpose in matched:
-            lines.append("  " + name + " — " + purpose)
+            lines.append("  " + name + " — " + i18n.tr(purpose, lang))
     return "\n".join(lines)
 
 
-def format_multimedia(query=""):
+def format_multimedia(query="", lang="ru"):
     """Return the multimedia catalog as readable text, optionally filtered."""
-    return _format_sections(MULTIMEDIA, query)
+    return _format_sections(MULTIMEDIA, query, lang)
 
 
-def format_development(query=""):
+def format_development(query="", lang="ru"):
     """Return the development catalog as readable text, optionally filtered."""
-    return _format_sections(DEVELOPMENT, query)
+    return _format_sections(DEVELOPMENT, query, lang)
 
 
-def format_disks(query=""):
+def format_disks(query="", lang="ru"):
     """Return the disks catalog as readable text, optionally filtered."""
-    return _format_sections(DISKS, query)
+    return _format_sections(DISKS, query, lang)
 
 
-def format_hotkeys(query=""):
+def format_hotkeys(query="", lang="ru"):
     """Return the hotkeys catalog as readable text, optionally filtered."""
-    return _format_sections(HOTKEYS, query)
+    return _format_sections(HOTKEYS, query, lang)
 
 
-def format_performance(query=""):
+def format_performance(query="", lang="ru"):
     """Return the performance catalog as readable text, optionally filtered."""
-    return _format_sections(PERFORMANCE, query)
+    return _format_sections(PERFORMANCE, query, lang)
 
 
 def wiki_topics():
