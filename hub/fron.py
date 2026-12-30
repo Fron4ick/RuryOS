@@ -992,10 +992,10 @@ class Panel:
     def management_page(self):
         header = box()
         header.add_css_class("section")
-        header.append(label("Управление системой", "green", True))
-        header.append(label("Действия §14.5; системные операции выполняются через Polkit.", "muted"))
+        header.append(label(i18n.tr("Управление системой", self.lang), "green", True))
+        header.append(label(i18n.tr("Действия §14.5; системные операции выполняются через Polkit.", self.lang), "muted"))
         self.body.append(header)
-        self.body.append(label("Профиль питания", "green", True))
+        self.body.append(label(i18n.tr("Профиль питания", self.lang), "green", True))
         profile_row = box()
         for display, ident in (("Eco", "power-saver"), ("Balanced", "balanced"), ("Performance", "performance")):
             action = button(display, lambda i=ident: self.run_power("set", i))
@@ -1007,16 +1007,16 @@ class Panel:
         self.body.append(profile_row)
         status = getattr(self, "power_message", "Измените профиль питания; действие подтверждается в Polkit.")
         self.body.append(label(status, "green"))
-        self.body.append(label("Быстрые действия", "green", True))
+        self.body.append(label(i18n.tr("Быстрые действия", self.lang), "green", True))
         quick = box()
         for caption, target in (("Создать снимок…", "Снимки"), ("Проверить обновления", "Пакеты"),
                                 ("Диагностика", "Диагностика"), ("Службы", "Службы")):
             quick.append(button(caption, lambda t=target: self.go(t)))
         self.body.append(quick)
-        self.body.append(label("Остальные действия описаны ниже; установка/удаление и восстановление выполняются через fronctl.", "muted"))
+        self.body.append(label(i18n.tr("Остальные действия описаны ниже; установка/удаление и восстановление выполняются через fronctl.", self.lang), "muted"))
         text = catalog.format_management(self.search.get_text().strip(), self.lang)
         if not text:
-            self.body.append(label("Совпадений нет", "muted"))
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
             return
         output = label(text, "mono")
         output.set_selectable(True)
@@ -1026,12 +1026,12 @@ class Panel:
     def hotkeys_page(self):
         header = box()
         header.add_css_class("section")
-        header.append(label("Горячие клавиши", "green", True))
-        header.append(label("Сочетания mpv §10.4 и приложений по умолчанию.", "muted"))
+        header.append(label(i18n.tr("Горячие клавиши", self.lang), "green", True))
+        header.append(label(i18n.tr("Сочетания mpv §10.4 и приложений по умолчанию.", self.lang), "muted"))
         self.body.append(header)
         text = catalog.format_hotkeys(self.search.get_text().strip(), self.lang)
         if not text:
-            self.body.append(label("Совпадений нет", "muted"))
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
             return
         output = label(text, "mono")
         output.set_selectable(True)
@@ -1041,12 +1041,12 @@ class Panel:
     def performance_page(self):
         header = box()
         header.add_css_class("section")
-        header.append(label("Производительность", "green", True))
-        header.append(label("Профили питания и планировщики §6.", "muted"))
+        header.append(label(i18n.tr("Производительность", self.lang), "green", True))
+        header.append(label(i18n.tr("Профили питания и планировщики §6.", self.lang), "muted"))
         self.body.append(header)
         text = catalog.format_performance(self.search.get_text().strip(), self.lang)
         if not text:
-            self.body.append(label("Совпадений нет", "muted"))
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
             return
         output = label(text, "mono")
         output.set_selectable(True)
@@ -1056,12 +1056,12 @@ class Panel:
     def development_page(self):
         header = box()
         header.add_css_class("section")
-        header.append(label("Разработка", "green", True))
-        header.append(label("Языки, базы данных, контейнеры и сетевые инструменты §12.", "muted"))
+        header.append(label(i18n.tr("Разработка", self.lang), "green", True))
+        header.append(label(i18n.tr("Языки, базы данных, контейнеры и сетевые инструменты §12.", self.lang), "muted"))
         self.body.append(header)
         text = catalog.format_development(self.search.get_text().strip(), self.lang)
         if not text:
-            self.body.append(label("Совпадений нет", "muted"))
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
             return
         output = label(text, "mono")
         output.set_selectable(True)
@@ -1071,12 +1071,12 @@ class Panel:
     def disks_page(self):
         header = box()
         header.add_css_class("section")
-        header.append(label("Диски", "green", True))
-        header.append(label("Файловые системы, тома и внешние устройства §7.", "muted"))
+        header.append(label(i18n.tr("Диски", self.lang), "green", True))
+        header.append(label(i18n.tr("Файловые системы, тома и внешние устройства §7.", self.lang), "muted"))
         self.body.append(header)
         text = catalog.format_disks(self.search.get_text().strip(), self.lang)
         if not text:
-            self.body.append(label("Совпадений нет", "muted"))
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
             return
         output = label(text, "mono")
         output.set_selectable(True)
@@ -1086,12 +1086,12 @@ class Panel:
     def multimedia_page(self):
         header = box()
         header.add_css_class("section")
-        header.append(label("Мультимедиа", "green", True))
-        header.append(label("Профили mpv, скрипты, шейдеры и кодеки §10.", "muted"))
+        header.append(label(i18n.tr("Мультимедиа", self.lang), "green", True))
+        header.append(label(i18n.tr("Профили mpv, скрипты, шейдеры и кодеки §10.", self.lang), "muted"))
         self.body.append(header)
         text = catalog.format_multimedia(self.search.get_text().strip(), self.lang)
         if not text:
-            self.body.append(label("Совпадений нет", "muted"))
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
             return
         output = label(text, "mono")
         output.set_selectable(True)
@@ -1102,11 +1102,11 @@ class Panel:
         header = box()
         header.add_css_class("section")
         header.append(label("Wiki", "green", True))
-        header.append(label("Офлайн-база знаний: основные источники документации §27.", "muted"))
+        header.append(label(i18n.tr("Офлайн-база знаний: основные источники документации §27.", self.lang), "muted"))
         self.body.append(header)
         text = catalog.format_wiki(self.search.get_text().strip())
         if not text:
-            self.body.append(label("Совпадений нет", "muted"))
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
             return
         output = label(text, "mono")
         output.set_selectable(True)
@@ -1116,12 +1116,12 @@ class Panel:
     def experimental_page(self):
         header = box()
         header.add_css_class("section")
-        header.append(label("Экспериментальные технологии", "green", True))
-        header.append(label("Каталог §17: описание, установка, удаление и ограничения.", "muted"))
+        header.append(label(i18n.tr("Экспериментальные технологии", self.lang), "green", True))
+        header.append(label(i18n.tr("Каталог §17: описание, установка, удаление и ограничения.", self.lang), "muted"))
         self.body.append(header)
         text = catalog.format_reserve(self.search.get_text().strip())
         if not text:
-            self.body.append(label("Совпадений нет", "muted"))
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
             return
         output = label(text, "mono")
         output.set_selectable(True)
@@ -1139,7 +1139,7 @@ class Panel:
         config = self.assistant.config
         header = box()
         header.add_css_class("section")
-        header.append(label("Помощник", "green", True))
+        header.append(label(i18n.tr("Помощник", self.lang), "green", True))
         header.append(label("AI только читает данные и предлагает команды; Fron Hub не исполняет их автоматически.", "muted"))
         self.body.append(header)
         self.body.append(label(assistant_view.status(config, self.lang), "mono"))
@@ -1166,9 +1166,9 @@ class Panel:
                 self.assistant_message = "Ошибка настроек: " + str(exc)
             self.render()
 
-        settings.append(label("Режим", "muted"))
+        settings.append(label(i18n.tr("Режим", self.lang), "muted"))
         settings.append(mode_drop)
-        settings.append(label("Провайдер", "muted"))
+        settings.append(label(i18n.tr("Провайдер", self.lang), "muted"))
         settings.append(provider_drop)
         settings.append(model_entry)
         settings.append(button("Применить", save_settings))
@@ -1191,7 +1191,7 @@ class Panel:
 
             check.connect("toggled", consent_toggled)
             consent_row.append(check)
-        self.body.append(label("Согласия для удалённых API (локальные запросы их не требуют)", "muted"))
+        self.body.append(label(i18n.tr("Согласия для удалённых API (локальные запросы их не требуют)", self.lang), "muted"))
         self.body.append(consent_row)
         ask_row = box()
         self.assistant_input = Gtk.Entry(placeholder_text="Вопрос по системе или документации",
@@ -1316,7 +1316,7 @@ class Panel:
                 self.body.append(grid)
         if page == "Пакеты":
             self.package_review()
-            self.body.append(label("Пакеты профиля", "green"))
+            self.body.append(label(i18n.tr("Пакеты профиля", self.lang), "green"))
         if page in ("Пакеты", "Поиск"):
             for group, names in self.groups.items():
                 for name in names:
@@ -1327,7 +1327,7 @@ class Panel:
                         row.append(label(self.installed.get(name, "Не установлен")))
                         self.body.append(row)
         if page == "Команды" and not q and self.favorites.list():
-            self.body.append(label("Избранное", "green", True))
+            self.body.append(label(i18n.tr("Избранное", self.lang), "green", True))
             for command in self.favorites.list():
                 row = box()
                 row.append(label(command, "mono", True))
@@ -1349,7 +1349,7 @@ class Panel:
                 row.append(button("Копировать", lambda c=command: self.copy(c)))
                 self.body.append(row)
         if not self.body.get_first_child():
-            self.body.append(label("Совпадений нет", "muted"))
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
 
     def copy(self, command):
         self.window.get_clipboard().set(command)

@@ -134,6 +134,26 @@ TRANSLATIONS = {
     "AI отключён · работает локальная справка без сети": "AI disabled · works from local documentation without network",
     "не выбрана": "not selected",
     "модель": "model",
+    # page headers and subtitles
+    "Управление системой": "System management",
+    "Действия §14.5; системные операции выполняются через Polkit.": "§14.5 actions; system operations run through Polkit.",
+    "Профиль питания": "Power profile",
+    "Быстрые действия": "Quick actions",
+    "Остальные действия описаны ниже; установка/удаление и восстановление выполняются через fronctl.": "Other actions are described below; install/remove and restore run through fronctl.",
+    "Совпадений нет": "No matches",
+    "Сочетания mpv §10.4 и приложений по умолчанию.": "mpv §10.4 and default application shortcuts.",
+    "Профили питания и планировщики §6.": "Power profiles and schedulers §6.",
+    "Языки, базы данных, контейнеры и сетевые инструменты §12.": "Languages, databases, containers and network tools §12.",
+    "Файловые системы, тома и внешние устройства §7.": "Filesystems, volumes and external devices §7.",
+    "Профили mpv, скрипты, шейдеры и кодеки §10.": "mpv profiles, scripts, shaders and codecs §10.",
+    "Офлайн-база знаний: основные источники документации §27.": "Offline knowledge base: main documentation sources §27.",
+    "Экспериментальные технологии": "Experimental technologies",
+    "Каталог §17: описание, установка, удаление и ограничения.": "Catalog §17: description, installation, removal and limitations.",
+    "Режим": "Mode",
+    "Провайдер": "Provider",
+    "Согласия для удалённых API (локальные запросы их не требуют)": "Consents for remote APIs (local requests do not require them)",
+    "Пакеты профиля": "Profile packages",
+    "Избранное": "Favorites",
 }
 
 
