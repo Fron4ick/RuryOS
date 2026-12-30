@@ -128,6 +128,21 @@ PERFORMANCE = [
     ]),
 ]
 
+MANAGEMENT = [
+    ("Управление системой", [
+        ("Проверить состояние", "fronctl status"),
+        ("Проверить обновления", "fronctl update --online"),
+        ("Создать снимок", "Снимки → Создать (Polkit)"),
+        ("Резервное копирование", "restic backup (внешний накопитель)"),
+        ("Профиль питания", "powerprofilesctl set Eco|Balanced|Performance"),
+        ("Установить приложение", "fronctl apply --profile <имя>"),
+        ("Удалить приложение", "pacman -Rns <пакет>"),
+        ("Восстановить конфигурацию", "fronctl apply"),
+        ("Диагностика", "fronctl doctor"),
+        ("Экспорт отчёта", "fronctl doctor (JSON в домашний каталог)"),
+    ]),
+]
+
 DISKS = [
     ("Файловые системы", [
         ("exFAT", "exfatprogs"),
@@ -194,6 +209,11 @@ def format_hotkeys(query="", lang="ru"):
 def format_performance(query="", lang="ru"):
     """Return the performance catalog as readable text, optionally filtered."""
     return _format_sections(PERFORMANCE, query, lang)
+
+
+def format_management(query="", lang="ru"):
+    """Return the system management catalog (§14.5), optionally filtered."""
+    return _format_sections(MANAGEMENT, query, lang)
 
 
 def wiki_topics():

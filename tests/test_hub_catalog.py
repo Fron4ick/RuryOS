@@ -131,6 +131,19 @@ class PerformanceCatalogTests(unittest.TestCase):
         self.assertNotIn("Balanced", text)
 
 
+class ManagementCatalogTests(unittest.TestCase):
+    def test_format_management_lists_actions(self):
+        text = catalog.format_management()
+        self.assertIn("Проверить состояние", text)
+        self.assertIn("fronctl status", text)
+        self.assertIn("Резервное копирование", text)
+
+    def test_format_management_filter(self):
+        text = catalog.format_management("powerprofilesctl")
+        self.assertIn("Профиль питания", text)
+        self.assertNotIn("Диагностика", text)
+
+
 class LocalizationTests(unittest.TestCase):
     def test_default_is_russian(self):
         text = catalog.format_multimedia()

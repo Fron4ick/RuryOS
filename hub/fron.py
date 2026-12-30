@@ -135,11 +135,11 @@ class Panel:
         self.assistant_result = None
         self.assistant_question = ""
         self.assistant_message = ""
-        for name in ("Обзор", "Ресурсы", "Производительность", "Диагностика", "Программы", "Пакеты", "Разработка", "Команды", "Горячие клавиши", "Службы", "Снимки", "Диски", "Wiki", "Мультимедиа", "Экспериментальные", "Помощник"):
+        for name in ("Обзор", "Ресурсы", "Производительность", "Диагностика", "Программы", "Пакеты", "Разработка", "Команды", "Управление", "Горячие клавиши", "Службы", "Снимки", "Диски", "Wiki", "Мультимедиа", "Экспериментальные", "Помощник"):
             b = button(i18n.tr(name, self.lang), lambda n=name: self.go(n))
             side.append(b)
             icons = ["computer-symbolic", "utilities-system-monitor-symbolic", "speedometer-symbolic", "emblem-system-symbolic",
-                     "view-grid-symbolic", "package-x-generic-symbolic", "applications-development-symbolic", "utilities-terminal-symbolic", "input-keyboard-symbolic", "system-run-symbolic", "document-revert-symbolic",
+                     "view-grid-symbolic", "package-x-generic-symbolic", "applications-development-symbolic", "utilities-terminal-symbolic", "preferences-system-symbolic", "input-keyboard-symbolic", "system-run-symbolic", "document-revert-symbolic",
                      "drive-harddisk-symbolic", "emblem-documents-symbolic", "applications-multimedia-symbolic", "applications-science-symbolic", "help-browser-symbolic"]
             content = box()
             content.append(Gtk.Image(icon_name=icons[len(self.buttons)]))
@@ -951,6 +951,21 @@ class Panel:
         self.filter_updates()
         self.body.append(self.update_output)
 
+    def management_page(self):
+        header = box()
+        header.add_css_class("section")
+        header.append(label("Управление системой", "green", True))
+        header.append(label("Действия §14.5; системные операции выполняются через Polkit.", "muted"))
+        self.body.append(header)
+        text = catalog.format_management(self.search.get_text().strip(), self.lang)
+        if not text:
+            self.body.append(label("Совпадений нет", "muted"))
+            return
+        output = label(text, "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
     def hotkeys_page(self):
         header = box()
         header.add_css_class("section")
@@ -1202,6 +1217,9 @@ class Panel:
             return
         if page == "Производительность":
             self.performance_page()
+            return
+        if page == "Управление":
+            self.management_page()
             return
         if page == "Помощник":
             self.assistant_page()
