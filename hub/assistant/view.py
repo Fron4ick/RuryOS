@@ -2,6 +2,8 @@
 
 from copy import deepcopy
 
+from hub import i18n
+
 from . import config as _config
 
 
@@ -14,9 +16,9 @@ CONSENT_LABELS = (
 RISK_LABELS = {"low": "низкий", "medium": "средний", "high": "высокий"}
 
 
-def modes():
+def modes(lang="ru"):
     """Ordered (id, title) pairs for mode selection."""
-    return [(key, MODE_LABELS[key]) for key in ("disabled", "local", "cloud")]
+    return [(key, i18n.tr(MODE_LABELS[key], lang)) for key in ("disabled", "local", "cloud")]
 
 
 def providers():
@@ -28,14 +30,24 @@ def provider_title(provider):
     return _config.PROVIDERS.get(provider, {}).get("title", provider or "—")
 
 
-def status(config):
+def status(config, lang="ru"):
     """Short status line shown above the assistant controls."""
     mode = config.get("mode", "disabled")
     if mode == "disabled":
-        return "AI отключён · работает локальная справка без сети"
+        return i18n.tr("AI отключён · работает локальная справка без сети", lang)
     provider = provider_title(config.get("provider", ""))
-    model = config.get("model") or "не выбрана"
-    return f"{MODE_LABELS.get(mode, mode)} · {provider} · модель {model}"
+    model = config.get("model") or i18n.tr("не выбрана", lang)
+    return f"{i18n.tr(MODE_LABELS.get(mode, mode), lang)} · {provider} · {i18n.tr('модель', lang)} {model}"
+
+
+def risk_label(risk, lang="ru"):
+    """Return the localized risk label."""
+    return i18n.tr(RISK_LABELS.get(str(risk), str(risk)), lang)
+
+
+def consent_labels(lang="ru"):
+    """Return (id, localized title) pairs for consent toggles."""
+    return [(key, i18n.tr(label, lang)) for key, label in CONSENT_LABELS]
 
 
 def update_settings(assistant, mode, provider, model):

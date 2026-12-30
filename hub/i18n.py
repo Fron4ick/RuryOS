@@ -111,6 +111,19 @@ TRANSLATIONS = {
     "Состав профилей пока не прочитан — обновите данные в панели.": "Profile contents not read yet — refresh data in the panel.",
     "Результаты проверки: ": "Check results: ",
     "Диагностика ещё не выполнялась — запустите её из раздела «Диагностика».": "Diagnostics not run yet — start it from the Diagnostics section.",
+    # assistant view labels
+    "Отключён": "Disabled",
+    "Локальная модель": "Local model",
+    "Облачный API": "Cloud API",
+    "Передавать сведения о системе": "Send system information",
+    "Передавать журналы": "Send logs",
+    "Передавать файлы": "Send files",
+    "низкий": "low",
+    "средний": "medium",
+    "высокий": "high",
+    "AI отключён · работает локальная справка без сети": "AI disabled · works from local documentation without network",
+    "не выбрана": "not selected",
+    "модель": "model",
 }
 
 

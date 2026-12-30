@@ -31,6 +31,21 @@ class AssistantViewTests(unittest.TestCase):
         status = view.status(cfgmod.default_config())
         self.assertIn("AI отключён", status)
 
+    def test_modes_english(self):
+        titles = [title for _, title in view.modes("en")]
+        self.assertEqual(titles, ["Disabled", "Local model", "Cloud API"])
+
+    def test_status_english(self):
+        status = view.status(cfgmod.default_config(), "en")
+        self.assertIn("AI disabled", status)
+
+    def test_risk_label_english(self):
+        self.assertEqual(view.risk_label("high", "en"), "high")
+
+    def test_consent_labels_english(self):
+        labels = dict(view.consent_labels("en"))
+        self.assertEqual(labels["consent_system"], "Send system information")
+
     def test_format_disabled_answer_and_sources(self):
         result = {"disabled": True, "ok": False, "answer": "Локальная справка",
                   "source_refs": "[1] README.md:1 — Введение", "sources": []}
