@@ -459,7 +459,7 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["hub/monitor.py", "tests/test_hub_monitor.py"]
+files = ["hub/monitor.py", "tests/test_hub_monitor.py", "hub/perf.py", "tests/test_hub_perf.py"]
 evidence = ["development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md"]
 
 [tasks.M13-T02]
