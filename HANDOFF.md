@@ -1,5 +1,7 @@
 # Передача контекста · 2026-12-31
 
+Сессия 86 · [VM-верификация модулей Fron Hub](development/sessions/20261231-0040-EKT-86-hub-vm-verify2.md). В CachyOS 494 теста OK, пакет пересобран. Далее: визуальная проверка в COSMIC, pacstrap/Limine, torch/GPU, внешние пакеты, GA63H.
+
 Сессия 85 · [Раздел «Управление системой»](development/sessions/20261231-0033-EKT-85-management.md). §14.5 каталог действий. Далее: Polkit-помощники для резервного копирования/питания (§14.5), pacstrap/Limine, torch/GPU, внешние пакеты, GA63H.
 
 Сессия 84 · [Наследование акцентного цвета COSMIC](development/sessions/20261231-0028-EKT-84-accent.md). `hub/accent.py` + `theme.apply_accent`. §14.3 готов (кроме визуальной проверки). Далее: pacstrap/Limine, torch/GPU, внешние пакеты, GA63H.
