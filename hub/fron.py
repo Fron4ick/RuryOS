@@ -25,6 +25,7 @@ import monitor
 import history
 import catalog
 import help as help_text
+import i18n
 import nav
 import shortcut
 import welcome
@@ -90,6 +91,7 @@ class Panel:
     def __init__(self):
         self.window = Gtk.ApplicationWindow(application=APP, title="Fron Hub")
         self.window.set_default_size(1100, 710)
+        self.lang = "ru"
         self.dark_theme = True
         self.css_provider = Gtk.CssProvider()
         self.css_provider.load_from_data(theme_css(self.dark_theme))
@@ -132,7 +134,7 @@ class Panel:
         self.assistant_question = ""
         self.assistant_message = ""
         for name in ("Обзор", "Ресурсы", "Производительность", "Диагностика", "Программы", "Пакеты", "Разработка", "Команды", "Горячие клавиши", "Службы", "Снимки", "Диски", "Wiki", "Мультимедиа", "Экспериментальные", "Помощник"):
-            b = button(name, lambda n=name: self.go(n))
+            b = button(i18n.tr(name, self.lang), lambda n=name: self.go(n))
             side.append(b)
             icons = ["computer-symbolic", "utilities-system-monitor-symbolic", "speedometer-symbolic", "emblem-system-symbolic",
                      "view-grid-symbolic", "package-x-generic-symbolic", "applications-development-symbolic", "utilities-terminal-symbolic", "input-keyboard-symbolic", "system-run-symbolic", "document-revert-symbolic",
@@ -160,6 +162,7 @@ class Panel:
         self.search.set_size_request(290, -1)
         self.search.connect("search-changed", lambda _: self.render())
         bar.append(self.search)
+        bar.append(button("Язык", self.toggle_language))
         bar.append(button("Тема", self.toggle_theme))
         bar.append(button("Назад", self.go_back))
         bar.append(button("Справка", self.show_help))
@@ -218,6 +221,10 @@ class Panel:
         self.dark_theme = not self.dark_theme
         self.css_provider.load_from_data(theme_css(self.dark_theme))
         self.stamp.set_text("Тёмная тема" if self.dark_theme else "Светлая тема")
+
+    def toggle_language(self):
+        self.lang = "en" if self.lang == "ru" else "ru"
+        self.render()
 
     def close(self, *_):
         if self.timer:
@@ -948,7 +955,7 @@ class Panel:
         header.append(label("Горячие клавиши", "green", True))
         header.append(label("Сочетания mpv §10.4 и приложений по умолчанию.", "muted"))
         self.body.append(header)
-        text = catalog.format_hotkeys(self.search.get_text().strip())
+        text = catalog.format_hotkeys(self.search.get_text().strip(), self.lang)
         if not text:
             self.body.append(label("Совпадений нет", "muted"))
             return
@@ -963,7 +970,7 @@ class Panel:
         header.append(label("Производительность", "green", True))
         header.append(label("Профили питания и планировщики §6.", "muted"))
         self.body.append(header)
-        text = catalog.format_performance(self.search.get_text().strip())
+        text = catalog.format_performance(self.search.get_text().strip(), self.lang)
         if not text:
             self.body.append(label("Совпадений нет", "muted"))
             return
@@ -978,7 +985,7 @@ class Panel:
         header.append(label("Разработка", "green", True))
         header.append(label("Языки, базы данных, контейнеры и сетевые инструменты §12.", "muted"))
         self.body.append(header)
-        text = catalog.format_development(self.search.get_text().strip())
+        text = catalog.format_development(self.search.get_text().strip(), self.lang)
         if not text:
             self.body.append(label("Совпадений нет", "muted"))
             return
@@ -993,7 +1000,7 @@ class Panel:
         header.append(label("Диски", "green", True))
         header.append(label("Файловые системы, тома и внешние устройства §7.", "muted"))
         self.body.append(header)
-        text = catalog.format_disks(self.search.get_text().strip())
+        text = catalog.format_disks(self.search.get_text().strip(), self.lang)
         if not text:
             self.body.append(label("Совпадений нет", "muted"))
             return
@@ -1008,7 +1015,7 @@ class Panel:
         header.append(label("Мультимедиа", "green", True))
         header.append(label("Профили mpv, скрипты, шейдеры и кодеки §10.", "muted"))
         self.body.append(header)
-        text = catalog.format_multimedia(self.search.get_text().strip())
+        text = catalog.format_multimedia(self.search.get_text().strip(), self.lang)
         if not text:
             self.body.append(label("Совпадений нет", "muted"))
             return
@@ -1061,9 +1068,9 @@ class Panel:
         header.append(label("Помощник", "green", True))
         header.append(label("AI только читает данные и предлагает команды; Fron Hub не исполняет их автоматически.", "muted"))
         self.body.append(header)
-        self.body.append(label(assistant_view.status(config), "mono"))
+        self.body.append(label(assistant_view.status(config, self.lang), "mono"))
         settings = box()
-        mode_choices = assistant_view.modes()
+        mode_choices = assistant_view.modes(self.lang)
         mode_drop = Gtk.DropDown.new_from_strings([title for _, title in mode_choices])
         keys = [key for key, _ in mode_choices]
         mode_drop.set_selected(keys.index(config.get("mode", "disabled")) if config.get("mode") in keys else 0)
@@ -1096,7 +1103,7 @@ class Panel:
             self.body.append(label(self.assistant_message, "muted"))
         consents = config.get("privacy", {})
         consent_row = box()
-        for key, title in assistant_view.CONSENT_LABELS:
+        for key, title in assistant_view.consent_labels(self.lang):
             check = Gtk.CheckButton(label=title)
             check.set_active(bool(consents.get(key)))
 
@@ -1170,7 +1177,7 @@ class Panel:
             self.body.remove(child)
         q = self.search.get_text().strip().casefold()
         page = "Поиск" if q else self.current
-        self.heading.set_text(page)
+        self.heading.set_text(i18n.tr(page, self.lang))
         for key, b in self.buttons.items():
             (b.add_css_class if key == page else b.remove_css_class)("active")
         if page == "Экспериментальные":
@@ -1279,15 +1286,15 @@ class Panel:
         self.render()
 
     def show_help(self):
-        window = Gtk.Window(title=help_text.title(self.current), modal=True, transient_for=self.window)
+        window = Gtk.Window(title=help_text.title(self.current, self.lang), modal=True, transient_for=self.window)
         window.set_default_size(520, 420)
         page = box(True, 10)
         page.set_margin_start(14)
         page.set_margin_end(14)
         page.set_margin_top(14)
         page.set_margin_bottom(14)
-        page.append(label(help_text.title(self.current), "title", True))
-        content = label(help_text.text_for(self.current))
+        page.append(label(help_text.title(self.current, self.lang), "title", True))
+        content = label(help_text.text_for(self.current, self.lang))
         content.set_wrap(True)
         content.set_selectable(True)
         content.set_xalign(0)
@@ -1311,7 +1318,7 @@ class Panel:
             checks = report["checks"]
             passed = sum(1 for value in checks.values() if value is True)
             summary = "проверок пройдено {}/{}".format(passed, len(checks))
-        text = welcome.build_welcome(len(self.installed), self.groups, summary)
+        text = welcome.build_welcome(len(self.installed), self.groups, summary, self.lang)
         window = Gtk.Window(title="Fron Hub — первый запуск", modal=True, transient_for=self.window)
         window.set_default_size(560, 460)
         page = box(True, 10)
