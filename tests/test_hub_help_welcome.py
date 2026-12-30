@@ -26,6 +26,15 @@ class HelpTests(unittest.TestCase):
         self.assertIn("недоступна", help_text.text_for("Нет такого раздела"))
         self.assertEqual(help_text.title("Нет такого раздела"), "Справка")
 
+    def test_english_text(self):
+        text = help_text.text_for("Снимки", lang="en")
+        self.assertIn("Btrfs root subvolume", text)
+        self.assertNotIn("Снимки корневого", text)
+
+    def test_english_title(self):
+        self.assertEqual(help_text.title("Пакеты", lang="en"), "Help · Packages")
+        self.assertEqual(help_text.title("Снимки", lang="en"), "Help · Snapshots")
+
 
 class WelcomeTests(unittest.TestCase):
     def setUp(self):

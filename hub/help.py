@@ -1,5 +1,7 @@
 """Context help content for Fron Hub sections (§16, R16-009). GTK-free so it is unit-testable on Windows."""
 
+from hub import i18n
+
 
 SECTIONS = [
     "Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты",
@@ -49,16 +51,19 @@ HELP = {
 }
 
 
-def text_for(section):
+def text_for(section, lang="ru"):
     """Return the help text for a section as a plain-text string."""
     lines = HELP.get(section)
     if lines is None:
-        return "Справка для раздела недоступна."
-    return "\n".join("• " + line for line in lines)
+        return i18n.tr("Справка для раздела недоступна.", lang)
+    return "\n".join("• " + i18n.tr(line, lang) for line in lines)
 
 
-def title(section):
-    return "Справка · " + section if section in SECTIONS else "Справка"
+def title(section, lang="ru"):
+    label = i18n.tr("Справка", lang)
+    if section in SECTIONS:
+        return label + " · " + i18n.tr(section, lang)
+    return label
 
 
 def covers(section):
