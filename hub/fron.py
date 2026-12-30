@@ -25,6 +25,7 @@ import monitor
 import history
 import catalog
 import help as help_text
+import highlight
 import i18n
 import nav
 import shortcut
@@ -73,6 +74,15 @@ def button(text, call):
     b = Gtk.Button(label=text)
     b.connect("clicked", lambda _: call())
     return b
+
+
+def code_label(command):
+    """Monospace label with shell syntax highlighting (§14.3 code blocks)."""
+    widget = Gtk.Label(xalign=0, hexpand=True)
+    widget.add_css_class("mono")
+    widget.set_markup(highlight.highlight(command))
+    widget.set_selectable(True)
+    return widget
 
 
 def read():
@@ -1330,7 +1340,7 @@ class Panel:
             self.body.append(label(i18n.tr("Избранное", self.lang), "green", True))
             for command in self.favorites.list():
                 row = box()
-                row.append(label(command, "mono", True))
+                row.append(code_label(command))
                 row.append(button("☆", lambda c=command: self.toggle_favorite(c)))
                 row.append(button(i18n.tr("Копировать", self.lang), lambda c=command: self.copy(c)))
                 self.body.append(row)
@@ -1343,7 +1353,7 @@ class Panel:
                     continue
                 row = box()
                 row.append(label(title, "", True))
-                row.append(label(command, "green"))
+                row.append(code_label(command))
                 star = "★" if self.favorites.contains(command) else "☆"
                 row.append(button(star, lambda c=command: self.toggle_favorite(c)))
                 row.append(button(i18n.tr("Копировать", self.lang), lambda c=command: self.copy(c)))
