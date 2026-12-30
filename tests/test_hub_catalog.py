@@ -114,6 +114,8 @@ class HotkeysCatalogTests(unittest.TestCase):
         self.assertIn("Ctrl+0", text)
         self.assertIn("F8", text)
         self.assertIn("uosc", text)
+        self.assertIn("Ctrl+F", text)
+        self.assertIn("Fron Hub", text)
 
     def test_format_hotkeys_filter(self):
         text = catalog.format_hotkeys("ctrl+1")

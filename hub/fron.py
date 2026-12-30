@@ -102,6 +102,9 @@ class Panel:
     def __init__(self):
         self.window = Gtk.ApplicationWindow(application=APP, title="Fron Hub")
         self.window.set_default_size(1100, 710)
+        keys = Gtk.EventControllerKey.new()
+        keys.connect("key-pressed", self._on_key)
+        self.window.add_controller(keys)
         self.lang = "ru"
         self.dark_theme = True
         self.css_provider = Gtk.CssProvider()
@@ -228,6 +231,28 @@ class Panel:
         self.current = previous
         self.search.set_text("")
         self.render()
+
+    def _on_key(self, controller, keyval, keycode, state):
+        """Fron Hub keyboard shortcuts (§14.3): Ctrl+F/Q/B/L/T."""
+        if not state & Gdk.ModifierType.CONTROL_MASK:
+            return False
+        key = (Gdk.keyval_name(keyval) or "").casefold()
+        if key == "f":
+            self.search.grab_focus()
+            return True
+        if key == "q":
+            self.window.close()
+            return True
+        if key == "b":
+            self.go_back()
+            return True
+        if key == "l":
+            self.toggle_language()
+            return True
+        if key == "t":
+            self.toggle_theme()
+            return True
+        return False
 
     def toggle_theme(self):
         self.dark_theme = not self.dark_theme
