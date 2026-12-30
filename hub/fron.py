@@ -1007,6 +1007,13 @@ class Panel:
         self.body.append(profile_row)
         status = getattr(self, "power_message", "Измените профиль питания; действие подтверждается в Polkit.")
         self.body.append(label(status, "green"))
+        self.body.append(label("Быстрые действия", "green", True))
+        quick = box()
+        for caption, target in (("Создать снимок…", "Снимки"), ("Проверить обновления", "Пакеты"),
+                                ("Диагностика", "Диагностика"), ("Службы", "Службы")):
+            quick.append(button(caption, lambda t=target: self.go(t)))
+        self.body.append(quick)
+        self.body.append(label("Остальные действия описаны ниже; установка/удаление и восстановление выполняются через fronctl.", "muted"))
         text = catalog.format_management(self.search.get_text().strip(), self.lang)
         if not text:
             self.body.append(label("Совпадений нет", "muted"))
