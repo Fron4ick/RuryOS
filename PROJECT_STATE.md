@@ -1,5 +1,7 @@
 # Состояние RuryOS · 31 декабря 2026
 
+Сессия 84 · [Наследование акцентного цвета COSMIC](development/sessions/20261231-0028-EKT-84-accent.md). `hub/accent.py` + `theme.apply_accent`. 492 теста OK. §14.3 реализован полностью (за исключением визуальной проверки).
+
 Сессия 83 · [Переключатель языка и локализация навигации](development/sessions/20261231-0022-EKT-83-lang-switch.md). Кнопка «Язык» + `self.lang`. 486 тестов OK. §14.3 локализация завершена; остаётся акцентный цвет COSMIC.
 
 Сессия 82 · [Английская локализация assistant view](development/sessions/20261231-0019-EKT-82-i18n-view.md). `hub/assistant/view.py` + `lang`. 486 тестов OK. M12-T03 остаётся IN_PROGRESS.

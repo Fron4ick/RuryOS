@@ -29,6 +29,7 @@ import i18n
 import nav
 import shortcut
 import welcome
+from accent import resolve as resolve_accent
 from assistant import view as assistant_view
 sys.path.append(str(ROOT))
 from installer.recovery.update_check import CRITICAL
@@ -53,7 +54,7 @@ CATALOG = [
     ("Darktable", "org.darktable.darktable", "darktable"),
     ("mpv", "mpv", "mpv"),
 ]
-from theme import DARK_CSS, LIGHT_CSS, theme_css
+from theme import DARK_CSS, LIGHT_CSS, theme_css, apply_accent
 
 
 def box(vertical=False, spacing=12):
@@ -94,7 +95,8 @@ class Panel:
         self.lang = "ru"
         self.dark_theme = True
         self.css_provider = Gtk.CssProvider()
-        self.css_provider.load_from_data(theme_css(self.dark_theme))
+        self.accent = resolve_accent()
+        self.css_provider.load_from_data(apply_accent(theme_css(self.dark_theme), self.accent))
         Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), self.css_provider, 600)
         shell = box(False, 0)
         self.window.set_child(shell)
@@ -219,7 +221,7 @@ class Panel:
 
     def toggle_theme(self):
         self.dark_theme = not self.dark_theme
-        self.css_provider.load_from_data(theme_css(self.dark_theme))
+        self.css_provider.load_from_data(apply_accent(theme_css(self.dark_theme), self.accent))
         self.stamp.set_text("Тёмная тема" if self.dark_theme else "Светлая тема")
 
     def toggle_language(self):

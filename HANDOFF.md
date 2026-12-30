@@ -1,5 +1,7 @@
 # Передача контекста · 2026-12-31
 
+Сессия 84 · [Наследование акцентного цвета COSMIC](development/sessions/20261231-0028-EKT-84-accent.md). `hub/accent.py` + `theme.apply_accent`. §14.3 готов (кроме визуальной проверки). Далее: pacstrap/Limine, torch/GPU, внешние пакеты, GA63H.
+
 Сессия 83 · [Переключатель языка и локализация навигации](development/sessions/20261231-0022-EKT-83-lang-switch.md). Кнопка «Язык» + `self.lang`. Далее: наследование акцентного цвета COSMIC (§14.3), pacstrap/Limine, torch/GPU, внешние пакеты, GA63H.
 
 Сессия 82 · [Английская локализация assistant view](development/sessions/20261231-0019-EKT-82-i18n-view.md). `hub/assistant/view.py` + `lang`. Далее: навигация/заголовки + переключатель языка, наследование акцентного цвета (§14.3), pacstrap/Limine, torch/GPU, внешние пакеты, GA63H.

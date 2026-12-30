@@ -62,3 +62,15 @@ label {color:#23282e;font-size:14px;}
 def theme_css(dark):
     """Return the active CSS theme as bytes (§14.3 light/dark themes)."""
     return DARK_CSS if dark else LIGHT_CSS
+
+
+DARK_ACCENT = "#61b8ff"
+LIGHT_ACCENT = "#1a6fd0"
+
+
+def apply_accent(css, accent):
+    """Substitute the accent color in a CSS theme, returning bytes (§14.3)."""
+    text = css.decode() if isinstance(css, bytes) else css
+    for old in (DARK_ACCENT, LIGHT_ACCENT):
+        text = text.replace(old, accent)
+    return text.encode() if isinstance(css, bytes) else text

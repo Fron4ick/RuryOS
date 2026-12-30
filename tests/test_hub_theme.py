@@ -21,6 +21,11 @@ class ThemeTests(unittest.TestCase):
     def test_light_background(self):
         self.assertIn(b"#f4f5f7", theme.LIGHT_CSS)
 
+    def test_apply_accent_substitutes(self):
+        css = theme.apply_accent(theme.DARK_CSS, "#ff8800")
+        self.assertNotIn(b"#61b8ff", css)
+        self.assertIn(b"#ff8800", css)
+
 
 if __name__ == "__main__":
     unittest.main()
