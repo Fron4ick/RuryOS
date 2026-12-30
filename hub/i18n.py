@@ -32,6 +32,9 @@ TRANSLATIONS = {
     "сканирование сети": "network scanning",
     "тест пропускной способности": "throughput test",
     "API-клиент (внешний)": "API client (external)",
+    "LSP-сервер C# (внешний: dotnet tool)": "C# LSP server (external: dotnet tool)",
+    "adb, fastboot, sdkmanager (внешний)": "adb, fastboot, sdkmanager (external)",
+    "mongodb-bin (внешний) или rootless-контейнер": "mongodb-bin (external) or rootless container",
     # disks categories and descriptions
     "Файловые системы": "Filesystems",
     "Шифрование и тома": "Encryption and volumes",

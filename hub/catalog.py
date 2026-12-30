@@ -70,7 +70,9 @@ DEVELOPMENT = [
         ("JavaScript/TypeScript", "pnpm, vite, playwright, biome"),
         ("C и C++", "шаблоны проектов"),
         ("C#/.NET", "dotnet SDK, ASP.NET Core"),
+        ("csharp-ls", "LSP-сервер C# (внешний: dotnet tool)"),
         ("Java/Kotlin", "OpenJDK, Gradle, Maven, Kotlin"),
+        ("Android SDK", "adb, fastboot, sdkmanager (внешний)"),
     ]),
     ("Базы данных", [
         ("PostgreSQL", "psql"),
@@ -78,6 +80,7 @@ DEVELOPMENT = [
         ("SQLite", "sqlite3"),
         ("Valkey/Redis", "valkey-server"),
         ("DuckDB", "duckdb"),
+        ("MongoDB", "mongodb-bin (внешний) или rootless-контейнер"),
     ]),
     ("Контейнеры", [
         ("Podman", "rootless-контейнеры"),

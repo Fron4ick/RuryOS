@@ -85,6 +85,9 @@ class DevelopmentCatalogTests(unittest.TestCase):
         self.assertIn("Python", text)
         self.assertIn("Rust", text)
         self.assertIn("Базы данных", text)
+        self.assertIn("Android SDK", text)
+        self.assertIn("csharp-ls", text)
+        self.assertIn("MongoDB", text)
 
     def test_format_development_filter(self):
         text = catalog.format_development("podman")
