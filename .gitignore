@@ -10,6 +10,9 @@ migration-preview.json
 *.iso
 *.qcow2
 *.vhdx
+*.pkg.tar.zst
+*.pkg.tar.xz
+ruryos-release-*.zip
 .env
 
 # Приватный ключевой материал и незащищённые резервные копии (§38 ТЗ)
