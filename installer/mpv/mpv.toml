@@ -1,0 +1,19 @@
+schema = 1
+
+# R10-1-001 introduces the list. uosc (R10-1-003) and thumbfast (R10-1-004) are
+# scripts copied into scripts/, not packages; GLSL shaders (R10-1-008) are files.
+# Hardware decoding (R10-1-009), media keys (R10-1-010) and MIME associations
+# (R10-1-011) are configured in mpv.conf/input.conf and the mpv desktop entry.
+# R10-1-012 requires pinned versions, documented in scripts/ and shaders/ README.
+
+[packages]
+R10-1-002 = ["mpv"]
+R10-1-005 = ["ffmpeg"]
+R10-1-006 = ["yt-dlp"]
+R10-1-007 = ["libplacebo"]
+
+[commands]
+mpv = "mpv"
+ffmpeg = "ffmpeg"
+yt-dlp = "yt-dlp"
+libplacebo = "mpv"

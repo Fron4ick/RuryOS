@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Unit and integration tests
+        run: python -m unittest discover -s tests -v
+      - name: Registry and dashboard validation
+        run: python scripts/development/fron-dev validate
+      - name: Fron Hub integration checks
+        run: python hub/integration.py check
+      - name: Release material checks
+        run: python scripts/release/release_check.py

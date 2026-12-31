@@ -107,8 +107,8 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = ["M03-T03"]
-files = ["installer/preflight/install_plan.py", "installer/preflight/INSTALL-PLAN.md", "tests/test_install_plan.py"]
-evidence = ["development/test-reports/2026-12-08-storage-layout.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261212-2236-EKT-34-virtualbox.md"]
+files = ["installer/preflight/install_plan.py", "installer/preflight/INSTALL-PLAN.md", "installer/preflight/install_execute.py", "tests/test_install_plan.py", "tests/test_install_execute.py"]
+evidence = ["development/test-reports/2026-12-08-storage-layout.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261212-2236-EKT-34-virtualbox.md", "development/sessions/20261230-0102-EKT-65-install-execute.md", "development/sessions/20261230-0124-EKT-70-installer-vm-verify.md"]
 
 [tasks.M03-T05]
 title = "Автономность"
@@ -117,72 +117,92 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = ["M03-T02"]
-files = ["installer/preflight/install_journal.py", "installer/preflight/INSTALL-JOURNAL.md", "tests/test_install_journal.py", "installer/preflight/install_plan.py", "tests/test_install_plan.py", "installer/preflight/offline_kit.py", "tests/test_offline_kit.py", "installer/workstation/workstation.py", "tests/test_workstation.py"]
-evidence = ["development/test-reports/2026-12-08-install-journal.md", "development/sessions/20261208-1628-EKT-15-preview-journal.md", "development/sessions/20261208-1633-EKT-16-package-signatures.md", "development/sessions/20261208-1636-EKT-17-offline-kit.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261213-2122-EKT-35-workstation.md"]
+files = ["installer/preflight/install_journal.py", "installer/preflight/INSTALL-JOURNAL.md", "tests/test_install_journal.py", "installer/preflight/install_plan.py", "installer/preflight/install_execute.py", "tests/test_install_plan.py", "tests/test_install_execute.py", "installer/preflight/offline_kit.py", "tests/test_offline_kit.py", "installer/workstation/workstation.py", "tests/test_workstation.py"]
+evidence = ["development/test-reports/2026-12-08-install-journal.md", "development/sessions/20261208-1628-EKT-15-preview-journal.md", "development/sessions/20261208-1633-EKT-16-package-signatures.md", "development/sessions/20261208-1636-EKT-17-offline-kit.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261213-2122-EKT-35-workstation.md", "development/sessions/20261230-0102-EKT-65-install-execute.md", "development/sessions/20261230-0124-EKT-70-installer-vm-verify.md"]
 
 [tasks.M04-T01]
 title = "Графическая подсистема"
 section = "5.1"
-status = "BACKLOG"
+status = "HARDWARE_PENDING"
 weight = 3
 dimension = "implementation"
 depends = ["M03-T01"]
+files = ["installer/hardware/hardware.py", "installer/hardware/graphics.toml", "installer/hardware/README.md", "tests/test_hardware_power.py"]
+evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md"]
+blocker = "Требуется GIGABYTE GAMING A16 GA63H: проверить GPU, PRIME, CUDA, NVENC/NVDEC и оба ядра."
 
 [tasks.M04-T02]
 title = "Поддержка ноутбука"
 section = "5.2"
-status = "BACKLOG"
+status = "HARDWARE_PENDING"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/hardware/hardware.py", "installer/hardware/laptop.toml", "installer/hardware/README.md", "tests/test_hardware_power.py"]
+evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md"]
+blocker = "Требуется GIGABYTE GAMING A16 GA63H: проверить яркость, 165 Гц, Fn, звук, тачпад, дисплеи, сон и охлаждение."
 
 [tasks.M04-T03]
 title = "Прошивки"
 section = "5.3"
-status = "BACKLOG"
+status = "HARDWARE_PENDING"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/hardware/hardware.py", "installer/hardware/firmware.toml", "installer/hardware/README.md", "tests/test_hardware_power.py"]
+evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md"]
+blocker = "Требуется GA63H: сверить linux-firmware, AMD microcode, fwupd и доступность обновлений прошивок без автоматического BIOS."
 
 [tasks.M06-T01]
 title = "Производительность и энергопотребление"
 section = "6"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/power/power.py", "installer/power/power.toml", "installer/power/README.md", "tests/test_hardware_power.py"]
+evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md"]
+blocker = "Профили не применялись на GA63H; нужны проверка AMD P-State, sched_ext, температур и энергопотребления."
 
 [tasks.M07-T01]
 title = "Универсальная поддержка накопителей"
 section = "7"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/storage/README.md", "installer/storage/storage.py", "installer/storage/storage.toml", "tests/test_storage_formats.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
 
 [tasks.M07-T02]
 title = "Файловые системы"
 section = "7.1"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/storage/storage.toml", "installer/storage/storage.py", "installer/storage/README.md", "installer/devtools/toolkit.py", "tests/test_storage_formats.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
 
 [tasks.M07-T03]
 title = "Внешние устройства"
 section = "7.2"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/storage/storage.toml", "installer/storage/storage.py", "installer/storage/README.md", "installer/devtools/toolkit.py", "tests/test_storage_formats.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
 
 [tasks.M07-T04]
 title = "Поддержка файловых форматов"
 section = "8"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/formats/formats.toml", "installer/formats/formats.py", "installer/formats/README.md", "tests/test_storage_formats.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
 
 [tasks.M07-T05]
 title = "Обязательный комплект пользовательских приложений"
@@ -192,55 +212,67 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/workstation/workstation.py", "installer/workstation/workstation.toml", "installer/workstation/smoke.py", "installer/workstation/README.md", "tests/test_workstation.py", "development/decisions/0006-workstation-profile.md"]
-evidence = ["development/sessions/20261213-2122-EKT-35-workstation.md", "development/test-reports/2026-12-13-workstation.md"]
+evidence = ["development/sessions/20261213-2122-EKT-35-workstation.md", "development/test-reports/2026-12-13-workstation.md", "development/sessions/20261229-0056-EKT-59-vm-cosmic.md"]
 
 [tasks.M10-T01]
 title = "Мультимедийная система и конфигурация mpv"
 section = "10"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/mpv/README.md", "installer/mpv/mpv.py"]
+evidence = ["development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
 
 [tasks.M10-T02]
 title = "Компоненты"
 section = "10.1"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/mpv/mpv.toml", "installer/mpv/scripts/README.md", "installer/mpv/shaders/README.md", "installer/mpv/mpv.py"]
+evidence = ["development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
 
 [tasks.M10-T03]
 title = "Интерфейс проигрывателя"
 section = "10.2"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/mpv/mpv.conf", "installer/mpv/script-opts/uosc.conf", "installer/mpv/script-opts/thumbfast.conf"]
+evidence = ["development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
 
 [tasks.M10-T04]
 title = "Профили изображения"
 section = "10.3"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/mpv/profiles/native.conf", "installer/mpv/profiles/battery.conf", "installer/mpv/profiles/cinema.conf", "installer/mpv/profiles/restoration.conf", "installer/mpv/profiles/anime.conf", "installer/mpv/profiles/hdr.conf", "installer/mpv/profiles/maximum-quality.conf"]
+evidence = ["development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
 
 [tasks.M10-T05]
 title = "Горячие клавиши"
 section = "10.4"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/mpv/input.conf"]
+evidence = ["development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
 
 [tasks.M10-T06]
 title = "Технические требования"
 section = "10.5"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/mpv/mpv.py", "installer/mpv/mpv.conf", "installer/mpv/input.conf", "installer/mpv/README.md", "tests/test_mpv.py"]
+evidence = ["development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
 
 [tasks.M08-T01]
 title = "Современное терминальное окружение"
@@ -265,18 +297,22 @@ evidence = ["development/sessions/20261220-1548-EKT-39-fron.md"]
 [tasks.M09-T02]
 title = "Python"
 section = "12.2"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/python.py", "installer/devtools/python.toml", "installer/devtools/python.md", "templates/python/smoke.py", "tests/test_python_env.py", "tests/test_python_templates.py"]
+evidence = ["development/sessions/20261230-0053-EKT-64-python-gui.md"]
 
 [tasks.M09-T03]
 title = "Rust"
 section = "12.3"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/rust.py", "installer/devtools/rust.toml", "installer/devtools/rust.md", "templates/rust/smoke.py", "tests/test_rust_env.py", "tests/test_rust_templates.py"]
+evidence = ["development/sessions/20261230-0037-EKT-62-vm-verify.md"]
 
 [tasks.M09-T04]
 title = "C и C++"
@@ -291,82 +327,100 @@ evidence = ["development/sessions/20261220-1548-EKT-39-fron.md"]
 [tasks.M09-T05]
 title = "C# и .NET"
 section = "12.5"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/dotnet.py", "installer/devtools/dotnet.toml", "installer/devtools/dotnet.md", "tests/test_dotnet_env.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M09-T06]
 title = "JavaScript, TypeScript и веб-разработка"
 section = "12.6"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/javascript.py", "installer/devtools/javascript.toml", "installer/devtools/javascript.md", "templates/javascript/smoke.py", "tests/test_javascript_env.py", "tests/test_javascript_templates.py"]
+evidence = ["development/sessions/20261230-0037-EKT-62-vm-verify.md"]
 
 [tasks.M09-T07]
 title = "Java, Kotlin и Android"
 section = "12.7"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/java.py", "installer/devtools/java.toml", "installer/devtools/java.md", "tests/test_java_env.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261230-0043-EKT-63-java-kotlin-smoke.md"]
 
 [tasks.M09-T08]
 title = "Дополнительные языки"
 section = "12.8"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/languages.py", "installer/devtools/languages.toml", "installer/devtools/languages.md", "tests/test_languages_env.py"]
+evidence = ["development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
 
 [tasks.M09-T09]
 title = "Базы данных"
 section = "12.9"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/databases.py", "installer/devtools/databases.toml", "installer/devtools/databases.md", "tests/test_databases_env.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M09-T10]
 title = "Контейнеризация и виртуализация"
 section = "12.10"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/containers.py", "installer/devtools/containers.toml", "installer/devtools/containers.md", "tests/test_containers_env.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
 
 [tasks.M09-T11]
 title = "Сетевые инструменты"
 section = "12.11"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/network.py", "installer/devtools/network.toml", "installer/devtools/network.md", "tests/test_network_env.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M13-T01]
 title = "Нейросети и GPU-вычисления"
 section = "13"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/devtools/neural.py", "installer/devtools/neural.toml", "installer/devtools/neural.md", "tests/test_neural_env.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 
 [tasks.M12-T01]
 title = "Назначение"
 section = "14.1"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
+files = ["development/decisions/0011-fron-architecture.md", "development/decisions/0008-hub.md", "hub/fron.py"]
 
 [tasks.M12-T02]
 title = "Технологический стек"
 section = "14.2"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
+files = ["development/decisions/0011-fron-architecture.md", "development/decisions/0008-hub.md", "development/decisions/0007-fron.md"]
 
 [tasks.M12-T03]
 title = "Интерфейс"
@@ -375,8 +429,8 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["hub/monitor.py", "tests/test_hub_monitor.py", "hub/fron.py", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/README.md", "development/Fron.html", "development/fron-template.html", "development/decisions/0007-fron.md", "development/decisions/0008-hub.md"]
-evidence = ["development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261220-1558-EKT-40-hub.md", "development/sessions/20261220-1548-EKT-39-fron.md"]
+files = ["hub/monitor.py", "tests/test_hub_monitor.py", "hub/fron.py", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/README.md", "development/Fron.html", "hub/nav.py", "tests/test_hub_nav.py", "hub/theme.py", "tests/test_hub_theme.py", "hub/i18n.py", "tests/test_hub_i18n.py", "hub/accent.py", "tests/test_hub_accent.py", "hub/highlight.py", "tests/test_hub_highlight.py", "development/fron-template.html", "development/decisions/0007-fron.md", "development/decisions/0008-hub.md"]
+evidence = ["development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261220-1558-EKT-40-hub.md", "development/sessions/20261220-1548-EKT-39-fron.md", "development/sessions/20261231-0117-EKT-94-nav-i18n.md", "development/sessions/20261231-0120-EKT-95-headers-i18n.md", "development/sessions/20261231-0129-EKT-97-ui-i18n.md", "development/sessions/20261231-0131-EKT-98-i18n-vm.md"]
 
 [tasks.M12-T04]
 title = "Разделы приложения"
@@ -385,8 +439,8 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["hub/fron-upgrade", "hub/history.py", "hub/io.ruryos.fron.upgrade.policy", "tests/test_hub_upgrade.py", "development/decisions/0010-upgrade.md", "tests/test_hub_updates.py", "hub/fron-snapshots", "hub/io.ruryos.fron.snapshots.policy", "tests/test_hub_snapshots.py", "development/decisions/0009-snapshots.md", "hub/monitor.py", "tests/test_hub_monitor.py", "hub/fron.py", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/README.md"]
-evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1745-EKT-46-review.md", "development/sessions/20261220-1723-EKT-45-snapshots.md", "development/sessions/20261220-1636-EKT-44-services.md", "development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261220-1558-EKT-40-hub.md"]
+files = ["hub/fron-upgrade", "hub/history.py", "hub/io.ruryos.fron.upgrade.policy", "tests/test_hub_upgrade.py", "development/decisions/0010-upgrade.md", "tests/test_hub_updates.py", "hub/monitor.py", "tests/test_hub_monitor.py", "hub/fron.py", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/README.md", "hub/catalog.py", "tests/test_hub_catalog.py", "hub/fron-snapshots", "hub/io.ruryos.fron.snapshots.policy", "tests/test_hub_snapshots.py", "development/decisions/0009-snapshots.md"]
+evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1745-EKT-46-review.md", "development/sessions/20261220-1723-EKT-45-snapshots.md", "development/sessions/20261220-1636-EKT-44-services.md", "development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261220-1558-EKT-40-hub.md", "development/sessions/20261230-0156-EKT-76-hub-vm-verify.md"]
 
 [tasks.M12-T05]
 title = "Управление системой"
@@ -395,8 +449,8 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = ["M11-T01"]
-files = ["hub/fron-upgrade", "hub/history.py", "hub/io.ruryos.fron.upgrade.policy", "tests/test_hub_upgrade.py", "development/decisions/0010-upgrade.md", "hub/fron-snapshots", "hub/io.ruryos.fron.snapshots.policy", "tests/test_hub_snapshots.py", "development/decisions/0009-snapshots.md", "hub/fron.py", "hub/monitor.py", "tests/test_hub_monitor.py"]
-evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1745-EKT-46-review.md", "development/sessions/20261220-1723-EKT-45-snapshots.md", "development/sessions/20261220-1636-EKT-44-services.md", "development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1603-EKT-41-monitor.md"]
+files = ["hub/fron-upgrade", "hub/history.py", "hub/io.ruryos.fron.upgrade.policy", "tests/test_hub_upgrade.py", "development/decisions/0010-upgrade.md", "hub/fron-snapshots", "hub/io.ruryos.fron.snapshots.policy", "tests/test_hub_snapshots.py", "development/decisions/0009-snapshots.md", "hub/fron-power", "hub/io.ruryos.fron.power.policy", "tests/test_hub_power.py", "development/decisions/0011-power.md", "hub/fron.py", "hub/monitor.py", "tests/test_hub_monitor.py"]
+evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1745-EKT-46-review.md", "development/sessions/20261220-1723-EKT-45-snapshots.md", "development/sessions/20261220-1636-EKT-44-services.md", "development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261231-0033-EKT-86-management.md", "development/sessions/20261231-0103-EKT-91-power-polkit.md"]
 
 [tasks.M12-T06]
 title = "Требования к производительности Fron Hub"
@@ -405,56 +459,68 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["hub/monitor.py", "tests/test_hub_monitor.py"]
-evidence = ["development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md"]
+files = ["hub/monitor.py", "tests/test_hub_monitor.py", "hub/perf.py", "tests/test_hub_perf.py"]
+evidence = ["development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261231-0050-EKT-89-hub-perf.md", "development/sessions/20261231-0054-EKT-90-hub-perf-vm.md"]
 
 [tasks.M13-T02]
 title = "Режимы работы"
 section = "15.1"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["hub/assistant/__init__.py", "hub/assistant/config.py", "hub/assistant/secrets.py", "hub/assistant/view.py", "hub/fron.py", "tests/test_assistant.py", "tests/test_assistant_ui.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1309-EKT-55-assistant-ui.md"]
 
 [tasks.M13-T03]
 title = "Поддерживаемые провайдеры"
 section = "15.2"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = ["M13-T02"]
+files = ["hub/assistant/providers.py", "hub/assistant/secrets.py", "hub/assistant/view.py", "hub/fron.py", "tests/test_assistant.py", "tests/test_assistant_ui.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1309-EKT-55-assistant-ui.md"]
 
 [tasks.M13-T04]
 title = "Возможности помощника"
 section = "15.3"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["hub/assistant/rag.py", "hub/assistant/engine.py", "hub/assistant/view.py", "hub/fron.py", "hub/PKGBUILD", "hub/README.md", "tests/test_assistant.py", "tests/test_assistant_ui.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1309-EKT-55-assistant-ui.md"]
 
 [tasks.M13-T05]
 title = "Безопасность"
 section = "15.4"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["hub/assistant/safety.py", "hub/assistant/config.py", "hub/assistant/engine.py", "hub/assistant/view.py", "hub/fron.py", "tests/test_assistant.py", "tests/test_assistant_ui.py"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1309-EKT-55-assistant-ui.md"]
 
 [tasks.M12-T07]
 title = "Интеграция Fron Hub в COSMIC"
 section = "16"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
+files = ["hub/PKGBUILD", "hub/README.md", "hub/io.ruryos.Fron.metainfo.xml", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/integration.py", "hub/fron.py", "hub/help.py", "hub/welcome.py", "hub/shortcut.py", "development/decisions/0013-shortcut-applet.md", "tests/test_hub_integration.py", "tests/test_hub_help_welcome.py", "tests/test_hub_shortcut.py"]
+evidence = ["development/sessions/20261226-2257-EKT-51-fron-integration.md", "development/sessions/20261228-1309-EKT-55-assistant-ui.md", "development/sessions/20261229-0056-EKT-59-vm-cosmic.md", "development/sessions/20261229-2348-EKT-60-help-welcome.md", "development/sessions/20261230-0011-EKT-61-shortcut.md", "development/sessions/20261230-0037-EKT-62-vm-verify.md", "development/sessions/20261230-0053-EKT-64-python-gui.md"]
 
 [tasks.M07-T06]
 title = "Резервные и перспективные инструменты"
 section = "17"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 3
 dimension = "implementation"
 depends = []
+files = ["installer/reserve/reserve.py", "installer/reserve/reserve.toml", "installer/reserve/README.md", "tests/test_reserve.py"]
+evidence = ["development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md"]
 
 [tasks.M05-T01]
 title = "Надёжность и восстановление"
@@ -483,8 +549,8 @@ status = "IN_PROGRESS"
 weight = 5
 dimension = "implementation"
 depends = []
-files = ["cli/fronctl", "cli/__init__.py", "cli/main.py", "cli/archive.py", "cli/profiles.py", "cli/retention.py", "cli/README.md", "profiles/developer.toml", "profiles/workstation.toml", "installer/workstation/workstation.toml", "installer/workstation/workstation.py", "tests/test_workstation.py", "installer/virtualbox/workstation_bundle.py", "tests/test_workstation_bundle.py", "installer/virtualbox/verify_workstation.py", "development/decisions/0007-fron.md"]
-evidence = ["development/sessions/20261220-1548-EKT-39-fron.md", "development/sessions/20261213-2122-EKT-35-workstation.md"]
+files = ["cli/fronctl", "installer/workstation/workstation.toml", "installer/workstation/workstation.py", "tests/test_workstation.py", "cli/__init__.py", "cli/main.py", "cli/archive.py", "cli/profiles.py", "cli/retention.py", "cli/README.md", "profiles/developer.toml", "profiles/workstation.toml", "installer/virtualbox/workstation_bundle.py", "tests/test_workstation_bundle.py", "installer/virtualbox/verify_workstation.py", "development/decisions/0007-fron.md"]
+evidence = ["development/sessions/20261220-1548-EKT-39-fron.md", "development/sessions/20261213-2122-EKT-35-workstation.md", "development/sessions/20261229-0056-EKT-59-vm-cosmic.md"]
 
 [tasks.M00-T02]
 title = "Структура репозитория"
@@ -499,10 +565,12 @@ evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.m
 [tasks.M15-T01]
 title = "Автоматические тесты"
 section = "22.1"
-status = "BACKLOG"
+status = "VERIFIED"
 weight = 3
 dimension = "testing"
 depends = []
+files = [".github/workflows/ci.yml", "tests/test_automation.py", "tests/test_hub_integration.py", "hub/integration.py", "hub/PACKAGE.md", "scripts/release/release_check.py"]
+evidence = ["development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md"]
 
 [tasks.M16-T01]
 title = "Аппаратные тесты"
@@ -516,26 +584,32 @@ blocker = "Требуются целевой GA63H и загрузка подг�
 [tasks.M17-T01]
 title = "Измерение производительности"
 section = "23"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "testing"
 depends = []
+files = ["benchmarks/bench.py", "benchmarks/README.md", "tests/test_automation.py"]
+evidence = ["development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md"]
 
 [tasks.M18-T01]
 title = "Критерии приёмки"
 section = "24"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "release"
 depends = ["M15-T01","M16-T01","M17-T01"]
+files = ["development/ACCEPTANCE.md"]
+evidence = ["development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md"]
 
 [tasks.M18-T02]
 title = "Итоговые материалы"
 section = "25"
-status = "BACKLOG"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "release"
 depends = ["M18-T01"]
+files = ["development/RELEASE-MATERIALS.md", "scripts/release/release_check.py"]
+evidence = ["development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md"]
 
 [tasks.M00-T03]
 title = "Порядок выполнения работ"
@@ -550,18 +624,22 @@ evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.m
 [tasks.M14-T01]
 title = "Основные источники документации"
 section = "27"
-status = "BACKLOG"
+status = "ACCEPTED"
 weight = 3
 dimension = "documentation"
 depends = []
+files = ["installer/wiki/wiki.py", "installer/wiki/sources.toml", "installer/wiki/README.md", "tests/test_wiki.py"]
+evidence = ["development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md"]
 
 [tasks.M18-T03]
 title = "Главное требование"
 section = "28"
-status = "BACKLOG"
+status = "ACCEPTED"
 weight = 5
 dimension = "release"
 depends = []
+files = ["development/decisions/0013-workstation-principle.md"]
+evidence = ["development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md"]
 
 [tasks.M00-T04]
 title = "Основополагающий принцип"

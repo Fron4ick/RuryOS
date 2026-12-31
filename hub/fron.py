@@ -23,6 +23,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import monitor
 import history
+import catalog
+import help as help_text
+import highlight
+import i18n
+import nav
+import shortcut
+import welcome
+from accent import resolve as resolve_accent
+from assistant import view as assistant_view
 sys.path.append(str(ROOT))
 from installer.recovery.update_check import CRITICAL
 APP = Gtk.Application(application_id="io.ruryos.Fron")
@@ -46,33 +55,7 @@ CATALOG = [
     ("Darktable", "org.darktable.darktable", "darktable"),
     ("mpv", "mpv", "mpv"),
 ]
-CSS = b"""
-window, viewport, scrolledwindow {background:#171a1e;color:#e3e7ed;}
-label {color:#dae0e8;font-size:14px;}
-.side {background:#22262c;border-right:1px solid #44494f;padding:10px 0;}
-.page {padding:10px 14px;}
-.title {font-size:18px;font-weight:600;}
-.muted {color:#a7b2c1;font-size:13px;}
-.green {color:#8ac8fa;font-weight:bold;}
-.warn {color:#ffc57c;}
-.bad {color:#ff9797;}
-.card {background:#1d2126; border:1px solid #41464e; padding:9px;}
-.page button,.side button,entry {background:#30353d;border:1px solid #4b515a;
- border-radius:2px;box-shadow:none;padding:5px 10px;min-height:20px;}
-.side button {background:transparent;border:0;border-left:3px solid transparent;
- border-radius:0;padding:8px 12px;}
-.page button:hover,.side button:hover {background:#384658;}
-.side button.active {background:#284766;border-left-color:#61b8ff;}
-.side button.active label {color:white;}
-.section {background:#292e35;border-bottom:1px solid #4b515a;padding:6px 10px;}
-.strip {background:#21252a;padding:4px 9px;border-bottom:1px solid #31373e;}
-.mono {font-family:monospace;font-size:13px;}
-.even {background:#20242a;}
-.table label.mono {padding:0 6px;}
-.table label.hot {color:#ffd27a;}
-.table label.memory {color:#9bcaff;}
-.table button {border-radius:0;padding:2px 6px;}
-"""
+from theme import DARK_CSS, LIGHT_CSS, theme_css, apply_accent
 
 
 def box(vertical=False, spacing=12):
@@ -93,6 +76,15 @@ def button(text, call):
     return b
 
 
+def code_label(command):
+    """Monospace label with shell syntax highlighting (§14.3 code blocks)."""
+    widget = Gtk.Label(xalign=0, hexpand=True)
+    widget.add_css_class("mono")
+    widget.set_markup(highlight.highlight(command))
+    widget.set_selectable(True)
+    return widget
+
+
 def read():
     cmd = ["pacman", "-Q"]
     raw = subprocess.check_output(cmd, text=True, timeout=12, stderr=subprocess.DEVNULL)
@@ -110,9 +102,15 @@ class Panel:
     def __init__(self):
         self.window = Gtk.ApplicationWindow(application=APP, title="Fron Hub")
         self.window.set_default_size(1100, 710)
-        css = Gtk.CssProvider()
-        css.load_from_data(CSS)
-        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css, 600)
+        keys = Gtk.EventControllerKey.new()
+        keys.connect("key-pressed", self._on_key)
+        self.window.add_controller(keys)
+        self.lang = "ru"
+        self.dark_theme = True
+        self.css_provider = Gtk.CssProvider()
+        self.accent = resolve_accent()
+        self.css_provider.load_from_data(apply_accent(theme_css(self.dark_theme), self.accent))
+        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), self.css_provider, 600)
         shell = box(False, 0)
         self.window.set_child(shell)
         side = box(True, 1)
@@ -142,34 +140,47 @@ class Panel:
         self.charts = []
         self.timer = None
         self.last_sample = 0
-        for name in ("Обзор", "Ресурсы", "Диагностика", "Программы", "Пакеты", "Команды", "Службы", "Снимки"):
-            b = button(name, lambda n=name: self.go(n))
+        self.welcome_shown = False
+        self.history = nav.History()
+        self.favorites = nav.Favorites(Path.home() / ".config" / "ruryos" / "favorites.txt")
+        self.assistant = None
+        self.assistant_busy = False
+        self.assistant_result = None
+        self.assistant_question = ""
+        self.assistant_message = ""
+        for name in nav.SECTIONS:
+            b = button(i18n.tr(name, self.lang), lambda n=name: self.go(n))
             side.append(b)
-            icons = ["computer-symbolic", "utilities-system-monitor-symbolic", "emblem-system-symbolic",
-                     "view-grid-symbolic", "package-x-generic-symbolic", "utilities-terminal-symbolic", "system-run-symbolic", "document-revert-symbolic"]
+            icons = ["computer-symbolic", "utilities-system-monitor-symbolic", "speedometer-symbolic", "emblem-system-symbolic",
+                     "view-grid-symbolic", "package-x-generic-symbolic", "applications-development-symbolic", "utilities-terminal-symbolic", "preferences-system-symbolic", "input-keyboard-symbolic", "system-run-symbolic", "document-revert-symbolic",
+                     "drive-harddisk-symbolic", "emblem-documents-symbolic", "applications-multimedia-symbolic", "applications-science-symbolic", "help-browser-symbolic"]
             content = box()
             content.append(Gtk.Image(icon_name=icons[len(self.buttons)]))
-            content.append(label(name, "", True))
+            content.append(label(i18n.tr(name, self.lang), "", True))
             b.set_child(content)
             self.buttons[name] = b
         spacer = box()
         spacer.set_vexpand(True)
         side.append(spacer)
-        self.stamp = label("Загрузка…", "muted")
+        self.stamp = label(i18n.tr("Загрузка…", self.lang), "muted")
         self.stamp.set_margin_start(10)
         side.append(self.stamp)
-        self.refresh_button = button("Обновить данные", self.refresh)
+        self.refresh_button = button(i18n.tr("Обновить данные", self.lang), self.refresh)
         side.append(self.refresh_button)
         page = box(True, 9)
         page.add_css_class("page")
         shell.append(page)
         bar = box()
-        self.heading = label("Обзор", "title", True)
+        self.heading = label(i18n.tr("Обзор", self.lang), "title", True)
         bar.append(self.heading)
-        self.search = Gtk.SearchEntry(placeholder_text="Найти программу или пакет")
+        self.search = Gtk.SearchEntry(placeholder_text=i18n.tr("Найти программу или пакет", self.lang))
         self.search.set_size_request(290, -1)
         self.search.connect("search-changed", lambda _: self.render())
         bar.append(self.search)
+        bar.append(button(i18n.tr("Язык", self.lang), self.toggle_language))
+        bar.append(button(i18n.tr("Тема", self.lang), self.toggle_theme))
+        bar.append(button(i18n.tr("Назад", self.lang), self.go_back))
+        bar.append(button(i18n.tr("Справка", self.lang), self.show_help))
         page.append(bar)
         scroll = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
         self.body = box(True, 7)
@@ -183,7 +194,7 @@ class Panel:
 
     def refresh(self):
         self.refresh_button.set_sensitive(False)
-        self.stamp.set_text("Чтение системы…")
+        self.stamp.set_text(i18n.tr("Чтение системы…", self.lang))
         def worker():
             try:
                 data = read()
@@ -195,18 +206,62 @@ class Panel:
     def loaded(self, data):
         self.refresh_button.set_sensitive(True)
         if not data:
-            self.stamp.set_text("Ошибка чтения")
+            self.stamp.set_text(i18n.tr("Ошибка чтения", self.lang))
             return
         self.installed, self.groups, self.transaction = data
         self.stamp.set_text(datetime.datetime.now().strftime("Обновлено   %H:%M:%S"))
         self.render()
+        if not self.welcome_shown and welcome.should_show():
+            self.welcome_shown = True
+            self.show_welcome()
 
     def go(self, name):
+        self.history.visit(name)
         self.current = name
         self.search.set_text("")
         self.render()
         if name == "Диагностика" and not self.report and not self.busy:
             self.check(False)
+
+    def go_back(self):
+        previous = self.history.back()
+        if previous is None:
+            self.stamp.set_text(i18n.tr("Нет предыдущего раздела", self.lang))
+            return
+        self.current = previous
+        self.search.set_text("")
+        self.render()
+
+    def _on_key(self, controller, keyval, keycode, state):
+        """Fron Hub keyboard shortcuts (§14.3): Ctrl+F/Q/B/L/T."""
+        if not state & Gdk.ModifierType.CONTROL_MASK:
+            return False
+        key = (Gdk.keyval_name(keyval) or "").casefold()
+        if key == "f":
+            self.search.grab_focus()
+            return True
+        if key == "q":
+            self.window.close()
+            return True
+        if key == "b":
+            self.go_back()
+            return True
+        if key == "l":
+            self.toggle_language()
+            return True
+        if key == "t":
+            self.toggle_theme()
+            return True
+        return False
+
+    def toggle_theme(self):
+        self.dark_theme = not self.dark_theme
+        self.css_provider.load_from_data(apply_accent(theme_css(self.dark_theme), self.accent))
+        self.stamp.set_text(i18n.tr("Тёмная тема", self.lang) if self.dark_theme else i18n.tr("Светлая тема", self.lang))
+
+    def toggle_language(self):
+        self.lang = "en" if self.lang == "ru" else "ru"
+        self.render()
 
     def close(self, *_):
         if self.timer:
@@ -269,7 +324,7 @@ class Panel:
                     info.set_text(f"{used/2**30:.1f} из {total/2**30:.1f} ГиБ")
                 area.queue_draw()
         except (OSError, KeyError, ValueError, ZeroDivisionError):
-            self.stamp.set_text("Данные недоступны")
+            self.stamp.set_text(i18n.tr("Данные недоступны", self.lang))
         return True
 
     def resources(self):
@@ -332,10 +387,10 @@ class Panel:
 
     def diagnostics(self):
         row = box()
-        row.append(button("Проверить систему", lambda: self.check(False)))
-        row.append(button("Проверить зеркала и новости", lambda: self.check(True)))
+        row.append(button(i18n.tr("Проверить систему", self.lang), lambda: self.check(False)))
+        row.append(button(i18n.tr("Проверить зеркала и новости", self.lang), lambda: self.check(True)))
         if self.report and not self.busy:
-            row.append(button("Сохранить отчёт", self.save))
+            row.append(button(i18n.tr("Сохранить отчёт", self.lang), self.save))
         row.set_sensitive(not self.busy)
         self.body.append(row)
         if self.notice:
@@ -370,9 +425,9 @@ class Panel:
             context = self.window.get_display().get_app_launch_context()
             context.unsetenv("GSK_RENDERER")
             info.launch([], context)
-            self.stamp.set_text("Запуск · " + name)
+            self.stamp.set_text(i18n.tr("Запуск · ", self.lang) + name)
         except GLib.Error:
-            self.stamp.set_text("Ошибка запуска")
+            self.stamp.set_text(i18n.tr("Ошибка запуска", self.lang))
 
     def process_sample(self):
         try:
@@ -451,12 +506,12 @@ class Panel:
         dialog.set_child(panel)
         panel.append(label(f"{name}   ·   PID {pid}   ·   {state}", "green"))
         panel.append(label(f"CPU {cpu:.1f}%    RSS {rss/2**20:.1f} МиБ    Потоки {threads}", "mono"))
-        panel.append(label("Запуск " + time.strftime("%d.%m.%Y %H:%M:%S", time.localtime(born))))
+        panel.append(label(i18n.tr("Запуск ", self.lang) + time.strftime("%d.%m.%Y %H:%M:%S", time.localtime(born))))
         message = label("SIGTERM может привести к потере несохранённых данных.")
         panel.append(message)
         actions = box()
         panel.append(actions)
-        actions.append(button("Закрыть", dialog.close))
+        actions.append(button(i18n.tr("Закрыть", self.lang), dialog.close))
 
         def verify():
             proc = psutil.Process(pid)
@@ -475,15 +530,15 @@ class Panel:
                     os.close(fd)
                 message.set_text("SIGTERM отправлен. Проверьте состояние в таблице.")
             except (OSError, psutil.Error):
-                message.set_text("Сигнал не отправлен. Процесс изменился или недоступен.")
+                message.set_text(i18n.tr("Сигнал не отправлен. Процесс изменился или недоступен.", self.lang))
 
-        send = button("Завершить (SIGTERM)", terminate)
+        send = button(i18n.tr("Завершить (SIGTERM)", self.lang), terminate)
         actions.append(send)
         try:
             verify()
         except (OSError, psutil.Error):
             send.set_sensitive(False)
-            message.set_text("Завершение недоступно для этого процесса.")
+            message.set_text(i18n.tr("Завершение недоступно для этого процесса.", self.lang))
         dialog.present()
 
     def filter_rows(self, entry):
@@ -492,7 +547,7 @@ class Panel:
 
     def pause_rows(self, toggle):
         self.frozen = toggle.get_active()
-        toggle.set_label("Продолжить" if self.frozen else "Пауза")
+        toggle.set_label(i18n.tr("Продолжить", self.lang) if self.frozen else i18n.tr("Пауза", self.lang))
 
     def overview(self):
         info = box()
@@ -507,10 +562,10 @@ class Panel:
         self.resources()
         self.body.append(self.summary)
         tools = box()
-        tools.append(label("Процессы", "green"))
+        tools.append(label(i18n.tr("Процессы", self.lang), "green"))
         self.counter = label("", "muted", True)
         tools.append(self.counter)
-        entry = Gtk.Entry(placeholder_text="Имя процесса или PID", text=self.proc_filter)
+        entry = Gtk.Entry(placeholder_text=i18n.tr("Имя процесса или PID", self.lang), text=self.proc_filter)
         entry.set_width_chars(23)
         entry.connect("changed", self.filter_rows)
         tools.append(entry)
@@ -556,8 +611,8 @@ class Panel:
         heading.append(label("Snapper   /   root", "green", True))
         heading.append(label(f"Свободно на /   {shutil.disk_usage('/').free / 2**30:.1f} ГиБ", "mono"))
         self.body.append(heading)
-        self.body.append(label("Снимок корневого подтома Btrfs не заменяет резервную копию личных файлов."))
-        self.body.append(label("Для новых снимков действует очистка Snapper по количеству (number).", "muted"))
+        self.body.append(label(i18n.tr("Снимок корневого подтома Btrfs не заменяет резервную копию личных файлов.", self.lang)))
+        self.body.append(label(i18n.tr("Для новых снимков действует очистка Snapper по количеству (number).", self.lang), "muted"))
         bar = box()
         self.body.append(bar)
         for verb, text in (("list", "Показать снимки"), ("create", "Создать снимок…")):
@@ -628,7 +683,7 @@ class Panel:
         bar = box()
         user = Gtk.CheckButton(label="Мои службы", active=getattr(self, "user_scope", True))
         failed = Gtk.CheckButton(label="Только сбои")
-        query = Gtk.Entry(placeholder_text="Имя или описание службы", hexpand=True)
+        query = Gtk.Entry(placeholder_text=i18n.tr("Имя или описание службы", self.lang), hexpand=True)
         status = label("", "mono")
         result = label("", "green")
         listing = box(True, 2)
@@ -680,12 +735,12 @@ class Panel:
             panel.append(desc)
             panel.append(label("   /   ".join(item[k] for k in ("active", "sub", "state")), "mono"))
             actions = box()
-            actions.append(button("Закрыть", window.close))
+            actions.append(button(i18n.tr("Закрыть", self.lang), window.close))
             own = Path("/proc/self/cgroup").read_text().strip().split("/")
             if (user.get_active() and name not in own and not progress[0]
                     and re.fullmatch(r"[a-zA-Z0-9_:][a-zA-Z0-9_:@.-]*\.service", name)
                     and not name.endswith("@.service")):
-                panel.append(label("Действие затронет текущий сеанс. Автозапуск не изменится."))
+                panel.append(label(i18n.tr("Действие затронет текущий сеанс. Автозапуск не изменится.", self.lang)))
                 def apply(verb):
                     window.destroy()
                     load(verb, name)
@@ -697,7 +752,7 @@ class Panel:
                         continue
                     actions.append(button(text, lambda v=verb: apply(v)))
             else:
-                panel.append(label("Доступен только просмотр.", "muted"))
+                panel.append(label(i18n.tr("Доступен только просмотр.", self.lang), "muted"))
             panel.append(actions)
             window.present()
 
@@ -708,7 +763,7 @@ class Panel:
             self.user_scope = local = user.get_active()
             bar.set_sensitive(False)
             listing.set_sensitive(False)
-            result.set_text("Запрос к systemd…")
+            result.set_text(i18n.tr("Запрос к systemd…", self.lang))
             base = ["/usr/bin/systemctl", "--no-pager", "--no-ask-password",
                     "--user" if local else "--system"]
 
@@ -755,9 +810,9 @@ class Panel:
         user.connect("toggled", lambda _: load())
         failed.connect("toggled", draw)
         query.connect("changed", draw)
-        for widget in (user, failed, query, button("Обновить список", load)):
+        for widget in (user, failed, query, button(i18n.tr("Обновить список", self.lang), load)):
             bar.append(widget)
-        for widget in (bar, status, result, label("Служба   /   Состояние   /   Подсостояние   /   Файл юнита", "muted"), listing):
+        for widget in (bar, status, result, label(i18n.tr("Служба   /   Состояние   /   Подсостояние   /   Файл юнита", self.lang), "muted"), listing):
             self.body.append(widget)
         load()
 
@@ -866,7 +921,7 @@ class Panel:
         if not ready or Path("/run/reboot-required").exists():
             line += "    ·    Требуется перезагрузка"
         self.body.append(label(line, "muted" if ready else "hot"))
-        query = Gtk.Entry(placeholder_text="Поиск по истории последней транзакции")
+        query = Gtk.Entry(placeholder_text=i18n.tr("Поиск по истории последней транзакции", self.lang))
         self.body.append(query)
         output = label("", "mono")
         output.set_selectable(True)
@@ -885,14 +940,14 @@ class Panel:
     def package_review(self):
         controls = box()
         busy = getattr(self, "updating", False) or getattr(self, "snapshot_busy", False)
-        check = button("Проверить обновления", self.check_updates)
+        check = button(i18n.tr("Проверить обновления", self.lang), self.check_updates)
         check.set_sensitive(not busy)
         controls.append(check)
         controls.append(label(getattr(self, "update_text", "Репозитории pacman · без установки"), "mono", True))
         self.body.append(controls)
         if not getattr(self, "review", None):
             if Path("/usr/local/libexec/fron-history").is_file():
-                action = button("История pacman…", self.request_history)
+                action = button(i18n.tr("История pacman…", self.lang), self.request_history)
                 action.set_sensitive(not busy and not getattr(self, "history_pending", False))
                 controls.append(action)
                 if getattr(self, "history_notice", ""):
@@ -900,10 +955,10 @@ class Panel:
             if not busy:
                 self.history()
             return
-        create = button("Только снимок…", lambda: self.run_snapshot("create", True))
+        create = button(i18n.tr("Только снимок…", self.lang), lambda: self.run_snapshot("create", True))
         create.set_sensitive(not busy)
         controls.append(create)
-        upgrade = button("Обновить систему…", self.upgrade)
+        upgrade = button(i18n.tr("Обновить систему…", self.lang), self.upgrade)
         upgrade.set_sensitive(not busy and Path("/usr/local/libexec/fron-upgrade").is_file())
         controls.append(upgrade)
         if self.preparation:
@@ -914,12 +969,12 @@ class Panel:
         summary.append(label(f"Свободно на /   {shutil.disk_usage('/').free / 2**30:.1f} ГиБ", "mono"))
         self.body.append(summary)
         if self.review["Важные"]:
-            self.body.append(label("Затронуты системные компоненты. Проверьте новости Arch и CachyOS перед обновлением.", "hot"))
-        self.body.append(label("Полное обновление создаст новый снимок / и запросит подтверждение pacman. Фильтр влияет только на список.", "muted"))
+            self.body.append(label(i18n.tr("Затронуты системные компоненты. Проверьте новости Arch и CachyOS перед обновлением.", self.lang), "hot"))
+        self.body.append(label(i18n.tr("Полное обновление создаст новый снимок / и запросит подтверждение pacman. Фильтр влияет только на список.", self.lang), "muted"))
         bar = box()
         self.group_filter = Gtk.DropDown.new_from_strings(["Все пакеты", *self.review])
         self.group_filter.set_selected(self.review_group)
-        self.update_filter = Gtk.Entry(placeholder_text="Пакет или версия", text=self.review_filter, hexpand=True)
+        self.update_filter = Gtk.Entry(placeholder_text=i18n.tr("Пакет или версия", self.lang), text=self.review_filter, hexpand=True)
         bar.append(self.group_filter)
         bar.append(self.update_filter)
         self.body.append(bar)
@@ -931,6 +986,299 @@ class Panel:
         self.filter_updates()
         self.body.append(self.update_output)
 
+    def run_power(self, verb, profile=None):
+        if getattr(self, "power_busy", False):
+            return
+        self.power_busy = True
+        self.power_message = "Ожидание Polkit…"
+        self.render()
+
+        def done(message, profile_name):
+            self.power_busy = False
+            self.power_message = time.strftime("%H:%M:%S   ·   ") + message
+            if profile_name:
+                self.power_profile = profile_name
+            if self.current == "Управление" and not self.search.get_text():
+                self.render()
+
+        def worker():
+            argv = ["/usr/bin/pkexec", "--disable-internal-agent",
+                    "/usr/local/libexec/fron-power", verb]
+            if profile:
+                argv.append(profile)
+            message, name = "Нет ответа помощника.", None
+            try:
+                result = subprocess.run(argv, capture_output=True, timeout=60)
+                if result.returncode == 126:
+                    message = "Действие отменено."
+                elif result.returncode == 127:
+                    message = "Нет авторизации. Проверьте агент Polkit и установку помощника."
+                elif result.returncode:
+                    message = "Профиль не подтверждён."
+                else:
+                    name = json.loads(result.stdout)["profile"]
+                    message = f"Профиль: {name}"
+            except (OSError, subprocess.TimeoutExpired, ValueError, KeyError):
+                message = "Нет ответа помощника."
+                name = None
+            GLib.idle_add(done, message, name)
+        threading.Thread(target=worker, daemon=True).start()
+
+    def management_page(self):
+        header = box()
+        header.add_css_class("section")
+        header.append(label(i18n.tr("Управление системой", self.lang), "green", True))
+        header.append(label(i18n.tr("Действия §14.5; системные операции выполняются через Polkit.", self.lang), "muted"))
+        self.body.append(header)
+        self.body.append(label(i18n.tr("Профиль питания", self.lang), "green", True))
+        profile_row = box()
+        for display, ident in (("Eco", "power-saver"), ("Balanced", "balanced"), ("Performance", "performance")):
+            action = button(display, lambda i=ident: self.run_power("set", i))
+            action.set_sensitive(not getattr(self, "power_busy", False))
+            profile_row.append(action)
+        refresh = button(i18n.tr("Показать", self.lang), lambda: self.run_power("get"))
+        refresh.set_sensitive(not getattr(self, "power_busy", False))
+        profile_row.append(refresh)
+        self.body.append(profile_row)
+        status = getattr(self, "power_message", "Измените профиль питания; действие подтверждается в Polkit.")
+        self.body.append(label(status, "green"))
+        self.body.append(label(i18n.tr("Быстрые действия", self.lang), "green", True))
+        quick = box()
+        for caption, target in (("Создать снимок…", "Снимки"), ("Проверить обновления", "Пакеты"),
+                                ("Диагностика", "Диагностика"), ("Службы", "Службы")):
+            quick.append(button(caption, lambda t=target: self.go(t)))
+        self.body.append(quick)
+        self.body.append(label(i18n.tr("Остальные действия описаны ниже; установка/удаление и восстановление выполняются через fronctl.", self.lang), "muted"))
+        text = catalog.format_management(self.search.get_text().strip(), self.lang)
+        if not text:
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
+            return
+        output = label(text, "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
+    def hotkeys_page(self):
+        header = box()
+        header.add_css_class("section")
+        header.append(label(i18n.tr("Горячие клавиши", self.lang), "green", True))
+        header.append(label(i18n.tr("Сочетания mpv §10.4 и приложений по умолчанию.", self.lang), "muted"))
+        self.body.append(header)
+        text = catalog.format_hotkeys(self.search.get_text().strip(), self.lang)
+        if not text:
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
+            return
+        output = label(text, "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
+    def performance_page(self):
+        header = box()
+        header.add_css_class("section")
+        header.append(label(i18n.tr("Производительность", self.lang), "green", True))
+        header.append(label(i18n.tr("Профили питания и планировщики §6.", self.lang), "muted"))
+        self.body.append(header)
+        text = catalog.format_performance(self.search.get_text().strip(), self.lang)
+        if not text:
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
+            return
+        output = label(text, "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
+    def development_page(self):
+        header = box()
+        header.add_css_class("section")
+        header.append(label(i18n.tr("Разработка", self.lang), "green", True))
+        header.append(label(i18n.tr("Языки, базы данных, контейнеры и сетевые инструменты §12.", self.lang), "muted"))
+        self.body.append(header)
+        text = catalog.format_development(self.search.get_text().strip(), self.lang)
+        if not text:
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
+            return
+        output = label(text, "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
+    def disks_page(self):
+        header = box()
+        header.add_css_class("section")
+        header.append(label(i18n.tr("Диски", self.lang), "green", True))
+        header.append(label(i18n.tr("Файловые системы, тома и внешние устройства §7.", self.lang), "muted"))
+        self.body.append(header)
+        text = catalog.format_disks(self.search.get_text().strip(), self.lang)
+        if not text:
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
+            return
+        output = label(text, "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
+    def multimedia_page(self):
+        header = box()
+        header.add_css_class("section")
+        header.append(label(i18n.tr("Мультимедиа", self.lang), "green", True))
+        header.append(label(i18n.tr("Профили mpv, скрипты, шейдеры и кодеки §10.", self.lang), "muted"))
+        self.body.append(header)
+        text = catalog.format_multimedia(self.search.get_text().strip(), self.lang)
+        if not text:
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
+            return
+        output = label(text, "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
+    def wiki_page(self):
+        header = box()
+        header.add_css_class("section")
+        header.append(label("Wiki", "green", True))
+        header.append(label(i18n.tr("Офлайн-база знаний: основные источники документации §27.", self.lang), "muted"))
+        self.body.append(header)
+        text = catalog.format_wiki(self.search.get_text().strip())
+        if not text:
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
+            return
+        output = label(text, "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
+    def experimental_page(self):
+        header = box()
+        header.add_css_class("section")
+        header.append(label(i18n.tr("Экспериментальные технологии", self.lang), "green", True))
+        header.append(label(i18n.tr("Каталог §17: описание, установка, удаление и ограничения.", self.lang), "muted"))
+        self.body.append(header)
+        text = catalog.format_reserve(self.search.get_text().strip())
+        if not text:
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
+            return
+        output = label(text, "mono")
+        output.set_selectable(True)
+        output.set_wrap(True)
+        self.body.append(output)
+
+    def assistant_page(self):
+        if self.assistant is None:
+            try:
+                from assistant.engine import Assistant
+                self.assistant = Assistant(ROOT)
+            except Exception as exc:
+                self.body.append(label(i18n.tr("Помощник недоступен: ", self.lang) + type(exc).__name__, "bad"))
+                return
+        config = self.assistant.config
+        header = box()
+        header.add_css_class("section")
+        header.append(label(i18n.tr("Помощник", self.lang), "green", True))
+        header.append(label("AI только читает данные и предлагает команды; Fron Hub не исполняет их автоматически.", "muted"))
+        self.body.append(header)
+        self.body.append(label(assistant_view.status(config, self.lang), "mono"))
+        settings = box()
+        mode_choices = assistant_view.modes(self.lang)
+        mode_drop = Gtk.DropDown.new_from_strings([title for _, title in mode_choices])
+        keys = [key for key, _ in mode_choices]
+        mode_drop.set_selected(keys.index(config.get("mode", "disabled")) if config.get("mode") in keys else 0)
+        provider_choices = assistant_view.providers()
+        provider_ids = [key for key, _ in provider_choices]
+        provider_drop = Gtk.DropDown.new_from_strings([title for _, title in provider_choices])
+        provider_drop.set_selected(provider_ids.index(config["provider"]) if config.get("provider") in provider_ids else 0)
+        model_entry = Gtk.Entry(placeholder_text=i18n.tr("Модель (например, llama3 или gpt-4o-mini)", self.lang),
+                                text=config.get("model", ""), hexpand=True)
+
+        def save_settings():
+            mode = keys[mode_drop.get_selected()]
+            provider = provider_ids[provider_drop.get_selected()]
+            try:
+                assistant_view.update_settings(self.assistant, mode, provider, model_entry.get_text())
+                self.assistant_message = "Настройки сохранены"
+                self.assistant_result = None
+            except (OSError, ValueError) as exc:
+                self.assistant_message = "Ошибка настроек: " + str(exc)
+            self.render()
+
+        settings.append(label(i18n.tr("Режим", self.lang), "muted"))
+        settings.append(mode_drop)
+        settings.append(label(i18n.tr("Провайдер", self.lang), "muted"))
+        settings.append(provider_drop)
+        settings.append(model_entry)
+        settings.append(button(i18n.tr("Применить", self.lang), save_settings))
+        self.body.append(settings)
+        if self.assistant_message:
+            self.body.append(label(self.assistant_message, "muted"))
+        consents = config.get("privacy", {})
+        consent_row = box()
+        for key, title in assistant_view.consent_labels(self.lang):
+            check = Gtk.CheckButton(label=title)
+            check.set_active(bool(consents.get(key)))
+
+            def consent_toggled(btn, consent=key):
+                try:
+                    self.assistant.set_consent(consent, btn.get_active())
+                    self.assistant_message = "Согласие обновлено"
+                except (OSError, ValueError) as exc:
+                    self.assistant_message = "Ошибка сохранения согласия: " + str(exc)
+                self.render()
+
+            check.connect("toggled", consent_toggled)
+            consent_row.append(check)
+        self.body.append(label(i18n.tr("Согласия для удалённых API (локальные запросы их не требуют)", self.lang), "muted"))
+        self.body.append(consent_row)
+        ask_row = box()
+        self.assistant_input = Gtk.Entry(placeholder_text=i18n.tr("Вопрос по системе или документации", self.lang),
+                                         text=self.assistant_question, hexpand=True)
+        self.assistant_input.connect("changed", lambda entry: setattr(self, "assistant_question", entry.get_text()))
+        self.assistant_input.connect("activate", lambda _: self.ask_assistant())
+        ask_row.append(self.assistant_input)
+        ask_button = button(i18n.tr("Спросить", self.lang), self.ask_assistant)
+        ask_button.set_sensitive(not self.assistant_busy)
+        ask_row.append(ask_button)
+        self.body.append(ask_row)
+        if self.assistant_busy:
+            self.body.append(label(i18n.tr("Подготовка ответа…", self.lang), "muted"))
+            return
+        if self.assistant_result is not None:
+            output = label(assistant_view.format_result(self.assistant_result), "mono")
+            output.set_selectable(True)
+            output.set_wrap(True)
+            self.body.append(output)
+        else:
+            self.body.append(label(i18n.tr("Задайте вопрос. В режиме «Отключён» ответ строится только по локальной документации проекта.", self.lang), "muted"))
+
+    def ask_assistant(self):
+        if self.assistant_busy or self.assistant is None:
+            return
+        question = self.assistant_question.strip()
+        if not question:
+            self.assistant_message = "Введите вопрос."
+            self.render()
+            return
+        self.assistant_busy = True
+        self.assistant_message = ""
+        self.assistant_result = None
+        self.render()
+        assistant = self.assistant
+
+        def worker():
+            try:
+                result = assistant.ask(question)
+            except Exception as exc:
+                result = {"ok": False, "error": "Ошибка помощника: " + type(exc).__name__,
+                          "sources": [], "source_refs": "", "scenarios": [], "needs_consent": [], "facts": {}}
+            GLib.idle_add(self.assistant_ready, result)
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def assistant_ready(self, result):
+        self.assistant_busy = False
+        self.assistant_result = result
+        if self.current == "Помощник" and not self.search.get_text():
+            self.render()
+
     def render(self):
         self.close()
         self.charts.clear()
@@ -938,9 +1286,36 @@ class Panel:
             self.body.remove(child)
         q = self.search.get_text().strip().casefold()
         page = "Поиск" if q else self.current
-        self.heading.set_text(page)
+        self.heading.set_text(i18n.tr(page, self.lang))
         for key, b in self.buttons.items():
             (b.add_css_class if key == page else b.remove_css_class)("active")
+        if page == "Экспериментальные":
+            self.experimental_page()
+            return
+        if page == "Wiki":
+            self.wiki_page()
+            return
+        if page == "Мультимедиа":
+            self.multimedia_page()
+            return
+        if page == "Разработка":
+            self.development_page()
+            return
+        if page == "Диски":
+            self.disks_page()
+            return
+        if page == "Горячие клавиши":
+            self.hotkeys_page()
+            return
+        if page == "Производительность":
+            self.performance_page()
+            return
+        if page == "Управление":
+            self.management_page()
+            return
+        if page == "Помощник":
+            self.assistant_page()
+            return
         if not self.groups:
             return
         if page == "Снимки":
@@ -976,7 +1351,7 @@ class Panel:
                 self.body.append(grid)
         if page == "Пакеты":
             self.package_review()
-            self.body.append(label("Пакеты профиля", "green"))
+            self.body.append(label(i18n.tr("Пакеты профиля", self.lang), "green"))
         if page in ("Пакеты", "Поиск"):
             for group, names in self.groups.items():
                 for name in names:
@@ -986,6 +1361,14 @@ class Panel:
                         row.append(label(group, "muted"))
                         row.append(label(self.installed.get(name, "Не установлен")))
                         self.body.append(row)
+        if page == "Команды" and not q and self.favorites.list():
+            self.body.append(label(i18n.tr("Избранное", self.lang), "green", True))
+            for command in self.favorites.list():
+                row = box()
+                row.append(code_label(command))
+                row.append(button("☆", lambda c=command: self.toggle_favorite(c)))
+                row.append(button(i18n.tr("Копировать", self.lang), lambda c=command: self.copy(c)))
+                self.body.append(row)
         if page in ("Команды", "Поиск"):
             for action, title in (("status", "Состояние профиля"), ("plan", "План изменений"),
                                   ("doctor", "Диагностика"), ("benchmark", "Скорость поиска"),
@@ -995,15 +1378,78 @@ class Panel:
                     continue
                 row = box()
                 row.append(label(title, "", True))
-                row.append(label(command, "green"))
-                row.append(button("Копировать", lambda c=command: self.copy(c)))
+                row.append(code_label(command))
+                star = "★" if self.favorites.contains(command) else "☆"
+                row.append(button(star, lambda c=command: self.toggle_favorite(c)))
+                row.append(button(i18n.tr("Копировать", self.lang), lambda c=command: self.copy(c)))
                 self.body.append(row)
         if not self.body.get_first_child():
-            self.body.append(label("Совпадений нет", "muted"))
+            self.body.append(label(i18n.tr("Совпадений нет", self.lang), "muted"))
 
     def copy(self, command):
         self.window.get_clipboard().set(command)
-        self.stamp.set_text("Скопировано")
+        self.stamp.set_text(i18n.tr("Скопировано", self.lang))
+
+    def toggle_favorite(self, command):
+        if self.favorites.contains(command):
+            self.favorites.remove(command)
+        else:
+            self.favorites.add(command)
+        self.render()
+
+    def show_help(self):
+        window = Gtk.Window(title=help_text.title(self.current, self.lang), modal=True, transient_for=self.window)
+        window.set_default_size(520, 420)
+        page = box(True, 10)
+        page.set_margin_start(14)
+        page.set_margin_end(14)
+        page.set_margin_top(14)
+        page.set_margin_bottom(14)
+        page.append(label(help_text.title(self.current, self.lang), "title", True))
+        content = label(help_text.text_for(self.current, self.lang))
+        content.set_wrap(True)
+        content.set_selectable(True)
+        content.set_xalign(0)
+        content.set_yalign(0)
+        scroll = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
+        scroll.set_child(content)
+        page.append(scroll)
+        hotkey = shortcut.availability()
+        if hotkey["available"]:
+            page.append(label(i18n.tr("Глобальная горячая клавиша: доступна (cosmic-config найден)", self.lang), "muted"))
+        else:
+            page.append(label(i18n.tr("Глобальная горячая клавиша: недоступна — ", self.lang) + "; ".join(hotkey["reasons"]), "muted"))
+        page.append(button(i18n.tr("Закрыть", self.lang), window.close))
+        window.set_child(page)
+        window.present()
+
+    def show_welcome(self):
+        summary = ""
+        report = self.report
+        if isinstance(report, dict) and isinstance(report.get("checks"), dict):
+            checks = report["checks"]
+            passed = sum(1 for value in checks.values() if value is True)
+            summary = "проверок пройдено {}/{}".format(passed, len(checks))
+        text = welcome.build_welcome(len(self.installed), self.groups, summary, self.lang)
+        window = Gtk.Window(title="Fron Hub — первый запуск", modal=True, transient_for=self.window)
+        window.set_default_size(560, 460)
+        page = box(True, 10)
+        page.set_margin_start(14)
+        page.set_margin_end(14)
+        page.set_margin_top(14)
+        page.set_margin_bottom(14)
+        page.append(label(i18n.tr("Добро пожаловать", self.lang), "title", True))
+        content = label(text)
+        content.set_wrap(True)
+        content.set_selectable(True)
+        content.set_xalign(0)
+        content.set_yalign(0)
+        scroll = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
+        scroll.set_child(content)
+        page.append(scroll)
+        page.append(button(i18n.tr("Начать работу", self.lang), lambda: (welcome.mark_shown(), window.close())))
+        window.set_child(page)
+        window.present()
 
 
 def activate(app):

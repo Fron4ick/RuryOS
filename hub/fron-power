@@ -1,0 +1,39 @@
+#!/usr/bin/python3 -I
+"""Fixed operations for the power profile (§14.5). Installed root-owned.
+
+Only "get" and "set <profile>" with a fixed whitelist are accepted; the GUI
+never passes arbitrary commands or paths to this helper.
+"""
+import json
+import os
+import subprocess
+import sys
+
+
+PROFILES = ("power-saver", "balanced", "performance")
+
+
+def ppctl(*args):
+    return subprocess.check_output(
+        ["/usr/bin/powerprofilesctl", *args],
+        env={"PATH": "/usr/bin", "LC_ALL": "C.UTF-8"}, timeout=30)
+
+
+def main():
+    args = sys.argv[1:]
+    if os.getuid() != 0:
+        return 64
+    if args == ["get"]:
+        profile = ppctl("get").decode().strip()
+        print(json.dumps({"profile": profile, "available": list(PROFILES)}))
+        return 0
+    if len(args) == 2 and args[0] == "set" and args[1] in PROFILES:
+        ppctl("set", args[1])
+        profile = ppctl("get").decode().strip()
+        print(json.dumps({"profile": profile}))
+        return 0
+    return 64
+
+
+if __name__ == "__main__":
+    sys.exit(main())

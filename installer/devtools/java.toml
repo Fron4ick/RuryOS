@@ -1,0 +1,16 @@
+schema = 1
+
+# R12-7-001 introduces the list. android-tools provides both adb and fastboot, so
+# R12-7-007 and R12-7-008 share the package. R12-7-011 and R12-7-012 are documented
+# in java.md.
+
+[packages]
+R12-7-002 = ["jdk-openjdk"]
+R12-7-003 = ["gradle"]
+R12-7-004 = ["maven"]
+R12-7-005 = ["kotlin"]
+R12-7-006 = ["android-sdk-build-tools"]
+R12-7-007 = ["android-tools"]
+R12-7-008 = ["android-tools"]
+R12-7-009 = ["android-sdk-cmdline-tools-latest"]
+R12-7-010 = ["android-studio"]

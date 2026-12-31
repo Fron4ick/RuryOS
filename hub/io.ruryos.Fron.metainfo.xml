@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.ruryos.Fron</id>
+  <name>Fron Hub</name>
+  <summary>Центр управления рабочей станцией RuryOS</summary>
+  <description>
+    <p>
+      Fron Hub объединяет системную справку, локальную Wiki, каталог приложений,
+      диагностику, управление профилями, обновление, резервное копирование и
+      восстановление рабочей станции RuryOS.
+    </p>
+  </description>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <url type="homepage">https://github.com/ruryos</url>
+  <launchable type="desktop-id">io.ruryos.Fron.desktop</launchable>
+  <provides>
+    <binary>fron</binary>
+  </provides>
+  <releases>
+    <release version="0.1.0" date="2026-12-26"/>
+  </releases>
+</component>

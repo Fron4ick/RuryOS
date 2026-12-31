@@ -1,42 +1,240 @@
 # История изменений
 
-## 2026-12-28 · сессия 48 · M00-T09 / M00-T10 / M00-T22 / M00-T23
+## 2026-12-31 · сессия 102 · VM-проверка подсветки и горячих клавиш
 
-Сессия 48 · [Наладка дашборда и дневника разработки](development/sessions/20261228-1228-EKT-48-dashboard-diary.md). Восстановлены заголовки CHANGELOG.md для сессий 39–47, добавлена проверка структуры дневника и последнего протокола, обновлены списки файлов и тестов в реестре задач, протоколы на дашборде отображаются с разделами, ссылками и блоками кода.
+Сессия 102 · [Дневник](development/sessions/20261231-0145-EKT-102-vm-verify.md). CachyOS: 512 тестов OK (подсветка + каталог). Подтверждает M12-T03.
 
-## 2026-12-20 · сессия 47 · M05-T02 / M12-T04 / M12-T05
+## 2026-12-31 · сессия 101 · горячие клавиши Fron Hub (§14.3)
+
+Сессия 101 · [Дневник](development/sessions/20261231-0142-EKT-101-shortcuts.md). Ctrl+F/Q/B/L/T через EventControllerKey + каталог сочетаний. 512 тестов OK. Завершает §14.3 по коду.
+
+## 2026-12-31 · сессия 100 · подсветка блоков кода (§14.3)
+
+Сессия 100 · [Дневник](development/sessions/20261231-0138-EKT-100-highlight.md). `hub/highlight.py` + `code_label` в разделе «Команды». 6 тестов; 512 тестов OK. Продвигает M12-T03.
+
+## 2026-12-31 · сессия 99 · характеризация блокировки визуальной проверки
+
+Сессия 99 · [Дневник](development/sessions/20261231-0133-EKT-99-visual-blocker.md). Дисплей VM работает (скриншот ~836 КБ, greeter); `read_image` отклонён — модель без ввода изображений. Блокировка окружения, не кода.
+
+## 2026-12-31 · сессия 98 · VM-подтверждение локализации (§14.3)
+
+Сессия 98 · [Дневник](development/sessions/20261231-0131-EKT-98-i18n-vm.md). В CachyOS 506 тестов OK; 17 разделов без утечек кириллицы. Подтверждает M12-T03.
+
+## 2026-12-31 · сессия 97 · завершение локализации кнопок/статуса (§14.3)
+
+Сессия 97 · [Дневник](development/sessions/20261231-0129-EKT-97-ui-i18n.md). 57 вхождений (кнопки, статус, сообщения, 7 placeholder) + ~50 переводов. 506 тестов OK. Завершает §14.3 «Локализацию».
+
+## 2026-12-31 · сессия 96 · smoke профилей разработки в VM (M09)
+
+Сессия 96 · [Дневник](development/sessions/20261231-0123-EKT-96-m09-smoke.md). Python/Rust/JS/containers/mpv/storage/formats OK; внешние пакеты и GPU-зависимые ожидаемо отсутствуют. 506 тестов OK в VM. Исправлен smoke-вызов storage/formats.
+
+## 2026-12-31 · сессия 95 · локализация заголовков страниц (§14.3)
+
+Сессия 95 · [Дневник](development/sessions/20261231-0120-EKT-95-headers-i18n.md). 25 строк (33 вхождения) обёрнуты в `i18n.tr`; 19 переводов. 506 тестов OK. Продвигает M12-T03.
+
+## 2026-12-31 · сессия 94 · полная локализация навигации (§14.3)
+
+Сессия 94 · [Дневник](development/sessions/20261231-0117-EKT-94-nav-i18n.md). Исправлен баг подписи кнопок; добавлены 7 переводов разделов; `nav.SECTIONS` + 4 теста i18n. 506 тестов OK. Продвигает M12-T03.
+
+## 2026-12-31 · сессия 93 · быстрые действия в «Управлении» (§14.5)
+
+Сессия 93 · [Дневник](development/sessions/20261231-0112-EKT-93-management-quick.md). Кнопки переходов к «Снимки»/«Пакеты»/«Диагностика»/«Службы». 502 теста OK. Продвигает M12-T05.
+
+## 2026-12-31 · сессия 92 · внешние пакеты в разделе «Разработка» (§14.4)
+
+Сессия 92 · [Дневник](development/sessions/20261231-0108-EKT-92-dev-ext-pkgs.md). Каталог дополнен csharp-ls, Android SDK, MongoDB (внешние) + переводы. 502 теста OK. Продвигает M12-T04.
+
+## 2026-12-31 · сессия 91 · Polkit-помощник профиля питания (§14.5)
+
+Сессия 91 · [Дневник](development/sessions/20261231-0103-EKT-91-power-polkit.md). `fron-power` + политика + кнопки в «Управлении»; ADR-0011. 4 новых теста; 502 теста OK. Продвигает M12-T05.
+
+## 2026-12-31 · сессия 90 · VM-замеры поиска по документации (§14.6)
+
+Сессия 90 · [Дневник](development/sessions/20261231-0054-EKT-90-hub-perf-vm.md). В CachyOS поиск по документации 38–59 мс (≤100 мс); 498 тестов OK. Подтверждает M12-T06.
+
+## 2026-12-31 · сессия 89 · замеры производительности Fron Hub (§14.6)
+
+Сессия 89 · [Дневник](development/sessions/20261231-0050-EKT-89-hub-perf.md). `hub/perf.py` + 4 теста; поиск по документации 49–68 мс (≤100 мс). 498 тестов OK. Продвигает M12-T06.
+
+## 2026-12-31 · сессия 88 · документация разделов и интерфейса Fron Hub
+
+Сессия 88 · [Дневник](development/sessions/20261231-0044-EKT-88-hub-readme.md). `hub/README.md`: раздел «Разделы и интерфейс» (17 разделов, темы/язык/акцент/навигация). Продвигает M12.
+
+## 2026-12-31 · сессия 87 · VM-верификация модулей Fron Hub
+
+Сессия 87 · [Дневник](development/sessions/20261231-0040-EKT-87-hub-vm-verify2.md). В CachyOS 494 теста OK и пакет пересобран со всеми модулями (nav/theme/i18n/accent/management). Подтверждает сессии 76–85.
+
+## 2026-12-31 · сессия 86 · раздел «Управление системой» Fron Hub
+
+Сессия 86 · [Дневник](development/sessions/20261231-0033-EKT-86-management.md). Раздел §14.5: `catalog.MANAGEMENT` (10 действий) + пункт навигации. 2 новых теста; 494 теста OK. Продвигает M12-T05.
+
+## 2026-12-31 · сессия 85 · наследование акцентного цвета COSMIC в Fron Hub
+
+Сессия 85 · [Дневник](development/sessions/20261231-0028-EKT-85-accent.md). `hub/accent.py` (чтение + fallback), `theme.apply_accent`, применение в fron.py. 6 новых тестов; 492 теста OK. Завершает §14.3.
+
+## 2026-12-31 · сессия 84 · переключатель языка и локализация навигации Fron Hub
+
+Сессия 84 · [Дневник](development/sessions/20261231-0022-EKT-84-lang-switch.md). Кнопка «Язык», локализация навигации/заголовков/страниц через `self.lang`. 486 тестов OK. Завершает §14.3 «Русскую/Английскую локализацию».
+
+## 2026-12-31 · сессия 83 · английская локализация assistant view Fron Hub
+
+Сессия 83 · [Дневник](development/sessions/20261231-0019-EKT-83-i18n-view.md). `hub/assistant/view.py` принимает `lang` (режимы/согласия/риски/статус). 4 новых теста; 486 тестов OK. Продвигает M12-T03 (§14.3).
+
+## 2026-12-31 · сессия 82 · английская локализация приветствия Fron Hub
+
+Сессия 82 · [Дневник](development/sessions/20261231-0017-EKT-82-i18n-welcome.md). `hub/welcome.py` принимает `lang`. 2 новых теста; 482 теста OK. Продвигает M12-T03 (§14.3).
+
+## 2026-12-31 · сессия 81 · английская локализация справки Fron Hub
+
+Сессия 81 · [Дневник](development/sessions/20261231-0014-EKT-81-i18n-help.md). `hub/help.py` принимает `lang` (разделы и описания через `i18n.tr`). 2 новых теста; 480 тестов OK. Продвигает M12-T03 (§14.3).
+
+## 2026-12-31 · сессия 80 · английская локализация каталога Fron Hub
+
+Сессия 80 · [Дневник](development/sessions/20261231-0011-EKT-80-i18n.md). `hub/i18n.py` (словарь + `tr`), каталог принимает `lang`. 4 новых теста; 478 тестов OK. Продвигает M12-T03 (§14.3).
+
+## 2026-12-31 · сессия 79 · светлая и тёмная темы Fron Hub
+
+Сессия 79 · [Дневник](development/sessions/20261231-0007-EKT-79-theme.md). `hub/theme.py` (DARK_CSS/LIGHT_CSS/theme_css), кнопка «Тема» и переключение в fron.py. 4 новых теста; 474 теста OK. Продвигает M12-T03 (§14.3).
+
+## 2026-12-30 · сессия 78 · UI избранных инструкций Fron Hub
+
+Сессия 78 · [Дневник](development/sessions/20261230-0211-EKT-78-favorites-ui.md). Кнопки-звёздочки избранного в «Командах» и список «Избранное». 470 тестов OK. Продвигает M12-T03 (§14.3).
+
+## 2026-12-30 · сессия 77 · история разделов и избранное Fron Hub
+
+Сессия 77 · [Дневник](development/sessions/20261230-0208-EKT-77-nav-favorites.md). `hub/nav.py` (History с кнопкой «Назад» и Favorites), PKGBUILD/integration дополнены. 7 новых тестов; 470 тестов OK. Продвигает M12-T03 (§14.3).
+
+## 2026-12-30 · сессия 76 · VM-верификация разделов Fron Hub
+
+Сессия 76 · [Дневник](development/sessions/20261230-0156-EKT-76-hub-vm-verify.md). Пакет `fron-hub 0.1.0-1` пересобран в VM со всеми разделами §14.4 (70177 байт); в архиве catalog.py и installer/reserve + installer/wiki; 463 теста OK в CachyOS. Подтверждает сессии 70–74.
+
+## 2026-12-30 · сессия 75 · разделы «Горячие клавиши» и «Производительность» Fron Hub
+
+Сессия 75 · [Дневник](development/sessions/20261230-0149-EKT-75-hotkeys-performance.md). Разделы §14.4 «Горячие клавиши» (mpv + приложения) и «Производительность» (профили питания, sched_ext). Реализованы 12 из 13 разделов §14.4. 4 новых теста; 463 теста OK. Продвигает M12-T04.
+
+## 2026-12-30 · сессия 74 · разделы «Разработка» и «Диски» Fron Hub
+
+Сессия 74 · [Дневник](development/sessions/20261230-0145-EKT-74-dev-disks.md). Разделы §14.4 «Разработка» (языки/БД/контейнеры/сети) и «Диски» (файловые системы/тома/устройства). 4 новых теста; 459 тестов OK. Продвигает M12-T04.
+
+## 2026-12-30 · сессия 73 · раздел «Мультимедиа» Fron Hub
+
+Сессия 73 · [Дневник](development/sessions/20261230-0141-EKT-73-multimedia.md). Раздел «Мультимедиа» §14.4: `catalog.format_multimedia` (7 профилей mpv, скрипты, шейдеры, кодеки). 4 новых теста; 455 тестов OK. Продвигает M12-T04.
+
+## 2026-12-30 · сессия 72 · раздел «Wiki» Fron Hub
+
+Сессия 72 · [Дневник](development/sessions/20261230-0136-EKT-72-wiki.md). Раздел «Wiki» §14.4: `catalog.wiki_topics/format_wiki` (18 источников §27 по темам). PKGBUILD/integration дополнены. 4 новых теста; 451 тест OK. Продвигает M12-T04.
+
+## 2026-12-30 · сессия 71 · раздел «Экспериментальные технологии» Fron Hub
+
+Сессия 71 · [Дневник](development/sessions/20261230-0132-EKT-71-experimental-catalog.md). Новый раздел Hub §14.4 на основе `hub/catalog.py` (23 карточки §17, поиск); PKGBUILD/integration дополнены (catalog.py + installer/reserve). 6 новых тестов; 447 тестов OK. Продвигает M12-T04.
+
+## 2026-12-30 · сессия 70 · VM-верификация установщика
+
+Сессия 70 · [Дневник](development/sessions/20261230-0124-EKT-70-installer-vm-verify.md). В RuryOS-Workstation53 пройден полный набор 441 тест OK и тесты установщика 60 OK — кросс-платформенно с Windows. Подтверждает install_execute (dry-run/execution/journal/dual/fstab).
+
+## 2026-12-30 · сессия 69 · генератор fstab установщика
+
+Сессия 69 · [Дневник](development/sessions/20261230-0121-EKT-69-fstab.md). `install_execute.fstab_lines/text` формирует `/etc/fstab` (подтомы Btrfs, EFI vfat, swap), согласованный с `check_target.check_fstab`. 4 новых теста; 441 тест OK. Продвигает M03-T04.
+
+## 2026-12-30 · сессия 68 · режим dual установщика
+
+Сессия 68 · [Дневник](development/sessions/20261230-0117-EKT-68-dual-mode.md). `install_execute.sequence` поддерживает `dual` (свободный интервал занятого диска): без zap/clear, явный стартовый сектор, сдвиг номеров разделов. 3 новых теста; 437 тестов OK. Продвигает M03-T04.
+
+## 2026-12-30 · сессия 67 · журнал прогресса установщика
+
+Сессия 67 · [Дневник](development/sessions/20261230-0113-EKT-67-install-journal.md). `install_execute` интегрирован с `install_journal`: шаги помечены этапами, `journal_stages()`/`group_steps()`/`run_staged()` фиксируют прогресс и позволяют возобновление. 6 новых тестов; 434 теста OK. Продвигает M03-T05 (§4.5).
+
+## 2026-12-30 · сессия 66 · безопасное исполнение разметки
+
+Сессия 66 · [Дневник](development/sessions/20261230-0107-EKT-66-install-execute-safe.md). `install_execute.execute()` выполняет безопасные шаги и требует подтверждения для необратимых (без shell, аргументы списком); режим `second` равен `clean`. 5 новых тестов; 428 тестов OK. Продвигает M03-T05 (§4.5).
+
+## 2026-12-30 · сессия 65 · dry-run исполнитель разметки установщика
+
+Сессия 65 · [Дневник](development/sessions/20261230-0102-EKT-65-install-execute.md). Новый `installer/preflight/install_execute.py`: по плану §4.4 генерирует упорядоченные команды разметки (sgdisk, cryptsetup LUKS2, mkfs, подтомы Btrfs, монтаж под /mnt) в режиме dry-run, помечая деструктивные шаги для подтверждения. 13 тестов; полный набор 423 теста, 2 пропущено. Продвигает M03-T04/T05.
+
+## 2026-12-30 · сессия 64 · python smoke и GUI-запуск Fron Hub
+
+Сессия 64 · [Дневник](development/sessions/20261230-0053-EKT-64-python-gui.md). python smoke прошёл 7/8 (только ml/torch падает из-за CUDA-сборки без GPU); новый Fron Hub (help/welcome/shortcut) запущен в COSMIC-сеансе Wayland без падений и GTK-ошибок. Ревизия остальных профилей — других ошибок команд нет. Свидетельства для M09-T02 и M12-T07.
+
+## 2026-12-30 · сессия 63 · исправление Kotlin и smoke оставшихся профилей
+
+Сессия 63 · [Дневник](development/sessions/20261230-0043-EKT-63-java-kotlin-smoke.md). Исправлен java.py (`kotlinc -version` вместо `kotlin --version`); smoke java/dotnet/databases/network теперь падают только на задокументированные внешние пакеты (sdkmanager, csharp-ls, mongod, bruno). 410 тестов, 2 пропущено, ошибок нет. Свидетельство для M09-T07.
+
+## 2026-12-30 · сессия 62 · VM-проверка: LUKS/greeter и smoke Rust/JavaScript
+
+Сессия 62 · [Дневник](development/sessions/20261230-0037-EKT-62-vm-verify.md). Холодный запуск VM подтвердил LUKS-вход и автозапуск cosmic-greeter (пункт сессии 58); в VM 410 тестов OK, makepkg собрал fron-hub с help/welcome/shortcut. Исправлен rust.py (реальный RUSTUP_HOME и `#[test]` в образцовом крейте) — после `rustup default stable` rust smoke 9/9; javascript smoke 9/9. Свидетельства для M09-T03 и M09-T06. python smoke требует PyPI/uv — задокументировано.
+
+## 2026-12-30 · сессия 61 · глобальная горячая клавиша и ADR по Applet
+
+Сессия 61 · [Дневник](development/sessions/20261230-0011-EKT-61-shortcut.md). Реализован R16-008: hub/shortcut.py проверяет доступность COSMIC global shortcut (cosmic-config) и формирует RON-запись Spawn(...); кнопка «Справка» показывает статус. ADR-0013 фиксирует, что портал GlobalShortcuts в COSMIC отсутствует (регистрация вручную), а R16-010 (Applet) отложен до libcosmic-компонента. README, PKGBUILD и integration.py дополнены; tests/test_hub_shortcut.py (6). 410 тестов, 2 пропущено, ошибок нет. M12-T07 остаётся IN_PROGRESS.
+
+## 2026-12-29 · сессия 60 · справка и приветственное окно Fron Hub
+
+Сессия 60 · [Дневник](development/sessions/20261229-2348-EKT-60-help-welcome.md). Реализованы два пункта §16: контекстная справка (hub/help.py, кнопка «Справка» по каждому из девяти разделов) и приветственное окно первого входа (hub/welcome.py, маркер ~/.config/ruryos/fron-welcome-shown). Модули без GTK и покрыты tests/test_hub_help_welcome.py; hub/PKGBUILD и hub/integration.py дополнены. 404 теста, 2 пропущено, ошибок нет. M12-T07 остаётся IN_PROGRESS (R16-008 горячая клавиша и R16-010 Applet).
+
+## 2026-12-29 · сессия 59 · COSMIC и профили в Workstation53
+
+Сессия 59 · [Дневник](development/sessions/20261229-0056-EKT-59-vm-cosmic.md). В RuryOS-Workstation53 установлены COSMIC 1.12.0 и графический вход, Fron Hub запущен из ярлыка `gtk-launch io.ruryos.Fron`; профили `workstation` и `developer` установлены полностью (1853 пакета, профиль 96/96). Исправлены `hub/PKGBUILD` (переход в `$startdir`, runtime-манифесты и `update_check.py` в `/opt/fron/installer`), `hub/integration.py`, документация и `installer/workstation/workstation.py` (удаление `DisableDownloadTimeout` в `strict_config`). В VM 396 тестов OK после удаления устаревшего gitfile копии, на Windows 396 тестов, 2 пропущено. M12-T07 и M11-T01 остаются IN_PROGRESS.
+
+## 2026-12-28 · сессия 58 · профили драйверов и питания
+
+Сессия 58 · [Дневник](development/sessions/20261228-1552-EKT-58-hardware-power.md). Добавлены профили §5 `installer/hardware/` (graphics, laptop, firmware) и §6 `installer/power/` (Eco/Balanced/Performance), 7 тестов `tests/test_hardware_power.py`. Проверка в RuryOS-Workstation53: тесты OK, `graphics check` честно показал отсутствующие GPU/CUDA/32-бит пакеты, `power check` прочитал sysfs без изменений. M04-T01…T03 — HARDWARE_PENDING до GA63H; M06-T01 — IN_PROGRESS.
+
+## 2026-12-28 · сессия 57 · CI, бенчмарки и релизная документация
+
+Сессия 57 · [Дневник](development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md). Добавлены CI-workflow, harness `benchmarks/bench.py` только с реальными замерами, `scripts/release/release_check.py` с SHA-256, `development/ACCEPTANCE.md`, `development/RELEASE-MATERIALS.md`, ADR-0013, `hub/PACKAGE.md`; проверка состава PKGBUILD в `hub/integration.py`. В RuryOS-Workstation53 подтверждены 23 теста, release_check, benchmark-пробы, staging-упаковка Fron Hub (18 файлов), wiki и reserve. 388 тестов на Windows, 2 пропущено; аппаратные критерии §24 остаются HARDWARE_PENDING.
+
+## 2026-12-28 · сессия 56 · smoke-проверки профилей в Workstation53
+
+Сессия 56 · [Дневник](development/sessions/20261228-1535-EKT-56-vm-smoke.md). В RuryOS-Workstation53 прошли smoke `mpv`, `formats`, `languages`, `containers` и `storage` (6/6 после исправления поиска `/usr/lib/gvfsd` и кода возврата `mkfs.exfat --version`); в `toolkit.invoke/run` добавлен `check`. На Windows 382 теста, 2 пропущено, ошибок нет; `storage` покрыт тестом на команды версий.
+
+## 2026-12-28 · сессия 55 · вкладка «Помощник» Fron Hub
+
+Сессия 55 · [Дневник](development/sessions/20261228-1309-EKT-55-assistant-ui.md). Вкладка «Помощник» в `hub/fron.py` (режимы, провайдеры, модель, согласия, вопрос и ответ с источниками и карточками команд), GTK-free представление `hub/assistant/view.py`, 8 тестов `tests/test_assistant_ui.py`, установка `assistant/*.py` и `libsecret` в `hub/PKGBUILD`, описание в `hub/README.md`. В RuryOS-Workstation53 проверены GTK через Broadway, локальный loopback-провайдер Ollama и блокировка опасной команды; 381 тест на Windows, 2 пропущено.
+
+## 2026-12-28 · сессия 53 · профили пакетов и AI-помощник
+
+Сессия 53 · [Дневник](development/sessions/20261228-0900-EKT-53-profiles-assistant.md). Backend AI-помощника Fron Hub §15 (M13-T02…T05): конфиг с режимами disabled/local/cloud, 7 API-провайдеров, ключи через secret-tool, офлайн-RAG по 103 документам (1525 чанков), анализ безопасности команд и согласия перед отправкой в удалённый API. Исправлены профили пакетов §7, §8, §12, §13: python-onnxruntime-cuda, pandoc-cli, `COMMANDS`-кортежи в 5 профилях, f-строки сообщений, PATH в toolkit.py; добавлены tests/test_assistant.py (42) и tests/test_profile_commands.py (6). 373 теста, 2 пропущено, ошибок нет; в CachyOS проверены check профилей и smoke ассистента.
+
+## 2026-12-26 · сессия 52 · накопители и форматы
+
+Сессия 52 · [Дневник](development/sessions/20261226-2301-EKT-52-storage-formats.md). Профили поддержки накопителей §7 (storage.py: файловые утилиты и внешние устройства) и форматов §8 (formats.py: FFmpeg, GStreamer, libarchive, 7-Zip, ImageMagick, Poppler, Pandoc, ExifTool). 325 тестов, 2 пропущено, ошибок нет; fron-dev validate актуален.
+
+## 2026-12-26 · сессия 51 · интеграция и архитектура Fron Hub
+
+Сессия 51 · [Дневник](development/sessions/20261226-2257-EKT-51-fron-integration.md). PKGBUILD, AppStream-метаданные, обновлённый Desktop Entry и checker hub/integration.py (§16). ADR-0011 фиксирует назначение и технологический стек Fron Hub (§14.1, §14.2). 316 тестов, 2 пропущено, ошибок нет; fron-dev validate актуален.
+
+## 2026-12-26 · сессия 50 · нейросети, резервные инструменты, документация
+
+Сессия 50 · [Дневник](development/sessions/20261226-2253-EKT-50-profiles.md). Профиль нейросетей §13 (neural.py), 23 карточки резервных инструментов §17 (reserve.toml), 18 источников документации §27 (sources.toml). 310 тестов, 2 пропущено, ошибок нет; fron-dev validate актуален. Далее проверить smoke и существование пакетов в CachyOS.
+
+## 2026-12-26 · сессия 49 · конфигурация mpv M10
+
+Сессия 49 · [Дневник](development/sessions/20261226-2243-EKT-49-mpv.md). Готовая сборка mpv в installer/mpv/: mpv.toml (пакеты §10.1), mpv.conf (gpu-next, аппаратное декодирование, возобновление, скриншоты), input.conf (Ctrl+0…9, F8, F9), семь профилей изображения profiles/, script-opts/ для uosc и thumbfast, README по скриптам и шейдерам. 292 теста, 2 пропущено, ошибок нет; fron-dev validate актуален. Далее проверить smoke и принять задачи.
+
+## 2026-12-26 · сессия 48 · среды программирования M09
+
+Сессия 48 · [Дневник](development/sessions/20261226-2225-EKT-48-languages.md). Реализованы профили сред §12 для M09-T02…T11: python, rust, javascript, dotnet, java, languages, databases, containers, network в installer/devtools/ с общим toolkit.py. Добавлены шаблоны проектов templates/python (7), templates/rust (4), templates/javascript (5) со smoke.py. 283 теста, 2 пропущено, ошибок нет; fron-dev validate актуален. Далее проверить packages/check/smoke в CachyOS и принять задачи.
+
+## 2026-12-28 · сессия 54 · M00-T09 / M00-T10 / M00-T22 / M00-T23
+
+Сессия 54 · [Наладка дашборда и дневника разработки](development/sessions/20261228-1228-EKT-54-dashboard-diary.md). Восстановлены заголовки CHANGELOG.md для сессий 39–47, добавлена проверка структуры дневника и последнего протокола, обновлены списки файлов и тестов в реестре задач, протоколы на дашборде отображаются с разделами, ссылками и блоками кода.
 
 Сессия 47 · [Обновление системы](development/Fron-Upgrade.png) через Polkit на RuryOS-Review46. [341 пакет обновлён](development/Fron-History47.png), COSMIC загружен на 7.3.9-1-cachyos. Далее проверить LTS и перезапуск cosmic-files-applet. [Дневник](development/sessions/20261220-2117-EKT-47-upgrade.md).
 
-## 2026-12-20 · сессия 46 · M12-T04 / M12-T05
-
 Сессия 46 · На RuryOS-Review46 доступна [подготовка к обновлению](development/Fron-Review.png) со снимком №14. [Дневник](development/sessions/20261220-1745-EKT-46-review.md). Далее проверить синхронизацию Limine.
-
-## 2026-12-20 · сессия 45 · M12-T04 / M12-T05
 
 Сессия 45 · [Снимки Snapper](development/Fron-Snapshots.png) через Polkit. [Дневник](development/sessions/20261220-1723-EKT-45-snapshots.md). Далее проверить видимость снимка в загрузочном меню клона.
 
-## 2026-12-20 · сессия 44 · M12-T04 / M12-T05
-
 Сессия 44 · [Службы systemd](development/Fron-Services.png) и [управление пользовательской службой](development/Fron-Service.png). [Дневник](development/sessions/20261220-1636-EKT-44-services.md). Фильтр сбоев проверен. Далее сверить системный список с systemctl --system --failed.
-
-## 2026-12-20 · сессия 43 · M12-T04 / M12-T05
 
 Сессия 43 · [Проверка обновлений](development/Fron-Updates.png) и [завершение своего процесса](development/Fron-Process.png) в COSMIC. [Дневник](development/sessions/20261220-1621-EKT-43-actions.md). Далее проверить недоступность зеркал на клоне.
 
-## 2026-12-20 · сессия 42 · M12-T03 / M12-T04 / M12-T06
-
 Сессия 42 · [Системный обзор Fron Hub](development/Fron-Desktop.png) в COSMIC, графики и фильтруемая таблица процессов. [Дневник](development/sessions/20261220-1615-EKT-42-desktop.md). Далее проверить 1024×768 и длительную нагрузку.
-
-## 2026-12-20 · сессия 41 · M12-T03 / M12-T04 / M12-T05 / M12-T06
 
 Сессия 41 · [Ресурсы](development/Fron-Resources.png) и [диагностика](development/Fron-Diagnostics.png) в COSMIC, экспорт JSON. [Дневник](development/sessions/20261220-1603-EKT-41-monitor.md). Далее измерить PSS на ноутбуке, проверить длительную работу и малые окна.
 
-## 2026-12-20 · сессия 40 · M12-T03 / M12-T04
-
 Сессия 40 · [Окно Fron Hub](development/Fron-Hub.png) · [Дневник](development/sessions/20261220-1558-EKT-40-hub.md). В RuryOS-Workstation39 установлен нативный прототип. Запуск через gtk-launch io.ruryos.Fron. Далее интегрировать диагностику и адаптивную компоновку.
-
-## 2026-12-20 · сессия 39 · M08-T01 / M09-T01 / M09-T04 / M11-T01 / M12-T03 / M05-T01 / M05-T02
 
 Сессия 39 · [Fron Workstation](development/Fron.html) · [Дневник](development/sessions/20261220-1548-EKT-39-fron.md). Профиль разработчика с 96 пакетами в RuryOS-Workstation39. В браузере доступен автономный обзор версий, поиск и копирование команд.
 

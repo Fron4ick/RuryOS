@@ -1,5 +1,8 @@
 __pycache__/
 *.pyc
+
+# Рабочее пространство агента (скрипты автоматизации, логи, скриншоты)
+.agents/
 fron-audit-*/
 hardware-report.json
 hardware-report.html
@@ -7,6 +10,9 @@ migration-preview.json
 *.iso
 *.qcow2
 *.vhdx
+*.pkg.tar.zst
+*.pkg.tar.xz
+ruryos-release-*.zip
 .env
 
 # Приватный ключевой материал и незащищённые резервные копии (§38 ТЗ)

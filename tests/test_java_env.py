@@ -1,0 +1,71 @@
+import io
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import tomllib
+import unittest
+from unittest.mock import patch
+
+from installer.devtools import java as tools
+
+
+class JavaProfileTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+    def test_traceability(self):
+        packages = tools.read_profile()
+        requirements = Path(__file__).resolve().parents[1] / "development/requirements.toml"
+        with requirements.open("rb") as stream:
+            ids = set(tomllib.load(stream)["requirements"]["M09-T07"])
+        self.assertEqual(set(packages), tools.PACKAGE_IDS)
+        self.assertEqual(ids - set(packages), {"R12-7-001", "R12-7-011", "R12-7-012"})
+
+    def test_coverage_missing_command(self):
+        packages = tools.read_profile()
+        rid, row = next(iter(packages.items()))
+        actual = tools.coverage({rid: row}, set(row), lambda name, path: False)
+        self.assertEqual(actual["missing"], [])
+        self.assertEqual(actual["complete"], 0)
+        self.assertTrue(actual["missing_commands"])
+
+    def test_bad_profile(self):
+        path = self.root / "bad.toml"
+        original = tools.PROFILE.read_text(encoding="utf-8")
+        rid, row = next(iter(tools.read_profile().items()))
+        pkg = row[0]
+        for old, new in [("schema = 1", "schema = 2"), ('"' + pkg + '"', '"--bad"')]:
+            with self.subTest(old=old, new=new):
+                path.write_text(original.replace(old, new), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    tools.read_profile(path)
+
+    def test_cli_packages_does_not_query_machine(self):
+        with patch.object(tools, "invoke") as run, patch("sys.stdout", new_callable=io.StringIO) as out:
+            self.assertEqual(tools.main(["packages"]), 0)
+            run.assert_not_called()
+            self.assertEqual(out.getvalue().split(), sum(tools.read_profile().values(), []))
+
+    def test_smoke_refuses_root(self):
+        with patch.object(tools.sys, "platform", "linux"), patch.object(
+                tools.os, "geteuid", return_value=0, create=True), patch.object(
+                tools, "invoke") as run, patch("sys.stderr", new_callable=io.StringIO):
+            with self.assertRaises(SystemExit):
+                tools.main(["smoke"])
+            run.assert_not_called()
+
+    def test_failure_reaches_cli(self):
+        total = len(tools.read_profile())
+        good = {"complete": total, "total": total, "incomplete": [], "missing": [],
+                "missing_commands": []}
+        with patch.object(tools.sys, "platform", "linux"), patch.object(
+                tools.os, "geteuid", return_value=1000, create=True), patch.object(
+                tools, "invoke", return_value="x"), patch.object(
+                tools, "coverage", return_value=good), patch.object(
+                tools, "smoke", return_value={"versions": "x exit 1"}), patch(
+                "sys.stdout", new_callable=io.StringIO) as out:
+            self.assertEqual(tools.main(["smoke"]), 1)
+            self.assertFalse(json.loads(out.getvalue())["ok"])

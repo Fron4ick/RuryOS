@@ -1,0 +1,13 @@
+schema = 1
+
+# R7-1-018 lists filesystem utilities (§7.1); R7-2-005..009 list external device
+# backends (§7.2). The remaining §7.1 and §7.2 requirements are hardware/kernel
+# features or prose, documented in storage.md.
+
+[packages]
+R7-1-018 = ["exfatprogs", "ntfs-3g", "dosfstools", "mtools", "e2fsprogs", "btrfs-progs", "xfsprogs", "f2fs-tools", "udftools", "cryptsetup", "lvm2", "mdadm", "udisks2", "gparted", "cdrtools"]
+R7-2-005 = ["gvfs-mtp"]
+R7-2-006 = ["libimobiledevice", "ifuse"]
+R7-2-007 = ["gvfs-smb"]
+R7-2-008 = ["nfs-utils"]
+R7-2-009 = ["gvfs"]

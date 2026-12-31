@@ -1,0 +1,30 @@
+schema = 1
+
+# R17-001 вводит список карточек, R17-002 запрещает автоматическую
+# установку экспериментальных альтернатив. Каждая карточка R17-003..025
+# содержит описание, требования, установку, удаление и ограничения.
+
+[tools]
+R17-003 = { name = "KDE Plasma", description = "Полноценное окружение KDE как параллельная сессия.", requirements = "Wayland или X11, свободное место", install = "sudo pacman -S plasma", uninstall = "sudo pacman -Rns plasma", limitations = "Не заменяет COSMIC по умолчанию" }
+R17-004 = { name = "Niri", description = "Скроллирующий тайлинговый композитор Wayland.", requirements = "Wayland", install = "sudo pacman -S niri", uninstall = "sudo pacman -Rns niri", limitations = "Отдельная Wayland-сессия, без панели COSMIC" }
+R17-005 = { name = "Hyprland", description = "Динамический тайлинговый композитор Wayland.", requirements = "Wayland, GPU с Vulkan", install = "sudo pacman -S hyprland", uninstall = "sudo pacman -Rns hyprland", limitations = "Отдельный профиль окружения, требует настройки" }
+R17-006 = { name = "Alacritty", description = "Быстрый GPU-терминал.", requirements = "GPU с OpenGL", install = "sudo pacman -S alacritty", uninstall = "sudo pacman -Rns alacritty", limitations = "Настройка через TOML" }
+R17-007 = { name = "Kitty", description = "GPU-терминал с лигатурами и графикой.", requirements = "GPU с OpenGL", install = "sudo pacman -S kitty", uninstall = "sudo pacman -Rns kitty", limitations = "Настройка через kitty.conf" }
+R17-008 = { name = "WezTerm", description = "Терминал на Rust с мультиплексированием.", requirements = "GPU с OpenGL или программный рендер", install = "sudo pacman -S wezterm", uninstall = "sudo pacman -Rns wezterm", limitations = "Настройка через Lua" }
+R17-009 = { name = "VS Code", description = "Редактор кода Microsoft.", requirements = "glibc", install = "sudo pacman -S code", uninstall = "sudo pacman -Rns code", limitations = "Проприетарные расширения требуют отдельной установки" }
+R17-010 = { name = "Rider", description = "IDE для .NET и игровых движков от JetBrains.", requirements = "Java runtime, .NET SDK", install = "JetBrains Toolbox или AUR", uninstall = "Удалить через Toolbox", limitations = "Официальный дистрибутив JetBrains" }
+R17-011 = { name = "Helix", description = "Модальный редактор на Rust.", requirements = "—", install = "sudo pacman -S helix", uninstall = "sudo pacman -Rns helix", limitations = "Конфигурация через helix/config.toml" }
+R17-012 = { name = "Neovim", description = "Расширяемый редактор на базе Vim.", requirements = "—", install = "sudo pacman -S neovim", uninstall = "sudo pacman -Rns neovim", limitations = "Требует отдельный набор конфигурации" }
+R17-013 = { name = "Servo", description = "Экспериментальный движок браузера на Rust.", requirements = "Сборка из исходников или релиз", install = "Официальная экспериментальная сборка", uninstall = "Удалить загруженные файлы", limitations = "Нестабильный API" }
+R17-014 = { name = "Ladybird", description = "Независимый веб-браузер.", requirements = "Сборка из исходников", install = "Официальная сборка при её наличии", uninstall = "Удалить загруженные файлы", limitations = "Ранняя стадия разработки" }
+R17-015 = { name = "Nix", description = "Пакетный менеджер с воспроизводимостью.", requirements = "Поддержка systemd", install = "Официальный установщик Nix", uninstall = "Официальный сценарий удаления", limitations = "Изолированная установка, не конфликтует с pacman" }
+R17-016 = { name = "uutils", description = "Реализация GNU coreutils на Rust.", requirements = "—", install = "sudo pacman -S uutils-coreutils", uninstall = "sudo pacman -Rns uutils-coreutils", limitations = "Отдельные бинарники без замены GNU coreutils" }
+R17-017 = { name = "GPUI", description = "GPU-ускоряемый UI-фреймворк Zed.", requirements = "Rust, cargo", install = "Шаблон Rust-проекта из репозитория", uninstall = "Удалить проект", limitations = "Шаблон, не готовый пакет" }
+R17-018 = { name = "Iced", description = "UI-фреймворк на Rust.", requirements = "Rust, cargo", install = "Шаблон Rust-проекта из репозитория", uninstall = "Удалить проект", limitations = "Шаблон, не готовый пакет" }
+R17-019 = { name = "Tauri", description = "Фреймворк настольных приложений на Rust и веб.", requirements = "Rust, Node.js", install = "Шаблон приложения через create-tauri-app", uninstall = "Удалить проект", limitations = "Требует системные WebView" }
+R17-020 = { name = "ZFS", description = "Файловая система с снапшотами и контрольными суммами.", requirements = "Совместимое ядро", install = "sudo pacman -S zfs-dkms", uninstall = "sudo pacman -Rns zfs-dkms", limitations = "Проверка совместимости с ядром" }
+R17-021 = { name = "Docker Engine", description = "Контейнеризация Docker.", requirements = "Изолированный профиль", install = "Отдельный профиль совместимости", uninstall = "Отдельный профиль", limitations = "Не запускать одновременно с Podman" }
+R17-022 = { name = "ROCm", description = "Стек вычислений AMD для GPU.", requirements = "Поддерживаемый GPU AMD", install = "sudo pacman -S rocm-hip-sdk", uninstall = "sudo pacman -Rns rocm-hip-sdk", limitations = "Проверка фактической поддержки GPU" }
+R17-023 = { name = "Steam + Proton", description = "Игровая платформа с Proton.", requirements = "GPU, 32-битные библиотеки", install = "sudo pacman -S steam", uninstall = "sudo pacman -Rns steam", limitations = "Игровой профиль, Proton отдельно" }
+R17-024 = { name = "Lutris / Heroic", description = "Игровые лаунчеры.", requirements = "Wine или Proton", install = "sudo pacman -S lutris heroic-games-launcher", uninstall = "sudo pacman -Rns lutris heroic-games-launcher", limitations = "Игровой профиль" }
+R17-025 = { name = "Wine / Bottles", description = "Совместимость Windows-программ.", requirements = "32-битные библиотеки", install = "sudo pacman -S wine bottles", uninstall = "sudo pacman -Rns wine bottles", limitations = "Не все Windows-программы совместимы" }

@@ -1,0 +1,21 @@
+schema = 1
+
+# R12-3-001 introduces the list. Toolchain components (stable, cargo, rustfmt,
+# clippy) install through rustup; the remaining tools are system packages.
+# R12-3-014 allows nightly only for projects that require it.
+
+[system]
+R12-3-002 = ["rustup"]
+R12-3-007 = ["rust-analyzer"]
+R12-3-008 = ["cargo-nextest"]
+R12-3-009 = ["cargo-watch"]
+R12-3-010 = ["cargo-audit"]
+R12-3-011 = ["cargo-deny"]
+R12-3-012 = ["sccache"]
+R12-3-013 = ["mold"]
+
+[toolchain]
+R12-3-003 = ["stable"]
+R12-3-004 = ["cargo"]
+R12-3-005 = ["rustfmt"]
+R12-3-006 = ["clippy"]

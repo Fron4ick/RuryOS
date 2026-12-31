@@ -1,0 +1,7 @@
+schema = 1
+
+# R12-8-002 documents short install methods for Lua, Ruby, PHP, Swift, Deno and
+# Haskell in languages.md; only the Go and Zig packages are listed here.
+
+[packages]
+R12-8-001 = ["go", "zig"]

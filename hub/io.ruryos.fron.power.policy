@@ -1,0 +1,24 @@
+<policyconfig>
+  <action id="io.ruryos.fron.power.get">
+    <description>Показать текущий профиль питания</description>
+    <message>Fron Hub · Показать текущий профиль питания</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/fron-power</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">get</annotate>
+  </action>
+  <action id="io.ruryos.fron.power.set">
+    <description>Изменить профиль питания (Eco/Balanced/Performance)</description>
+    <message>Fron Hub · Изменить профиль питания</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/fron-power</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">set</annotate>
+  </action>
+</policyconfig>

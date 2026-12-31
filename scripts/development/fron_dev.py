@@ -175,7 +175,7 @@ def show_tasks(reg, keys):
 
 
 ISSUE_STATUSES = {"BLOCKED", "HARDWARE_PENDING", "NEEDS_REWORK"}
-SESSION_NAME = re.compile(r"^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})-EKT-(\d{2})-([a-z0-9][a-z0-9-]*)\.md$")
+SESSION_NAME = re.compile(r"^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})-EKT-(\d{2,3})-([a-z0-9][a-z0-9-]*)\.md$")
 MARKDOWN_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 
 

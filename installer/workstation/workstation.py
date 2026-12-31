@@ -51,8 +51,10 @@ def inventory():
 
 
 def strict_config(source):
-    return re.sub(r"(?m)^[ \t]*SigLevel[ \t]*=.*$",
-                  "SigLevel = Required DatabaseOptional TrustedOnly", source)
+    source = re.sub(r"(?m)^[ \t]*SigLevel[ \t]*=.*$",
+                    "SigLevel = Required DatabaseOptional TrustedOnly", source)
+    # A stalled mirror must not block package installation indefinitely.
+    return re.sub(r"(?m)^[ \t]*DisableDownloadTimeout[ \t]*\r?\n?", "", source)
 
 
 def verify_policy(config):

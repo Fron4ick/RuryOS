@@ -1,0 +1,48 @@
+# Maintainer: RuryOS
+pkgname=fron-hub
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Fron Hub — центр управления рабочей станцией RuryOS"
+arch=('any')
+url="https://github.com/ruryos"
+license=('MIT')
+depends=('python' 'python-gobject' 'gtk4' 'python-psutil' 'pacman-contrib' 'libsecret')
+makedepends=()
+
+package() {
+  cd "$startdir"
+  install -Dm755 fron.py "${pkgdir}/opt/fron/hub/fron.py"
+  install -Dm644 monitor.py "${pkgdir}/opt/fron/hub/monitor.py"
+  install -Dm644 history.py "${pkgdir}/opt/fron/hub/history.py"
+  install -Dm644 help.py "${pkgdir}/opt/fron/hub/help.py"
+  install -Dm644 welcome.py "${pkgdir}/opt/fron/hub/welcome.py"
+  install -Dm644 shortcut.py "${pkgdir}/opt/fron/hub/shortcut.py"
+  install -Dm644 catalog.py "${pkgdir}/opt/fron/hub/catalog.py"
+  install -Dm644 nav.py "${pkgdir}/opt/fron/hub/nav.py"
+  install -Dm644 theme.py "${pkgdir}/opt/fron/hub/theme.py"
+  install -Dm644 i18n.py "${pkgdir}/opt/fron/hub/i18n.py"
+  install -Dm644 accent.py "${pkgdir}/opt/fron/hub/accent.py"
+  install -Dm644 perf.py "${pkgdir}/opt/fron/hub/perf.py"
+  install -Dm644 highlight.py "${pkgdir}/opt/fron/hub/highlight.py"
+  install -Dm644 "$startdir/../installer/__init__.py" "${pkgdir}/opt/fron/installer/__init__.py"
+  install -Dm644 "$startdir/../installer/reserve/reserve.py" "${pkgdir}/opt/fron/installer/reserve/reserve.py"
+  install -Dm644 "$startdir/../installer/reserve/reserve.toml" "${pkgdir}/opt/fron/installer/reserve/reserve.toml"
+  install -Dm644 "$startdir/../installer/wiki/wiki.py" "${pkgdir}/opt/fron/installer/wiki/wiki.py"
+  install -Dm644 "$startdir/../installer/wiki/sources.toml" "${pkgdir}/opt/fron/installer/wiki/sources.toml"
+  install -Dm644 "$startdir/../installer/recovery/update_check.py" "${pkgdir}/opt/fron/installer/recovery/update_check.py"
+  install -Dm644 "$startdir/../installer/workstation/workstation.toml" "${pkgdir}/opt/fron/installer/workstation/workstation.toml"
+  install -Dm644 "$startdir/../installer/terminal/terminal.toml" "${pkgdir}/opt/fron/installer/terminal/terminal.toml"
+  install -Dm644 "$startdir/../installer/devtools/devtools.toml" "${pkgdir}/opt/fron/installer/devtools/devtools.toml"
+  for module in __init__ config engine providers rag safety secrets view; do
+    install -Dm644 "assistant/${module}.py" "${pkgdir}/opt/fron/hub/assistant/${module}.py"
+  done
+  install -Dm755 fron-snapshots "${pkgdir}/usr/local/libexec/fron-snapshots"
+  install -Dm755 fron-upgrade "${pkgdir}/usr/local/libexec/fron-upgrade"
+  install -Dm644 io.ruryos.Fron.desktop "${pkgdir}/usr/share/applications/io.ruryos.Fron.desktop"
+  install -Dm644 io.ruryos.Fron.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/io.ruryos.Fron.svg"
+  install -Dm644 io.ruryos.Fron.metainfo.xml "${pkgdir}/usr/share/metainfo/io.ruryos.Fron.metainfo.xml"
+  install -Dm644 io.ruryos.fron.snapshots.policy "${pkgdir}/usr/share/polkit-1/actions/io.ruryos.fron.snapshots.policy"
+  install -Dm644 io.ruryos.fron.upgrade.policy "${pkgdir}/usr/share/polkit-1/actions/io.ruryos.fron.upgrade.policy"
+  install -Dm755 fron-power "${pkgdir}/usr/local/libexec/fron-power"
+  install -Dm644 io.ruryos.fron.power.policy "${pkgdir}/usr/share/polkit-1/actions/io.ruryos.fron.power.policy"
+}

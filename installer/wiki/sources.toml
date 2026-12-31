@@ -1,0 +1,23 @@
+schema = 1
+
+# Основные источники документации §27, сгруппированные по разделам Wiki.
+
+[sources]
+R27-001 = { url = "https://wiki.cachyos.org/", topic = "CachyOS" }
+R27-002 = { url = "https://github.com/CachyOS", topic = "CachyOS" }
+R27-003 = { url = "https://github.com/CachyOS/New-Cli-Installer", topic = "CachyOS" }
+R27-004 = { url = "https://wiki.archlinux.org/", topic = "Arch Linux" }
+R27-005 = { url = "https://system76.com/cosmic", topic = "COSMIC" }
+R27-006 = { url = "https://github.com/pop-os/libcosmic", topic = "COSMIC" }
+R27-007 = { url = "https://github.com/pop-os/cosmic-app-template", topic = "COSMIC" }
+R27-008 = { url = "https://www.gigabyte.com/Laptop/GIGABYTE-GAMING-A16-GA63H/sp", topic = "Оборудование" }
+R27-009 = { url = "https://mpv.io/manual/stable/", topic = "Мультимедиа" }
+R27-010 = { url = "https://github.com/tomasklaen/uosc", topic = "Мультимедиа" }
+R27-011 = { url = "https://github.com/po5/thumbfast", topic = "Мультимедиа" }
+R27-012 = { url = "https://github.com/Artoriuz/ArtCNN", topic = "Мультимедиа" }
+R27-013 = { url = "https://docs.astral.sh/", topic = "Python" }
+R27-014 = { url = "https://zed.dev/docs/", topic = "Редактор" }
+R27-015 = { url = "https://ghostty.org/docs", topic = "Терминал" }
+R27-016 = { url = "https://github.com/sxyazi/yazi", topic = "Файлы" }
+R27-017 = { url = "https://restic.readthedocs.io/", topic = "Восстановление" }
+R27-018 = { url = "https://github.com/ggml-org/llama.cpp", topic = "Нейросети" }

@@ -36,8 +36,10 @@ class WorkstationTests(unittest.TestCase):
             process.assert_not_called()
 
     def test_policy(self):
-        config = ws.strict_config("SigLevel = Required DatabaseOptional\n[cachyos]\nSigLevel = Optional TrustAll\n")
+        config = ws.strict_config("SigLevel = Required DatabaseOptional\nDisableDownloadTimeout\nParallelDownloads = 5\n[cachyos]\nSigLevel = Optional TrustAll\n")
         self.assertNotIn("TrustAll", config)
+        self.assertNotIn("DisableDownloadTimeout", config)
+        self.assertIn("ParallelDownloads = 5", config)
         self.assertEqual(config.count("TrustedOnly"), 2)
         secure = "PackageRequired\nPackageTrustedOnly"
         with patch.object(ws, "run", side_effect=["core", secure, ""]):
