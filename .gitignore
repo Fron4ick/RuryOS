@@ -1,5 +1,8 @@
 __pycache__/
 *.pyc
+
+# Рабочее пространство агента (скрипты автоматизации, логи, скриншоты)
+.agents/
 fron-audit-*/
 hardware-report.json
 hardware-report.html
