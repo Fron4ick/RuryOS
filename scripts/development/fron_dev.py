@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import html
 import json
+import os
 import platform
 import re
 import shutil
@@ -124,6 +125,8 @@ class Registry:
         for key in self.tasks:
             walk(key)
 
+        validate_diary(self.root)
+
     def upcoming(self):
         return [key for key, t in self.tasks.items()
                 if t["status"] in {"READY", "IN_PROGRESS", "NEEDS_REWORK"}
@@ -172,6 +175,131 @@ def show_tasks(reg, keys):
 
 
 ISSUE_STATUSES = {"BLOCKED", "HARDWARE_PENDING", "NEEDS_REWORK"}
+SESSION_NAME = re.compile(r"^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})-EKT-(\d{2,3})-([a-z0-9][a-z0-9-]*)\.md$")
+MARKDOWN_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+
+
+def validate_diary(root):
+    """Check the session log, changelog headings and latest-session references."""
+    folder = root / "development/sessions"
+    files = sorted(folder.glob("*.md"))
+    if not files:
+        raise ValueError("Журнал сессий пуст")
+    for expected, path in enumerate(files, 1):
+        match = SESSION_NAME.fullmatch(path.name)
+        if not match:
+            raise ValueError(f"Протокол {path.name}: имя должно иметь вид YYYYMMDD-HHMM-EKT-NN-slug.md")
+        serial = int(match.group(6))
+        if serial != expected:
+            raise ValueError(f"Протокол {path.name}: ожидается номер {expected:02d}")
+        text = path.read_text(encoding="utf-8")
+        first = text.splitlines()[0] if text.strip() else ""
+        if not first.startswith("# "):
+            raise ValueError(f"Протокол {path.name}: требуется заголовок первого уровня")
+        if serial >= 27 and not re.search(r"^## ", text, re.M):
+            raise ValueError(f"Протокол {path.name}: требуется раздел ##")
+        for link in MARKDOWN_LINK.finditer(text):
+            target = link.group(2)
+            if target.startswith(("http://", "https://", "#")):
+                continue
+            resolved = (path.parent / target).resolve()
+            try:
+                resolved.relative_to(root.resolve())
+            except ValueError:
+                raise ValueError(f"Протокол {path.name}: ссылка вне репозитория {target}") from None
+            if not resolved.is_file():
+                raise ValueError(f"Протокол {path.name}: ссылка не найдена {target}")
+
+    lines = (root / "CHANGELOG.md").read_text(encoding="utf-8").splitlines()
+    headings = []
+    for number, line in enumerate(lines, 1):
+        if line.startswith("## "):
+            headings.append(line)
+            if not re.match(r"^## \d{4}-\d{2}-\d{2} · .+", line):
+                raise ValueError(f"CHANGELOG.md:{number}: заголовок должен начинаться с даты")
+        elif line.strip() and not headings and not (number == 1 and line.startswith("# ")):
+            raise ValueError(f"CHANGELOG.md:{number}: запись должна начинаться с заголовка ##")
+    if not headings:
+        raise ValueError("CHANGELOG.md: нет разделов ##")
+
+    latest = files[-1]
+    match = SESSION_NAME.fullmatch(latest.name)
+    serial = int(match.group(6))
+    date = f"{match.group(1)}-{match.group(2)}-{match.group(3)}"
+    if f"сессия {serial}" not in headings[0].lower():
+        raise ValueError(f"CHANGELOG.md: первый заголовок не описывает сессию {serial}")
+    if not headings[0].startswith(f"## {date} · "):
+        raise ValueError(f"CHANGELOG.md: первый заголовок не соответствует дате {date}")
+    latest_path = latest.relative_to(root).as_posix()
+    for name in ("CHANGELOG.md", "PROJECT_STATE.md", "HANDOFF.md"):
+        if latest_path not in (root / name).read_text(encoding="utf-8"):
+            raise ValueError(f"{name}: нет ссылки на последний протокол {latest_path}")
+
+
+def resolve_link(target, base, root, development):
+    if target.startswith(("http://", "https://", "#")):
+        return target
+    if "://" in target:
+        return None
+    resolved = (base / target).resolve()
+    try:
+        resolved.relative_to(root.resolve())
+    except ValueError:
+        return None
+    if not resolved.is_file():
+        return None
+    return Path(os.path.relpath(resolved, development)).as_posix()
+
+
+def render_inline(text, base, root, development):
+    esc = html.escape
+    result = []
+    position = 0
+    for match in MARKDOWN_LINK.finditer(text):
+        result.append(esc(text[position:match.start()]))
+        href = resolve_link(match.group(2), base, root, development)
+        if href is None:
+            result.append(esc(match.group(0)))
+        else:
+            result.append(f'<a href="{esc(href)}">{esc(match.group(1))}</a>')
+        position = match.end()
+    result.append(esc(text[position:]))
+    return "".join(result)
+
+
+def render_note(body, base, root, development):
+    """Render the small Markdown subset used by session protocols."""
+    esc = html.escape
+    lines = body.splitlines()
+    blocks = []
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        if not line.strip():
+            index += 1
+            continue
+        if line.startswith(("```", "~~~")):
+            fence = line[:3]
+            index += 1
+            code = []
+            while index < len(lines) and not lines[index].startswith(fence):
+                code.append(lines[index])
+                index += 1
+            if index < len(lines):
+                index += 1
+            blocks.append(f"<pre>{esc(chr(10).join(code))}</pre>")
+            continue
+        if line.startswith("## "):
+            blocks.append(f"<h3>{render_inline(line[3:].strip(), base, root, development)}</h3>")
+            index += 1
+            continue
+        paragraph = [line]
+        index += 1
+        while index < len(lines) and lines[index].strip() and not lines[index].startswith(("```", "~~~", "## ")):
+            paragraph.append(lines[index])
+            index += 1
+        blocks.append(f"<p>{render_inline(chr(10).join(paragraph), base, root, development)}</p>")
+    return "".join(blocks)
 
 
 def changelog_entries(root):
@@ -218,7 +346,8 @@ def report(reg):
 
     sessions = []
     vm_result = ""
-    for path in sorted((reg.root / "development/sessions").glob("*.md"), reverse=True):
+    development = reg.root / "development"
+    for path in sorted((development / "sessions").glob("*.md"), reverse=True):
         content = path.read_text(encoding="utf-8").strip().split("\n\n", 1)
         title = content[0].lstrip("# ").strip()
         body = content[1] if len(content) > 1 else ""
@@ -229,7 +358,7 @@ def report(reg):
                 vm_result = (f'<article class="vm"><h2>Проверено в VirtualBox</h2>'
                              f'<p>{esc(excerpt[1])}</p>'
                              f'<a href="sessions/{esc(path.name)}">{esc(title)}</a></article>')
-        paragraphs = "".join(f"<p>{esc(part)}</p>" for part in body.split("\n\n"))
+        paragraphs = render_note(body, path.parent, reg.root, development)
         sessions.append(f'<details><summary>{esc(title)}</summary>{paragraphs}'
                         f'<a href="sessions/{esc(path.name)}">Открыть протокол</a></details>')
 
