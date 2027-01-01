@@ -2,6 +2,29 @@
 
 Сессия 106 · [Бенчмарки и нейросети](development/sessions/20270101-1755-EKT-106-bench-neural.md). Цели §14.6 выполнены на целевом железе; локальный AI сквозной. Далее: релиз 0.2.0 (собран, ждёт установки с sudo), UEFI-VM-прогон установщика, применение профилей §5–§8 владельцем.
 
+## Действия владельца (нужен sudo и/или доступ к GitHub)
+
+Публикация изменений (3 коммита локально, push не выполнен — нет токена):
+
+```text
+cd ~/RuryOS && git push origin main && git tag v0.2.0 && git push origin v0.2.0
+```
+
+Применение недостающих пакетов на этой машине (GA63VH, hostname ruryos):
+
+```text
+sudo pacman -S --needed vulkan-radeon lib32-vulkan-radeon nvidia-open-dkms nvidia-utils lib32-nvidia-utils cuda nvidia-prime switcheroo-control power-profiles-daemon amd-ucode fwupd yt-dlp chromium \
+  uv rustup rust-analyzer cargo-nextest cargo-watch cargo-audit cargo-deny sccache mold pnpm bun typescript biome eslint prettier \
+  exfatprogs ntfs-3g dosfstools mtools xfsprogs f2fs-tools udftools lvm2 cdrtools gvfs-mtp ifuse gvfs-smb nfs-utils \
+  gst-plugins-good gst-plugins-bad gst-plugins-ugly unrar imagemagick pandoc-cli perl-image-exiftool zram-generator
+sudo systemctl enable --now power-profiles-daemon fstrim.timer paccache.timer systemd-zram-setup@zram0
+sudo python3 -I /home/user/RuryOS/installer/recovery/limine_snapper_sync.py --write   # меню Limine в конвенции doctor
+```
+
+Установка собранного пакета Fron Hub 0.2.0: `sudo pacman -U /home/user/RuryOS/hub/fron-hub-0.2.0-1-any.pkg.tar.zst`.
+
+Пользовательские менеджеры уже установлены без root этой сессией: uv (~/.local/bin), rustup+cargo-инструменты (~/.cargo/bin), pnpm/bun/typescript/biome/eslint/prettier/vite/playwright (~/.local/bin, ~/.local/share/pnpm/bin) — работают, но smoke профилей по дизайну проверяет системный PATH, поэтому для приёмки M09 нужен pacman-вариант из команды выше.
+
 Сессия 105 · [Установщик: pacstrap и Limine](development/sessions/20270101-1750-EKT-105-installer-boot.md). Код установщика завершён; остался реальный прогон в одноразовой UEFI-VM (pacstrap/Limine/doctor/Snapshots-меню).
 
 Сессия 104 · [Визуальная проверка в COSMIC на GA63VH](development/sessions/20270101-1745-EKT-104-visual-verification.md). Целевой ноутбук теперь — рабочая машина (hostname ruryos): проверены 18 разделов, темы, подсветка, переключатель языка (баг исправлен: `relabel()`).

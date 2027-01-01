@@ -304,6 +304,7 @@ dimension = "implementation"
 depends = []
 files = ["installer/devtools/python.py", "installer/devtools/python.toml", "installer/devtools/python.md", "templates/python/smoke.py", "tests/test_python_env.py", "tests/test_python_templates.py"]
 evidence = ["development/sessions/20261230-0053-EKT-64-python-gui.md", "development/sessions/20270101-1745-EKT-104-visual-verification.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
+blocker = "Пользовательский uv установлен (работает), но smoke по дизайну проверяет системный PATH: нужен sudo pacman -S uv (команды в HANDOFF.md)."
 
 [tasks.M09-T03]
 title = "Rust"
@@ -314,6 +315,7 @@ dimension = "implementation"
 depends = []
 files = ["installer/devtools/rust.py", "installer/devtools/rust.toml", "installer/devtools/rust.md", "templates/rust/smoke.py", "tests/test_rust_env.py", "tests/test_rust_templates.py"]
 evidence = ["development/sessions/20261230-0037-EKT-62-vm-verify.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
+blocker = "rustup/rust-analyzer/cargo-nextest/cargo-watch/cargo-audit/cargo-deny/sccache/mold установлены пользовательски (~/.cargo/bin); для приёмки нужен pacman-вариант с sudo (команды в HANDOFF.md)."
 
 [tasks.M09-T04]
 title = "C и C++"
@@ -344,6 +346,7 @@ dimension = "implementation"
 depends = []
 files = ["installer/devtools/javascript.py", "installer/devtools/javascript.toml", "installer/devtools/javascript.md", "templates/javascript/smoke.py", "tests/test_javascript_env.py", "tests/test_javascript_templates.py"]
 evidence = ["development/sessions/20261230-0037-EKT-62-vm-verify.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
+blocker = "pnpm/bun/typescript/biome/eslint/prettier/vite/playwright установлены пользовательски; для приёмки нужен pacman-вариант с sudo; chromium требует sudo (команды в HANDOFF.md)."
 
 [tasks.M09-T07]
 title = "Java, Kotlin и Android"
