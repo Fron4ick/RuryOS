@@ -150,6 +150,12 @@ class JournalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "предпросмотр"):
             journal.verify_packages(book2, [package])
 
+    def test_create_accepts_string_path(self):
+        """Регрессия VM-прогона: путь-строка должен приводиться к Path."""
+        book = journal.Journal.create(str(self.path), STAGES, dry_run=True)
+        self.assertEqual(book.path, self.path)
+        self.assertEqual(journal.Journal.load(str(self.path)).path, self.path)
+
     def test_cli_rollback_action(self):
         book = journal.Journal.create(self.path, STAGES)
         book.set("preflight", "DONE")

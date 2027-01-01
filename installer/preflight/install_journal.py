@@ -66,7 +66,7 @@ def _now():
 
 class Journal:
     def __init__(self, path, data):
-        self.path = path
+        self.path = Path(path)
         self.data = data
 
     @classmethod
