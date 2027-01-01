@@ -1,0 +1,268 @@
+# M04-T01 Графика — evidence
+# Дата: 2027-01-01 17:29:28 +0300
+
+=== python3 installer/hardware/hardware.py graphics check
+{"profile": "graphics", "packages": ["cuda", "egl-wayland", "ffmpeg", "lib32-mesa", "lib32-nvidia-utils", "lib32-vulkan-icd-loader", "lib32-vulkan-radeon", "libglvnd", "libva", "libva-mesa-driver", "libva-utils", "mesa", "nvidia-open-dkms", "nvidia-utils", "vulkan-icd-loader", "vulkan-radeon"], "missing": ["cuda", "lib32-mesa", "lib32-nvidia-utils", "lib32-vulkan-icd-loader", "lib32-vulkan-radeon", "libva-mesa-driver", "libva-utils", "nvidia-open-dkms", "nvidia-utils", "vulkan-radeon"], "complete": false, "manual_requirements": ["R5-1-001", "R5-1-002", "R5-1-007", "R5-1-014", "R5-1-015", "R5-1-016", "R5-1-017", "R5-1-018"]}
+
+=== python3 installer/hardware/hardware.py graphics report
+{
+  "R5-1-001": {
+    "kind": "policy",
+    "items": [
+      "Все пункты R5-1-002…R5-1-018 проверяются по отдельности."
+    ]
+  },
+  "R5-1-002": {
+    "kind": "kernel",
+    "items": [
+      "amdgpu"
+    ]
+  },
+  "R5-1-003": {
+    "kind": "package",
+    "items": [
+      "mesa",
+      "vulkan-radeon",
+      "libva-mesa-driver"
+    ]
+  },
+  "R5-1-004": {
+    "kind": "package",
+    "items": [
+      "vulkan-icd-loader"
+    ]
+  },
+  "R5-1-005": {
+    "kind": "package",
+    "items": [
+      "nvidia-open-dkms"
+    ]
+  },
+  "R5-1-006": {
+    "kind": "package",
+    "items": [
+      "nvidia-utils",
+      "lib32-nvidia-utils"
+    ]
+  },
+  "R5-1-007": {
+    "kind": "policy",
+    "items": [
+      "PRIME Render Offload через switcheroo-control/nvidia-prime и явный запуск prime-run."
+    ]
+  },
+  "R5-1-008": {
+    "kind": "package",
+    "items": [
+      "lib32-mesa",
+      "lib32-vulkan-radeon",
+      "lib32-vulkan-icd-loader"
+    ]
+  },
+  "R5-1-009": {
+    "kind": "package",
+    "items": [
+      "vulkan-icd-loader",
+      "libglvnd",
+      "egl-wayland"
+    ]
+  },
+  "R5-1-010": {
+    "kind": "package",
+    "items": [
+      "cuda"
+    ]
+  },
+  "R5-1-011": {
+    "kind": "package",
+    "items": [
+      "cuda"
+    ]
+  },
+  "R5-1-012": {
+    "kind": "package",
+    "items": [
+      "ffmpeg",
+      "nvidia-utils"
+    ]
+  },
+  "R5-1-013": {
+    "kind": "package",
+    "items": [
+      "libva",
+      "libva-utils"
+    ]
+  },
+  "R5-1-014": {
+    "kind": "hardware",
+    "items": [
+      "vainfo и ffmpeg -hwaccels на GA63H"
+    ]
+  },
+  "R5-1-015": {
+    "kind": "policy",
+    "items": [
+      "CHWD и официальные репозитории CachyOS/Arch; сторонние драйверы только после аудита."
+    ]
+  },
+  "R5-1-016": {
+    "kind": "hardware",
+    "items": [
+      "NVIDIA на linux-cachyos и linux-cachyos-lts"
+    ]
+  },
+  "R5-1-017": {
+    "kind": "policy",
+    "items": [
+      "Radeon iGPU по умолчанию; NVIDIA включается явно для тяжёлых задач."
+    ]
+  },
+  "R5-1-018": {
+    "kind": "policy",
+    "items": [
+      "Явный запуск: prime-run <app> или DRI_PRIME=1."
+    ]
+  }
+}
+
+=== python3 installer/hardware/hardware.py graphics packages
+cuda egl-wayland ffmpeg lib32-mesa lib32-nvidia-utils lib32-vulkan-icd-loader lib32-vulkan-radeon libglvnd libva libva-mesa-driver libva-utils mesa nvidia-open-dkms nvidia-utils vulkan-icd-loader vulkan-radeon
+
+=== ls -la /sys/class/drm/
+итого 0
+drwxr-xr-x  2 root root    0 янв  1 17:04 .
+drwxr-xr-x 78 root root    0 янв  1 17:04 ..
+lrwxrwxrwx  1 root root    0 янв  1 17:05 card1 -> ../../devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1
+lrwxrwxrwx  1 root root    0 янв  1 17:05 card1-DP-1 -> ../../devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1/card1-DP-1
+lrwxrwxrwx  1 root root    0 янв  1 17:05 card1-DP-2 -> ../../devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1/card1-DP-2
+lrwxrwxrwx  1 root root    0 янв  1 17:05 card1-DP-3 -> ../../devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1/card1-DP-3
+lrwxrwxrwx  1 root root    0 янв  1 17:05 card1-DP-4 -> ../../devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1/card1-DP-4
+lrwxrwxrwx  1 root root    0 янв  1 17:05 card1-DP-5 -> ../../devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1/card1-DP-5
+lrwxrwxrwx  1 root root    0 янв  1 17:05 card1-DP-6 -> ../../devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1/card1-DP-6
+lrwxrwxrwx  1 root root    0 янв  1 17:05 card1-DP-7 -> ../../devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1/card1-DP-7
+lrwxrwxrwx  1 root root    0 янв  1 17:05 card1-DP-8 -> ../../devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1/card1-DP-8
+lrwxrwxrwx  1 root root    0 янв  1 17:05 card1-eDP-1 -> ../../devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1/card1-eDP-1
+lrwxrwxrwx  1 root root    0 янв  1 17:05 card1-Writeback-1 -> ../../devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1/card1-Writeback-1
+lrwxrwxrwx  1 root root    0 янв  1 17:05 renderD128 -> ../../devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/renderD128
+-r--r--r--  1 root root 4096 янв  1 17:13 version
+
+=== drm card -> device links
+/sys/class/drm/card1: /sys/devices/pci0000:00/0000:00:08.1/0000:65:00.0
+/sys/class/drm/card1-DP-1: /sys/devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1
+/sys/class/drm/card1-DP-2: /sys/devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1
+/sys/class/drm/card1-DP-3: /sys/devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1
+/sys/class/drm/card1-DP-4: /sys/devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1
+/sys/class/drm/card1-DP-5: /sys/devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1
+/sys/class/drm/card1-DP-6: /sys/devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1
+/sys/class/drm/card1-DP-7: /sys/devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1
+/sys/class/drm/card1-DP-8: /sys/devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1
+/sys/class/drm/card1-eDP-1: /sys/devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1
+/sys/class/drm/card1-Writeback-1: /sys/devices/pci0000:00/0000:00:08.1/0000:65:00.0/drm/card1
+
+=== drm connector modes
+--- /sys/class/drm/card1-DP-1/modes
+--- /sys/class/drm/card1-DP-2/modes
+--- /sys/class/drm/card1-DP-3/modes
+--- /sys/class/drm/card1-DP-4/modes
+--- /sys/class/drm/card1-DP-5/modes
+--- /sys/class/drm/card1-DP-6/modes
+--- /sys/class/drm/card1-DP-7/modes
+--- /sys/class/drm/card1-DP-8/modes
+--- /sys/class/drm/card1-eDP-1/modes
+1920x1200
+1920x1200
+1920x1080
+1600x1200
+1680x1050
+1280x1024
+1440x900
+1280x800
+1280x720
+1024x768
+800x600
+640x480
+--- /sys/class/drm/card1-Writeback-1/modes
+
+=== backlight
+/sys/class/backlight/amdgpu_bl1: max=65535 actual=24110 type=raw
+
+=== vulkan icd dirs
+/usr/share/vulkan/icd.d/:
+nvidia_icd.json
+
+=== timeout 30 vulkaninfo --summary
+Xlib:  extension "NV-GLX" missing on display ":1".
+ERROR: [Loader Message] Code 0 : setup_loader_term_phys_devs:  Failed to detect any valid GPUs in the current config
+ERROR at /usr/src/debug/vulkan-tools/Vulkan-Tools/vulkaninfo/./vulkaninfo.h:249:vkEnumeratePhysicalDevices failed with ERROR_INITIALIZATION_FAILED
+
+=== timeout 20 glxinfo -B
+timeout: не удалось выполнить команду «glxinfo»: Нет такого файла или каталога
+
+=== timeout 15 nvidia-smi
+NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.
+
+
+=== prime tooling
+
+=== xorg conf
+00-keyboard.conf
+
+=== pacman -Q graphics stack
+mesa 3:26.3.2-3
+nvidia-390xx-utils 390.157-25
+
+=== connector status
+card1-DP-1: status=disconnected enabled=disabled
+card1-DP-2: status=disconnected enabled=disabled
+card1-DP-3: status=disconnected enabled=disabled
+card1-DP-4: status=disconnected enabled=disabled
+card1-DP-5: status=disconnected enabled=disabled
+card1-DP-6: status=disconnected enabled=disabled
+card1-DP-7: status=disconnected enabled=disabled
+card1-DP-8: status=disconnected enabled=disabled
+card1-eDP-1: status=connected enabled=enabled
+
+=== vgaswitcheroo
+
+=== nvidia pci state
+vendor=0x10de
+device=0x2d19
+class=0x030000
+power/runtime_status=active
+power/control=on
+
+=== DRI drivers
+apple_dri.so
+armada-drm_dri.so
+asahi_dri.so
+crocus_dri.so
+d3d12_dri.so
+d3d12_drv_video.so
+etnaviv_dri.so
+exynos_dri.so
+gm12u320_dri.so
+hdlcd_dri.so
+hx8357d_dri.so
+i915_dri.so
+ili9163_dri.so
+ili9225_dri.so
+ili9341_dri.so
+ili9486_dri.so
+imx-dcss_dri.so
+imx-drm_dri.so
+imx-lcdif_dri.so
+ingenic-drm_dri.so
+iris_dri.so
+kgsl_dri.so
+kirin_dri.so
+kms_swrast_dri.so
+komeda_dri.so
+
+=== lib32 dir
+libstdc++.modules.json
+
+=== vainfo
+timeout: не удалось выполнить команду «vainfo»: Нет такого файла или каталога
+
+=== radeon_top / gpu tools
+/usr/bin/nvtop

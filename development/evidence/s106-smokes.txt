@@ -1,0 +1,26 @@
+=== python smoke ===
+{"ok": false, "complete": 0, "total": 1, "incomplete": ["R12-2-002"], "missing": ["uv"], "missing_commands": ["uv"], "tools": ["ruff", "polars", "pyright", "pytest", "jupyterlab", "numpy", "matplotlib", "pandas", "scipy", "fastapi", "flask", "torch"], "manager": "uv", "checks": {"manager_self": "FileNotFoundError", "lint": "FileNotFoundError", "types": "FileNotFoundError", "tests": "FileNotFoundError", "notebook": "FileNotFoundError", "data": "FileNotFoundError", "web": "FileNotFoundError", "ml": "FileNotFoundError"}}
+=== rust smoke ===
+{"ok": false, "complete": 0, "total": 8, "incomplete": ["R12-3-002", "R12-3-007", "R12-3-008", "R12-3-009", "R12-3-010", "R12-3-011", "R12-3-012", "R12-3-013"], "missing": ["rustup", "rust-analyzer", "cargo-nextest", "cargo-watch", "cargo-audit", "cargo-deny", "sccache", "mold"], "missing_commands": ["rustup", "rust-analyzer", "cargo-nextest", "cargo-watch", "cargo-audit", "cargo-deny", "sccache", "mold"], "toolchain": ["stable", "cargo", "rustfmt", "clippy"], "manager": "rustup", "checks": {"project": "FileNotFoundError", "toolchain": "FileNotFoundError", "analyzer": "FileNotFoundError", "nextest": "FileNotFoundError", "watch": "FileNotFoundError", "audit": "FileNotFoundError", "deny": "FileNotFoundError", "sccache": "FileNotFoundError", "mold": "FileNotFoundError"}}
+=== javascript smoke ===
+{"ok": false, "complete": 2, "total": 9, "incomplete": ["R12-6-004", "R12-6-005", "R12-6-006", "R12-6-007", "R12-6-008", "R12-6-009", "R12-6-012"], "missing": ["pnpm", "bun", "typescript", "biome", "eslint", "prettier", "chromium"], "missing_commands": ["pnpm", "bun", "tsc", "biome", "eslint", "prettier", "chromium"], "tools": ["vite", "playwright"], "manager": "pnpm", "checks": {"runtime": "FileNotFoundError", "typescript": "FileNotFoundError", "biome": "FileNotFoundError", "eslint": "FileNotFoundError", "prettier": "FileNotFoundError", "chromium": "FileNotFoundError", "vite": "FileNotFoundError", "playwright": "FileNotFoundError"}}
+=== mpv smoke ===
+{"ok": false, "complete": 3, "total": 4, "incomplete": ["R10-1-006"], "missing": ["yt-dlp"], "missing_commands": ["yt-dlp"], "config_errors": [], "smoke": "passed"}
+=== storage smoke ===
+python3: can't open file '/home/user/RuryOS/installer/storage.py': [Errno 2] No such file or directory
+=== formats smoke ===
+python3: can't open file '/home/user/RuryOS/installer/formats.py': [Errno 2] No such file or directory
+=== storage smoke ===
+Traceback (most recent call last):
+  File "/home/user/RuryOS/installer/storage/storage.py", line 12, in <module>
+    from installer.devtools import toolkit as _tk
+ModuleNotFoundError: No module named 'installer'
+=== formats smoke ===
+Traceback (most recent call last):
+  File "/home/user/RuryOS/installer/formats/formats.py", line 12, in <module>
+    from installer.devtools import toolkit as _tk
+ModuleNotFoundError: No module named 'installer'
+=== storage smoke ===
+{"ok": false, "complete": 1, "total": 6, "incomplete": ["R7-1-018", "R7-2-005", "R7-2-006", "R7-2-007", "R7-2-008"], "missing": ["exfatprogs", "ntfs-3g", "dosfstools", "mtools", "xfsprogs", "f2fs-tools", "udftools", "lvm2", "cdrtools", "gvfs-mtp", "ifuse", "gvfs-smb", "nfs-utils"], "missing_commands": ["mkfs.exfat", "ntfs-3g", "mkfs.fat", "mdir", "mkfs.xfs", "mkfs.f2fs", "mkudffs", "lvm", "mkisofs", "ifuse", "mount.nfs", "showmount"], "checks": {"versions": "FileNotFoundError"}}
+=== formats smoke ===
+{"ok": false, "complete": 0, "total": 1, "incomplete": ["R8-018"], "missing": ["gst-plugins-good", "gst-plugins-bad", "gst-plugins-ugly", "unrar", "imagemagick", "pandoc-cli", "perl-image-exiftool"], "missing_commands": ["unrar", "magick", "pandoc", "exiftool"], "checks": {"versions": "FileNotFoundError"}}

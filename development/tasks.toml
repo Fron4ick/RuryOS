@@ -34,12 +34,12 @@ evidence = ["development/sessions/20261210-1600-EKT-28-organization-acceptance.m
 [tasks.M01-T01]
 title = "Обязательное предварительное исследование"
 section = "2"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["development/research/2026-12-08-platform.md", "installer/preflight/release_check.py", "tests/test_release_check.py"]
-evidence = ["development/test-reports/2026-12-08-release-wsl.md"]
+evidence = ["development/test-reports/2026-12-08-release-wsl.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md"]
 
 [tasks.M01-T02]
 title = "Аппаратная платформа"
@@ -53,12 +53,12 @@ files = ["development/research/2026-12-08-platform.md"]
 [tasks.M02-T01]
 title = "Аппаратный аудит"
 section = "2.2"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 5
 dimension = "implementation"
 depends = []
 files = ["migration/windows/Export-FronHardware.ps1", "tests/test_windows_audit.ps1", "installer/preflight/linux_audit.py", "tests/test_linux_audit.py"]
-evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/test-reports/2026-12-08-linux-audit.md", "development/test-reports/2026-12-08-platform-probes.md", "development/test-reports/2026-12-08-display-storage-sleep.md", "development/test-reports/2026-12-08-migration-preview.md", "development/sessions/20261208-1848-EKT-18-windows-ps51.md", "development/sessions/20261208-1850-EKT-19-windows-host.md", "development/sessions/20261208-1939-EKT-21-windows-firmware.md", "development/sessions/20261209-0440-EKT-26-display-edid.md", "development/sessions/20261211-0330-EKT-32-live-vm-audit.md", "development/sessions/20261212-2144-EKT-33-readiness.md", "development/sessions/20261212-2236-EKT-34-virtualbox.md"]
+evidence = ["development/test-reports/2026-12-08-bootstrap.md", "development/test-reports/2026-12-08-linux-audit.md", "development/test-reports/2026-12-08-platform-probes.md", "development/test-reports/2026-12-08-display-storage-sleep.md", "development/test-reports/2026-12-08-migration-preview.md", "development/sessions/20261208-1848-EKT-18-windows-ps51.md", "development/sessions/20261208-1850-EKT-19-windows-host.md", "development/sessions/20261208-1939-EKT-21-windows-firmware.md", "development/sessions/20261209-0440-EKT-26-display-edid.md", "development/sessions/20261211-0330-EKT-32-live-vm-audit.md", "development/sessions/20261212-2144-EKT-33-readiness.md", "development/sessions/20261212-2236-EKT-34-virtualbox.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md"]
 
 [tasks.M03-T01]
 title = "Архитектура операционной системы"
@@ -93,12 +93,12 @@ evidence = ["development/test-reports/2026-12-08-plan-keys.md", "development/ses
 [tasks.M02-T02]
 title = "Миграция с Windows"
 section = "4.3"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 5
 dimension = "implementation"
 depends = ["M02-T01"]
 files = ["migration/windows/plan_migration.py", "tests/test_migration_plan.py", "migration/windows/migration_backup.py", "tests/test_migration_backup.py", "migration/windows/export_profiles.py", "tests/test_profile_export.py", "migration/windows/wsl_backup.py", "tests/test_wsl_backup.py", "migration/windows/PROFILE-MIGRATION.md", "migration/windows/key_transfer.py", "migration/windows/KEY-TRANSFER.md", "tests/test_key_transfer.py", "migration/windows/check_bookmarks.py", "tests/worktree_transfer_probe.py"]
-evidence = ["development/test-reports/2026-12-08-migration-preview.md", "development/test-reports/2026-12-08-restore.md", "development/test-reports/2026-12-08-profiles-wsl.md", "development/test-reports/2026-12-08-plan-keys.md", "development/test-reports/2026-12-08-release-wsl.md", "development/test-reports/2026-12-08-bookmarks-progress.md", "development/sessions/20261209-0430-EKT-24-worktree-migration.md", "development/sessions/20261209-0435-EKT-25-transfer-probe.md", "development/sessions/20261210-1710-EKT-29-external-exfat.md", "development/sessions/20261210-2100-EKT-30-wsl-keys-external.md", "development/sessions/20261212-2144-EKT-33-readiness.md", "development/sessions/20261213-2240-EKT-38-external.md"]
+evidence = ["development/test-reports/2026-12-08-migration-preview.md", "development/test-reports/2026-12-08-restore.md", "development/test-reports/2026-12-08-profiles-wsl.md", "development/test-reports/2026-12-08-plan-keys.md", "development/test-reports/2026-12-08-release-wsl.md", "development/test-reports/2026-12-08-bookmarks-progress.md", "development/sessions/20261209-0430-EKT-24-worktree-migration.md", "development/sessions/20261209-0435-EKT-25-transfer-probe.md", "development/sessions/20261210-1710-EKT-29-external-exfat.md", "development/sessions/20261210-2100-EKT-30-wsl-keys-external.md", "development/sessions/20261212-2144-EKT-33-readiness.md", "development/sessions/20261213-2240-EKT-38-external.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md"]
 
 [tasks.M03-T04]
 title = "Разметка накопителя"
@@ -108,7 +108,7 @@ weight = 5
 dimension = "implementation"
 depends = ["M03-T03"]
 files = ["installer/preflight/install_plan.py", "installer/preflight/INSTALL-PLAN.md", "installer/preflight/install_execute.py", "tests/test_install_plan.py", "tests/test_install_execute.py"]
-evidence = ["development/test-reports/2026-12-08-storage-layout.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261212-2236-EKT-34-virtualbox.md", "development/sessions/20261230-0102-EKT-65-install-execute.md", "development/sessions/20261230-0124-EKT-70-installer-vm-verify.md"]
+evidence = ["development/test-reports/2026-12-08-storage-layout.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261212-2236-EKT-34-virtualbox.md", "development/sessions/20261230-0102-EKT-65-install-execute.md", "development/sessions/20261230-0124-EKT-70-installer-vm-verify.md", "development/sessions/20270101-1750-EKT-105-installer-boot.md"]
 
 [tasks.M03-T05]
 title = "Автономность"
@@ -118,40 +118,40 @@ weight = 5
 dimension = "implementation"
 depends = ["M03-T02"]
 files = ["installer/preflight/install_journal.py", "installer/preflight/INSTALL-JOURNAL.md", "tests/test_install_journal.py", "installer/preflight/install_plan.py", "installer/preflight/install_execute.py", "tests/test_install_plan.py", "tests/test_install_execute.py", "installer/preflight/offline_kit.py", "tests/test_offline_kit.py", "installer/workstation/workstation.py", "tests/test_workstation.py"]
-evidence = ["development/test-reports/2026-12-08-install-journal.md", "development/sessions/20261208-1628-EKT-15-preview-journal.md", "development/sessions/20261208-1633-EKT-16-package-signatures.md", "development/sessions/20261208-1636-EKT-17-offline-kit.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261213-2122-EKT-35-workstation.md", "development/sessions/20261230-0102-EKT-65-install-execute.md", "development/sessions/20261230-0124-EKT-70-installer-vm-verify.md"]
+evidence = ["development/test-reports/2026-12-08-install-journal.md", "development/sessions/20261208-1628-EKT-15-preview-journal.md", "development/sessions/20261208-1633-EKT-16-package-signatures.md", "development/sessions/20261208-1636-EKT-17-offline-kit.md", "development/sessions/20261210-2130-EKT-31-installer-deep-tests.md", "development/sessions/20261213-2122-EKT-35-workstation.md", "development/sessions/20261230-0102-EKT-65-install-execute.md", "development/sessions/20261230-0124-EKT-70-installer-vm-verify.md", "development/sessions/20270101-1750-EKT-105-installer-boot.md"]
 
 [tasks.M04-T01]
 title = "Графическая подсистема"
 section = "5.1"
-status = "HARDWARE_PENDING"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = ["M03-T01"]
 files = ["installer/hardware/hardware.py", "installer/hardware/graphics.toml", "installer/hardware/README.md", "tests/test_hardware_power.py"]
-evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md"]
-blocker = "Требуется GIGABYTE GAMING A16 GA63H: проверить GPU, PRIME, CUDA, NVENC/NVDEC и оба ядра."
+evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md"]
+blocker = "GA63VH доступен: amdgpu/mesa работают; не установлены RADV, драйвер NVIDIA (nvidia-open-dkms/nvidia-utils), CUDA — нужен sudo владельца (команды в протоколе сессии 103)."
 
 [tasks.M04-T02]
 title = "Поддержка ноутбука"
 section = "5.2"
-status = "HARDWARE_PENDING"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/hardware/hardware.py", "installer/hardware/laptop.toml", "installer/hardware/README.md", "tests/test_hardware_power.py"]
-evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md"]
-blocker = "Требуется GIGABYTE GAMING A16 GA63H: проверить яркость, 165 Гц, Fn, звук, тачпад, дисплеи, сон и охлаждение."
+evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md"]
+blocker = "GA63VH: яркость/тачпад/звук/сеть/батарея подтверждены; 165 Гц не перечислен DRM-режимами (нужен разбор EDID с root); RGB-клавиатура и лимит заряда недоступны; сон не проверялся."
 
 [tasks.M04-T03]
 title = "Прошивки"
 section = "5.3"
-status = "HARDWARE_PENDING"
+status = "IN_PROGRESS"
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/hardware/hardware.py", "installer/hardware/firmware.toml", "installer/hardware/README.md", "tests/test_hardware_power.py"]
-evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md"]
-blocker = "Требуется GA63H: сверить linux-firmware, AMD microcode, fwupd и доступность обновлений прошивок без автоматического BIOS."
+evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md"]
+blocker = "GA63VH: linux-firmware/amdgpu есть, amd-ucode и fwupd не установлены (нужен sudo); BIOS FB09, Secure Boot off, обновление BIOS вручную по политике R5-3-003."
 
 [tasks.M06-T01]
 title = "Производительность и энергопотребление"
@@ -161,8 +161,8 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/power/power.py", "installer/power/power.toml", "installer/power/README.md", "tests/test_hardware_power.py"]
-evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md"]
-blocker = "Профили не применялись на GA63H; нужны проверка AMD P-State, sched_ext, температур и энергопотребления."
+evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md"]
+blocker = "amd-pstate-epp active (EPP balance_performance); профили не применялись (нет power-profiles-daemon), zram/fstrim/paccache отключены — нужен sudo владельца; температура 45–50 °C в покое."
 
 [tasks.M07-T01]
 title = "Универсальная поддержка накопителей"
@@ -172,7 +172,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/storage/README.md", "installer/storage/storage.py", "installer/storage/storage.toml", "tests/test_storage_formats.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
 
 [tasks.M07-T02]
 title = "Файловые системы"
@@ -182,7 +182,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/storage/storage.toml", "installer/storage/storage.py", "installer/storage/README.md", "installer/devtools/toolkit.py", "tests/test_storage_formats.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
 
 [tasks.M07-T03]
 title = "Внешние устройства"
@@ -192,7 +192,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/storage/storage.toml", "installer/storage/storage.py", "installer/storage/README.md", "installer/devtools/toolkit.py", "tests/test_storage_formats.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
 
 [tasks.M07-T04]
 title = "Поддержка файловых форматов"
@@ -202,7 +202,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/formats/formats.toml", "installer/formats/formats.py", "installer/formats/README.md", "tests/test_storage_formats.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
 
 [tasks.M07-T05]
 title = "Обязательный комплект пользовательских приложений"
@@ -222,7 +222,8 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/mpv/README.md", "installer/mpv/mpv.py"]
-evidence = ["development/sessions/20261228-1535-EKT-56-vm-smoke.md"]
+evidence = ["development/sessions/20261228-1535-EKT-56-vm-smoke.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
+blocker = "smoke на целевом железе 3/4: не установлен yt-dlp (нужен sudo); конфигурация mpv в репозитории готова."
 
 [tasks.M10-T02]
 title = "Компоненты"
@@ -302,7 +303,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/python.py", "installer/devtools/python.toml", "installer/devtools/python.md", "templates/python/smoke.py", "tests/test_python_env.py", "tests/test_python_templates.py"]
-evidence = ["development/sessions/20261230-0053-EKT-64-python-gui.md"]
+evidence = ["development/sessions/20261230-0053-EKT-64-python-gui.md", "development/sessions/20270101-1745-EKT-104-visual-verification.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
 
 [tasks.M09-T03]
 title = "Rust"
@@ -312,7 +313,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/rust.py", "installer/devtools/rust.toml", "installer/devtools/rust.md", "templates/rust/smoke.py", "tests/test_rust_env.py", "tests/test_rust_templates.py"]
-evidence = ["development/sessions/20261230-0037-EKT-62-vm-verify.md"]
+evidence = ["development/sessions/20261230-0037-EKT-62-vm-verify.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
 
 [tasks.M09-T04]
 title = "C и C++"
@@ -342,7 +343,7 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/javascript.py", "installer/devtools/javascript.toml", "installer/devtools/javascript.md", "templates/javascript/smoke.py", "tests/test_javascript_env.py", "tests/test_javascript_templates.py"]
-evidence = ["development/sessions/20261230-0037-EKT-62-vm-verify.md"]
+evidence = ["development/sessions/20261230-0037-EKT-62-vm-verify.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
 
 [tasks.M09-T07]
 title = "Java, Kotlin и Android"
@@ -425,52 +426,52 @@ files = ["development/decisions/0011-fron-architecture.md", "development/decisio
 [tasks.M12-T03]
 title = "Интерфейс"
 section = "14.3"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 5
 dimension = "implementation"
 depends = []
 files = ["hub/monitor.py", "tests/test_hub_monitor.py", "hub/fron.py", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/README.md", "development/Fron.html", "hub/nav.py", "tests/test_hub_nav.py", "hub/theme.py", "tests/test_hub_theme.py", "hub/i18n.py", "tests/test_hub_i18n.py", "hub/accent.py", "tests/test_hub_accent.py", "hub/highlight.py", "tests/test_hub_highlight.py", "development/fron-template.html", "development/decisions/0007-fron.md", "development/decisions/0008-hub.md"]
-evidence = ["development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261220-1558-EKT-40-hub.md", "development/sessions/20261220-1548-EKT-39-fron.md", "development/sessions/20261231-0117-EKT-94-nav-i18n.md", "development/sessions/20261231-0120-EKT-95-headers-i18n.md", "development/sessions/20261231-0129-EKT-97-ui-i18n.md", "development/sessions/20261231-0131-EKT-98-i18n-vm.md"]
+evidence = ["development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261220-1558-EKT-40-hub.md", "development/sessions/20261220-1548-EKT-39-fron.md", "development/sessions/20261231-0117-EKT-94-nav-i18n.md", "development/sessions/20261231-0120-EKT-95-headers-i18n.md", "development/sessions/20261231-0129-EKT-97-ui-i18n.md", "development/sessions/20261231-0131-EKT-98-i18n-vm.md", "development/sessions/20261231-0138-EKT-100-highlight.md", "development/sessions/20261231-0142-EKT-101-shortcuts.md", "development/sessions/20261231-0145-EKT-102-vm-verify.md", "development/sessions/20270101-1745-EKT-104-visual-verification.md"]
 
 [tasks.M12-T04]
 title = "Разделы приложения"
 section = "14.4"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 5
 dimension = "implementation"
 depends = []
 files = ["hub/fron-upgrade", "hub/history.py", "hub/io.ruryos.fron.upgrade.policy", "tests/test_hub_upgrade.py", "development/decisions/0010-upgrade.md", "tests/test_hub_updates.py", "hub/monitor.py", "tests/test_hub_monitor.py", "hub/fron.py", "hub/io.ruryos.Fron.desktop", "hub/io.ruryos.Fron.svg", "hub/README.md", "hub/catalog.py", "tests/test_hub_catalog.py", "hub/fron-snapshots", "hub/io.ruryos.fron.snapshots.policy", "tests/test_hub_snapshots.py", "development/decisions/0009-snapshots.md"]
-evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1745-EKT-46-review.md", "development/sessions/20261220-1723-EKT-45-snapshots.md", "development/sessions/20261220-1636-EKT-44-services.md", "development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261220-1558-EKT-40-hub.md", "development/sessions/20261230-0156-EKT-76-hub-vm-verify.md"]
+evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1745-EKT-46-review.md", "development/sessions/20261220-1723-EKT-45-snapshots.md", "development/sessions/20261220-1636-EKT-44-services.md", "development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261220-1558-EKT-40-hub.md", "development/sessions/20261230-0156-EKT-76-hub-vm-verify.md", "development/sessions/20270101-1745-EKT-104-visual-verification.md"]
 
 [tasks.M12-T05]
 title = "Управление системой"
 section = "14.5"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 5
 dimension = "implementation"
 depends = ["M11-T01"]
 files = ["hub/fron-upgrade", "hub/history.py", "hub/io.ruryos.fron.upgrade.policy", "tests/test_hub_upgrade.py", "development/decisions/0010-upgrade.md", "hub/fron-snapshots", "hub/io.ruryos.fron.snapshots.policy", "tests/test_hub_snapshots.py", "development/decisions/0009-snapshots.md", "hub/fron-power", "hub/io.ruryos.fron.power.policy", "tests/test_hub_power.py", "development/decisions/0011-power.md", "hub/fron.py", "hub/monitor.py", "tests/test_hub_monitor.py"]
-evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1745-EKT-46-review.md", "development/sessions/20261220-1723-EKT-45-snapshots.md", "development/sessions/20261220-1636-EKT-44-services.md", "development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261231-0033-EKT-86-management.md", "development/sessions/20261231-0103-EKT-91-power-polkit.md"]
+evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1745-EKT-46-review.md", "development/sessions/20261220-1723-EKT-45-snapshots.md", "development/sessions/20261220-1636-EKT-44-services.md", "development/sessions/20261220-1621-EKT-43-actions.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261231-0033-EKT-86-management.md", "development/sessions/20261231-0103-EKT-91-power-polkit.md", "development/sessions/20270101-1745-EKT-104-visual-verification.md"]
 
 [tasks.M12-T06]
 title = "Требования к производительности Fron Hub"
 section = "14.6"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 5
 dimension = "implementation"
 depends = []
 files = ["hub/monitor.py", "tests/test_hub_monitor.py", "hub/perf.py", "tests/test_hub_perf.py"]
-evidence = ["development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261231-0050-EKT-89-hub-perf.md", "development/sessions/20261231-0054-EKT-90-hub-perf-vm.md"]
+evidence = ["development/sessions/20261220-1615-EKT-42-desktop.md", "development/sessions/20261220-1603-EKT-41-monitor.md", "development/sessions/20261231-0050-EKT-89-hub-perf.md", "development/sessions/20261231-0054-EKT-90-hub-perf-vm.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
 
 [tasks.M13-T02]
 title = "Режимы работы"
 section = "15.1"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["hub/assistant/__init__.py", "hub/assistant/config.py", "hub/assistant/secrets.py", "hub/assistant/view.py", "hub/fron.py", "tests/test_assistant.py", "tests/test_assistant_ui.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1309-EKT-55-assistant-ui.md"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1309-EKT-55-assistant-ui.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
 
 [tasks.M13-T03]
 title = "Поддерживаемые провайдеры"
@@ -480,22 +481,22 @@ weight = 3
 dimension = "implementation"
 depends = ["M13-T02"]
 files = ["hub/assistant/providers.py", "hub/assistant/secrets.py", "hub/assistant/view.py", "hub/fron.py", "tests/test_assistant.py", "tests/test_assistant_ui.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1309-EKT-55-assistant-ui.md"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1309-EKT-55-assistant-ui.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
 
 [tasks.M13-T04]
 title = "Возможности помощника"
 section = "15.3"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["hub/assistant/rag.py", "hub/assistant/engine.py", "hub/assistant/view.py", "hub/fron.py", "hub/PKGBUILD", "hub/README.md", "tests/test_assistant.py", "tests/test_assistant_ui.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1309-EKT-55-assistant-ui.md"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1309-EKT-55-assistant-ui.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
 
 [tasks.M13-T05]
 title = "Безопасность"
 section = "15.4"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
@@ -505,7 +506,7 @@ evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "
 [tasks.M12-T07]
 title = "Интеграция Fron Hub в COSMIC"
 section = "16"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 5
 dimension = "implementation"
 depends = []
@@ -520,7 +521,8 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/reserve/reserve.py", "installer/reserve/reserve.toml", "installer/reserve/README.md", "tests/test_reserve.py"]
-evidence = ["development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md"]
+evidence = ["development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
+blocker = "Замеры на целевом GA63VH выполнены; остаются сравнительный прогон штатного CachyOS и энергопотребление/видео-кадр (нужны драйверы и доступ к питанию)."
 
 [tasks.M05-T01]
 title = "Надёжность и восстановление"
@@ -540,7 +542,7 @@ weight = 5
 dimension = "implementation"
 depends = []
 files = ["hub/fron-upgrade", "hub/history.py", "hub/io.ruryos.fron.upgrade.policy", "tests/test_hub_upgrade.py", "development/decisions/0010-upgrade.md", "installer/recovery/update_check.py", "installer/recovery/UPDATE.md", "tests/test_update_check.py"]
-evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1548-EKT-39-fron.md"]
+evidence = ["development/sessions/20261220-2117-EKT-47-upgrade.md", "development/sessions/20261220-1548-EKT-39-fron.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md"]
 
 [tasks.M11-T01]
 title = "Конфигурация и воспроизводимость"
@@ -550,7 +552,7 @@ weight = 5
 dimension = "implementation"
 depends = []
 files = ["cli/fronctl", "installer/workstation/workstation.toml", "installer/workstation/workstation.py", "tests/test_workstation.py", "cli/__init__.py", "cli/main.py", "cli/archive.py", "cli/profiles.py", "cli/retention.py", "cli/README.md", "profiles/developer.toml", "profiles/workstation.toml", "installer/virtualbox/workstation_bundle.py", "tests/test_workstation_bundle.py", "installer/virtualbox/verify_workstation.py", "development/decisions/0007-fron.md"]
-evidence = ["development/sessions/20261220-1548-EKT-39-fron.md", "development/sessions/20261213-2122-EKT-35-workstation.md", "development/sessions/20261229-0056-EKT-59-vm-cosmic.md"]
+evidence = ["development/sessions/20261220-1548-EKT-39-fron.md", "development/sessions/20261213-2122-EKT-35-workstation.md", "development/sessions/20261229-0056-EKT-59-vm-cosmic.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md"]
 
 [tasks.M00-T02]
 title = "Структура репозитория"
@@ -575,11 +577,12 @@ evidence = ["development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md"]
 [tasks.M16-T01]
 title = "Аппаратные тесты"
 section = "22.2"
-status = "HARDWARE_PENDING"
+status = "IN_PROGRESS"
 weight = 5
 dimension = "hardware"
 depends = ["M03-T02","M04-T01"]
-blocker = "Требуются целевой GA63H и загрузка подготовленной системы."
+evidence = ["development/sessions/20270101-1735-EKT-103-hardware-evidence.md"]
+blocker = "Целевой GA63VH доступен, свидетельства собраны; остаются проверки с root: сон/пробуждение, драйвер NVIDIA, применение профилей питания."
 
 [tasks.M17-T01]
 title = "Измерение производительности"

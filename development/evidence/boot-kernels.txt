@@ -1,0 +1,126 @@
+# Ядра и загрузчик — evidence
+# Дата: 2027-01-01 17:31:00 +0300
+
+=== pacman -Q linux-cachyos linux-cachyos-lts
+linux-cachyos 7.3.9-1
+linux-cachyos-lts 6.18.68-1
+
+=== uname -r
+7.3.9-1-cachyos
+
+=== /etc/hostname
+ruryos
+
+=== cpu
+model name	: AMD Ryzen 7 260 w/ Radeon 780M Graphics
+cpu MHz		: 1093.439
+siblings	: 16
+model name	: AMD Ryzen 7 260 w/ Radeon 780M Graphics
+cpu MHz		: 1093.439
+siblings	: 16
+
+=== ls -la /boot
+итого 356020
+drwxr-xr-x 4 root root      4096 янв  1  1970 .
+dr-xr-xr-x 1 root root       122 янв  1 15:29 ..
+drwxr-xr-x 3 root root      4096 янв  1 15:31 EFI
+-rwxr-xr-x 1 root root 165238008 янв  1 16:19 initramfs-linux-cachyos.img
+-rwxr-xr-x 1 root root 163710645 янв  1 16:18 initramfs-linux-cachyos-lts.img
+-rwxr-xr-x 1 root root       482 янв  1 15:31 limine.conf
+drwxr-xr-x 2 root root      4096 янв  1 17:05 loader
+-rwxr-xr-x 1 root root  17723904 янв  1 15:29 vmlinuz-linux-cachyos
+-rwxr-xr-x 1 root root  17863168 янв  1 15:29 vmlinuz-linux-cachyos-lts
+
+=== /boot/limine* /boot/EFI
+-rwxr-xr-x 1 root root  482 янв  1 15:31 /boot/limine.conf
+
+/boot/EFI:
+итого 12
+drwxr-xr-x 3 root root 4096 янв  1 15:31 .
+drwxr-xr-x 4 root root 4096 янв  1  1970 ..
+drwxr-xr-x 2 root root 4096 янв  1 15:31 BOOT
+
+=== /boot/limine.cfg
+cat: /boot/limine.cfg: Нет такого файла или каталога
+
+=== /etc/limine.conf
+cat: /etc/limine.conf: Нет такого файла или каталога
+
+=== bootctl status
+systemd-boot not installed in ESP.
+System:
+      Firmware: n/a (n/a)
+ Firmware Arch: x64
+   Secure Boot: disabled (unknown)
+  TPM2 Support: yes
+  Measured UKI: no
+   Measured OS: no
+  Boot into FW: supported
+ Platform Lang: en_US.UTF-8
+
+Current Boot Loader:
+        Product: Limine 12.12.0
+       Features: ✗ Boot counting
+                 ✓ Menu timeout control
+                 ✓ One-shot menu timeout control
+                 ✓ Default entry control
+                 ✓ One-shot entry control
+                 ✗ Support for XBOOTLDR partition
+                 ✗ Support for passing random seed to OS
+                 ✗ Load drop-in drivers
+                 ✗ Support Type #1 sort-key field
+                 ✗ Support @saved pseudo-entry
+                 ✗ Support Type #1 devicetree field
+                 ✗ Enroll SecureBoot keys
+
+=== /proc/cmdline
+cryptdevice=/dev/nvme0n1p2:cryptroot root=/dev/mapper/cryptroot rootflags=subvol=@ rw
+
+=== efi fw_platform_size
+64
+
+=== mkinitcpio presets
+linux-cachyos-lts.preset
+linux-cachyos.preset
+
+=== mkinitcpio.conf MODULES/HOOKS
+MODULES=()
+HOOKS=(base udev autodetect microcode modconf kms keyboard keymap consolefont block encrypt filesystems fsck)
+
+=== pacman -Q limine bootloader pkgs
+limine 12.12.0-1
+
+=== efibootmgr
+
+=== nvidia modules dir (dkms)
+backlight
+fbdev
+ls: невозможно получить доступ к '/usr/lib/modules/7.3.9-1-cachyos/updates/': Нет такого файла или каталога
+
+=== modules.builtin nvidia
+
+=== /boot/limine.conf
+timeout: 5
+default_entry: 1
+
+/RuryOS
+    protocol: linux
+    path: boot():/vmlinuz-linux-cachyos
+    cmdline: cryptdevice=/dev/nvme0n1p2:cryptroot root=/dev/mapper/cryptroot rootflags=subvol=@ rw
+    module_path: boot():/initramfs-linux-cachyos.img
+
+/RuryOS LTS
+    protocol: linux
+    path: boot():/vmlinuz-linux-cachyos-lts
+    cmdline: cryptdevice=/dev/nvme0n1p2:cryptroot root=/dev/mapper/cryptroot rootflags=subvol=@ rw
+    module_path: boot():/initramfs-linux-cachyos-lts.img
+
+=== /boot/EFI/BOOT
+итого 412
+drwxr-xr-x 2 root root   4096 янв  1 15:31 .
+drwxr-xr-x 3 root root   4096 янв  1 15:31 ..
+-rwxr-xr-x 1 root root 409600 янв  1 15:31 BOOTX64.EFI
+-rwxr-xr-x 1 root root    482 янв  1 15:31 limine.conf
+
+=== /boot/loader
+/boot/loader/random-seed

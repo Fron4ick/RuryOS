@@ -1,0 +1,111 @@
+# Системный обзор — GIGABYTE GAMING A16 3VH (ruryos)
+# Дата: 2027-01-01 17:28:16 +0300
+
+=== $ hostname
+bash: строка 3: hostname: command not found
+
+=== $ uname -a
+Linux ruryos 7.3.9-1-cachyos #1 SMP PREEMPT_DYNAMIC Thu, 17 Dec 2026 10:20:57 +0000 x86_64 GNU/Linux
+
+=== $ head -12 /etc/os-release
+NAME="Arch Linux"
+PRETTY_NAME="Arch Linux"
+ID=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;23;147;209"
+HOME_URL="https://archlinux.org/"
+DOCUMENTATION_URL="https://wiki.archlinux.org/"
+SUPPORT_URL="https://bbs.archlinux.org/"
+BUG_REPORT_URL="https://gitlab.archlinux.org/groups/archlinux/-/issues"
+PRIVACY_POLICY_URL="https://terms.archlinux.org/docs/privacy-policy/"
+LOGO=archlinux-logo
+
+=== $ python3 --version
+Python 3.14.10
+
+=== $ pacman -Q linux-cachyos linux-cachyos-lts
+linux-cachyos 7.3.9-1
+linux-cachyos-lts 6.18.68-1
+
+=== $ pacman -Q | grep -Ei '^(nvidia|cuda|mesa|vulkan|rocm|hip|linux-firmware|amd-ucode|fwupd|limine|linux-cachyos|lib32|libva|ocl-icd|opencl|egl|glu)'
+egl-wayland 4:1.1.24-1
+eglexternalplatform 1.2.1-1
+glu 9.0.3-3
+hiprt 3.2.0.ceba893-2
+libva 2.24.1-1
+limine 12.12.0-1
+linux-cachyos 7.3.9-1
+linux-cachyos-lts 6.18.68-1
+linux-firmware 1:20261224-3
+linux-firmware-amd 1:20261224-3
+linux-firmware-amdgpu 1:20261224-3
+linux-firmware-atheros 1:20261224-3
+linux-firmware-broadcom 1:20261224-3
+linux-firmware-cirrus 1:20261224-3
+linux-firmware-intel 1:20261224-3
+linux-firmware-mediatek 1:20261224-3
+linux-firmware-nvidia 1:20261224-3
+linux-firmware-other 1:20261224-3
+linux-firmware-radeon 1:20261224-3
+linux-firmware-realtek 1:20261224-3
+linux-firmware-ti 1:20261224-3
+linux-firmware-whence 1:20261224-3
+mesa 3:26.3.2-3
+nvidia-390xx-utils 390.157-25
+ocl-icd 2.3.5-1
+rocm-core 10.2-1
+vulkan-icd-loader 1.4.370.0-1
+vulkan-tools 1.4.370.0-1
+
+=== $ lspci -k | grep -A5 -E 'VGA|3D controller|Audio device|Network controller|Ethernet controller'
+01:00.0 VGA compatible controller: NVIDIA Corporation GB206M [GeForce RTX 5060 Max-Q / Mobile] (rev a1)
+	Subsystem: Gigabyte Technology Co., Ltd Device 6012
+	Kernel modules: nouveau
+01:00.1 Audio device: NVIDIA Corporation GB206 High Definition Audio Controller (rev a1)
+	Subsystem: NVIDIA Corporation Device 0000
+	Kernel driver in use: snd_hda_intel
+	Kernel modules: snd_hda_intel
+02:00.0 Ethernet controller: Realtek Semiconductor Co., Ltd. RTL8111/8168/8211/8411 PCI Express Gigabit Ethernet Controller (rev 15)
+	DeviceName: Realtek
+	Subsystem: Gigabyte Technology Co., Ltd Device 6012
+	Kernel driver in use: r8169
+	Kernel modules: r8169
+03:00.0 Network controller: Realtek Semiconductor Co., Ltd. RTL8852CE PCIe 802.11ax Wireless Network Controller (rev 01)
+	Subsystem: Realtek Semiconductor Co., Ltd. RTL8852CE PCIe 802.11ax Wireless Network Controller
+	Kernel driver in use: rtw89_8852ce
+	Kernel modules: rtw89_8852ce
+04:00.0 Non-Volatile memory controller: Phison Electronics Corporation PS5027-E27T PCIe4 NVMe Controller (DRAM-less) (rev 01)
+	Subsystem: Phison Electronics Corporation PS5027-E27T PCIe4 NVMe Controller (DRAM-less)
+--
+65:00.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] HawkPoint1 [Radeon 760M / 780M Graphics] (rev b6)
+	Subsystem: Gigabyte Technology Co., Ltd Device 6012
+	Kernel driver in use: amdgpu
+	Kernel modules: amdgpu
+65:00.1 Audio device: Advanced Micro Devices, Inc. [AMD/ATI] Radeon High Definition Audio Controller
+	Subsystem: Gigabyte Technology Co., Ltd Device 6012
+	Kernel driver in use: snd_hda_intel
+	Kernel modules: snd_hda_intel
+65:00.2 Encryption controller: Advanced Micro Devices, Inc. [AMD] Phoenix/Phoenix2 CCP/PSP 3.0 Device
+	Subsystem: Gigabyte Technology Co., Ltd Device 6012
+--
+65:00.6 Audio device: Advanced Micro Devices, Inc. [AMD] Ryzen HD Audio Controller
+	DeviceName: Realtek ALC256
+	Subsystem: Gigabyte Technology Co., Ltd Device 6012
+	Kernel driver in use: snd_hda_intel
+	Kernel modules: snd_hda_intel
+66:00.0 Non-Essential Instrumentation [1300]: Advanced Micro Devices, Inc. [AMD] Phoenix/Phoenix2 Dummy Function
+
+=== $ lsmod | grep -E '^(amdgpu|nvidia|nouveau|i915)'
+amdgpu              18898944  51
+
+=== $ grep -E '^(amdgpu|nvidia)' /proc/modules | head
+amdgpu 18898944 51 - Live 0x0000000000000000
+
+=== $ cat /proc/driver/nvidia/version
+cat: /proc/driver/nvidia/version: Нет такого файла или каталога
+
+=== $ ls /dev/nvidia*
+ls: невозможно получить доступ к '/dev/nvidia*': Нет такого файла или каталога
+
+=== $ wc -l /home/user/RuryOS/development/evidence/sys-overview.txt
+110 /home/user/RuryOS/development/evidence/sys-overview.txt

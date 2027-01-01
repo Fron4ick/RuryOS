@@ -1,4 +1,12 @@
-# Состояние RuryOS · 31 декабря 2026
+# Состояние RuryOS · 1 января 2027
+
+Сессия 106 · [Бенчмарки и нейросети на целевом GA63VH](development/sessions/20270101-1755-EKT-106-bench-neural.md). Все цели §14.6 измерены и выполнены (старт 364.8 мс, PSS 85.3 МБ, поиск 17.6–25.8 мс); локальный AI сквозной (llama-server + RAG). Smoke: профили §7/§8 и менеджеры §12 не применены полностью — нужен sudo. 555 тестов.
+
+Сессия 105 · [Установщик: pacstrap и Limine](development/sessions/20270101-1750-EKT-105-installer-boot.md). Стадии fstab→pacstrap→locale→services→snapper→initramfs→bootloader; `limine_snapper_sync.py` (меню в конвенции doctor, pacman-хук); 63 новых теста. Реальное исполнение — в одноразовой UEFI-VM.
+
+Сессия 104 · [Визуальная проверка Fron Hub в COSMIC на GA63VH](development/sessions/20270101-1745-EKT-104-visual-verification.md). 18 разделов проверены через AT-SPI и попиксельный анализ: темы и подсветка совпадают с CSS. Исправлен баг переключателя языка (`Panel.relabel()`).
+
+Сессия 103 · [Аппаратные свидетельства M04/M06](development/sessions/20270101-1735-EKT-103-hardware-evidence.md). Целевой GA63VH: amdgpu/mesa OK; RADV, NVIDIA (только легаси), amd-ucode, fwupd, power-profiles-daemon отсутствуют; 165 Гц не перечислен DRM. Установка пакетов требует sudo владельца.
 
 Сессия 102 · [VM-проверка подсветки и горячих клавиш](development/sessions/20261231-0145-EKT-102-vm-verify.md). CachyOS: 512 тестов OK. §14.3 реализован по коду полностью.
 

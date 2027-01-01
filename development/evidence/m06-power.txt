@@ -1,0 +1,238 @@
+# M06-T01 Питание и производительность — evidence
+# Дата: 2027-01-01 17:30:36 +0300
+
+=== python3 installer/power/power.py check
+{"current": {"platform_profile": "balanced", "platform_profile_choices": "low-power balanced performance", "governor": "powersave", "epp": "balance_performance", "powerprofilesctl": false}, "profiles": ["Eco", "Balanced", "Performance"]}
+
+=== python3 installer/power/power.py profiles
+{
+  "Eco": {
+    "platform_profile": "low-power",
+    "energy_performance_preference": "power",
+    "amdgpu_power_dpm_force_performance_level": "low",
+    "nvidia_power_mode": "power-saver"
+  },
+  "Balanced": {
+    "platform_profile": "balanced",
+    "energy_performance_preference": "balance_power",
+    "amdgpu_power_dpm_force_performance_level": "auto",
+    "nvidia_power_mode": "on-demand"
+  },
+  "Performance": {
+    "platform_profile": "performance",
+    "energy_performance_preference": "performance",
+    "amdgpu_power_dpm_force_performance_level": "high",
+    "nvidia_power_mode": "performance"
+  }
+}
+
+=== python3 installer/power/power.py packages
+power-profiles-daemon zram-generator
+
+=== python3 installer/power/power.py plan
+{
+  "profiles": {
+    "Eco": {
+      "platform_profile": "low-power",
+      "energy_performance_preference": "power",
+      "amdgpu_power_dpm_force_performance_level": "low",
+      "nvidia_power_mode": "power-saver"
+    },
+    "Balanced": {
+      "platform_profile": "balanced",
+      "energy_performance_preference": "balance_power",
+      "amdgpu_power_dpm_force_performance_level": "auto",
+      "nvidia_power_mode": "on-demand"
+    },
+    "Performance": {
+      "platform_profile": "performance",
+      "energy_performance_preference": "performance",
+      "amdgpu_power_dpm_force_performance_level": "high",
+      "nvidia_power_mode": "performance"
+    }
+  },
+  "system": {
+    "zram": true,
+    "journald_max_use": "200M",
+    "paccache_keep": 3,
+    "fstrim_timer": "weekly"
+  },
+  "packages": [
+    "power-profiles-daemon",
+    "zram-generator"
+  ],
+  "policy": "Не использовать конфликтующие менеджеры питания; не отключать защитные механизмы."
+}
+
+=== cpufreq policy0
+amd-pstate-epp
+powersave
+performance powersave
+
+=== cpufreq policy0 attrs
+/sys/devices/system/cpu/cpufreq/policy0/affected_cpus = 0 
+/sys/devices/system/cpu/cpufreq/policy0/amd_pstate_highest_perf = 196 
+/sys/devices/system/cpu/cpufreq/policy0/amd_pstate_hw_prefcore = enabled 
+/sys/devices/system/cpu/cpufreq/policy0/amd_pstate_lowest_nonlinear_freq = 1093439 
+/sys/devices/system/cpu/cpufreq/policy0/amd_pstate_max_freq = 5102713 
+/sys/devices/system/cpu/cpufreq/policy0/amd_pstate_prefcore_ranking = 202 
+/sys/devices/system/cpu/cpufreq/policy0/boost = 1 
+/sys/devices/system/cpu/cpufreq/policy0/cpuinfo_avg_freq = 1093439 
+/sys/devices/system/cpu/cpufreq/policy0/cpuinfo_max_freq = 5102713 
+/sys/devices/system/cpu/cpufreq/policy0/cpuinfo_min_freq = 416548 
+/sys/devices/system/cpu/cpufreq/policy0/cpuinfo_transition_latency = 0 
+/sys/devices/system/cpu/cpufreq/policy0/energy_performance_available_preferences = default performance balance_performance balance_power power custom dynamic  
+/sys/devices/system/cpu/cpufreq/policy0/energy_performance_preference = balance_performance 
+/sys/devices/system/cpu/cpufreq/policy0/related_cpus = 0 
+/sys/devices/system/cpu/cpufreq/policy0/scaling_available_governors = performance powersave 
+/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq = 1093439 
+/sys/devices/system/cpu/cpufreq/policy0/scaling_driver = amd-pstate-epp 
+/sys/devices/system/cpu/cpufreq/policy0/scaling_governor = powersave 
+/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq = 5102713 
+/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq = 1093439 
+/sys/devices/system/cpu/cpufreq/policy0/scaling_setspeed = <unsupported> 
+
+=== amd-pstate module params
+active
+
+=== cpu governors summary
+      1 /sys/devices/system/cpu/cpufreq/policy0: amd-pstate-epp / powersave
+      1 /sys/devices/system/cpu/cpufreq/policy10: amd-pstate-epp / powersave
+      1 /sys/devices/system/cpu/cpufreq/policy11: amd-pstate-epp / powersave
+      1 /sys/devices/system/cpu/cpufreq/policy12: amd-pstate-epp / powersave
+      1 /sys/devices/system/cpu/cpufreq/policy13: amd-pstate-epp / powersave
+      1 /sys/devices/system/cpu/cpufreq/policy14: amd-pstate-epp / powersave
+      1 /sys/devices/system/cpu/cpufreq/policy15: amd-pstate-epp / powersave
+      1 /sys/devices/system/cpu/cpufreq/policy1: amd-pstate-epp / powersave
+      1 /sys/devices/system/cpu/cpufreq/policy2: amd-pstate-epp / powersave
+      1 /sys/devices/system/cpu/cpufreq/policy3: amd-pstate-epp / powersave
+      1 /sys/devices/system/cpu/cpufreq/policy4: amd-pstate-epp / powersave
+      1 /sys/devices/system/cpu/cpufreq/policy5: amd-pstate-epp / powersave
+      1 /sys/devices/system/cpu/cpufreq/policy6: amd-pstate-epp / powersave
+      1 /sys/devices/system/cpu/cpufreq/policy7: amd-pstate-epp / powersave
+      1 /sys/devices/system/cpu/cpufreq/policy8: amd-pstate-epp / powersave
+      1 /sys/devices/system/cpu/cpufreq/policy9: amd-pstate-epp / powersave
+
+=== platform_profile
+balanced
+low-power balanced performance
+
+=== powerprofilesctl --version
+
+=== powerprofilesctl get
+
+=== cpupower frequency-info
+timeout: не удалось выполнить команду «cpupower»: Нет такого файла или каталога
+
+=== sched_ext
+enable_seq
+hotplug_seq
+nr_rejected
+state
+switch_all
+
+=== zram
+
+=== systemd timers
+disabled
+disabled
+inactive
+not-found
+
+=== journald disk usage
+Archived and active journals take up 16M in the file system.
+
+=== upower battery
+  native-path:          BAT1
+  vendor:               COSMX40
+  model:                GAD-640
+  serial:               5220
+  power supply:         yes
+  updated:              Пт 01 янв 2027 17:30:34 (2 seconds ago)
+  has history:          yes
+  has statistics:       yes
+  battery
+    present:             yes
+    rechargeable:        yes
+    state:               charging
+    warning-level:       none
+    energy:              38,4488 Wh
+    energy-empty:        0 Wh
+    energy-full:         71,0936 Wh
+    energy-full-design:  76,0884 Wh
+    voltage-min-design:  15,56 V
+    energy-rate:         52,3283 W
+    voltage:             16,556 V
+    charge-cycles:       142
+    time to full:        37,4 minutes
+    percentage:          54%
+    capacity:            93,4356%
+    technology:          lithium-ion
+    charge-strategy:     Unknown
+    icon-name:          'battery-good-charging-symbolic'
+  History (charge):
+    1798813804	54,000	charging
+    1798813774	53,000	charging
+    1798813744	52,000	charging
+  History (rate):
+    1798813744	52,328	charging
+  History (voltage):
+    1798813834	16,556	charging
+    1798813804	16,540	charging
+    1798813774	16,527	charging
+    1798813744	16,552	charging
+
+
+=== cpuinfo MHz
+
+=== io schedulers
+/sys/block/nvme0n1/queue/scheduler: none [mq-deadline] kyber adios bfq 
+
+=== kernel config CACHY/BORE/SCHED_EXT
+/proc/config.gz
+CONFIG_CACHY=y
+CONFIG_LTO=y
+CONFIG_LTO_CLANG=y
+CONFIG_ARCH_SUPPORTS_LTO_CLANG=y
+CONFIG_ARCH_SUPPORTS_LTO_CLANG_THIN=y
+CONFIG_HAS_LTO_CLANG=y
+# CONFIG_LTO_NONE is not set
+# CONFIG_LTO_CLANG_FULL is not set
+CONFIG_LTO_CLANG_THIN=y
+# CONFIG_LTO_CLANG_THIN_DIST is not set
+
+=== scx packages
+
+=== journald.conf
+[Journal]
+
+=== logind.conf lid
+[Login]
+
+=== loginctl sessions
+3 1000 user seat0 1046 user    tty1 no -
+4 1000 user -     1149 manager -    no -
+
+=== systemctl is-active power-profiles-daemon tuned auto-cpufreq
+inactive
+inactive
+inactive
+
+=== nvidia pcie power (full)
+/sys/bus/pci/devices/0000:01:00.0/power/runtime_status=active
+/sys/bus/pci/devices/0000:01:00.0/power/control=on
+/sys/bus/pci/devices/0000:01:00.0/power/runtime_usage=
+
+=== hwmon sensors
+hwmon0: name=ACAD temp1= temp2=
+hwmon1: name=acpitz temp1=45000 temp2=
+hwmon2: name=BAT1 temp1= temp2=
+hwmon3: name=nvme temp1=33850 temp2=34850
+hwmon4: name=amdgpu temp1=41000 temp2=
+hwmon5: name=k10temp temp1=45875 temp2=
+hwmon6: name=spd5118 temp1=51250 temp2=
+hwmon7: name=spd5118 temp1=46500 temp2=
+hwmon8: name=ucsi_source_psy_USBC000:001 temp1= temp2=
+
+=== amdgpu hwmon
+hwmon4: amdgpu temp=41000

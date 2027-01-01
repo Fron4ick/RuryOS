@@ -1,0 +1,546 @@
+# M04-T02 Ноутбук — evidence
+# Дата: 2027-01-01 17:29:51 +0300
+
+=== python3 installer/hardware/hardware.py laptop check
+{"profile": "laptop", "packages": ["power-profiles-daemon"], "missing": ["power-profiles-daemon"], "complete": false, "manual_requirements": ["R5-2-001", "R5-2-002", "R5-2-003", "R5-2-004", "R5-2-005", "R5-2-006", "R5-2-007", "R5-2-008", "R5-2-009", "R5-2-010", "R5-2-011", "R5-2-012", "R5-2-013", "R5-2-014", "R5-2-015", "R5-2-016", "R5-2-017", "R5-2-018", "R5-2-020", "R5-2-021", "R5-2-022", "R5-2-023", "R5-2-024"]}
+
+=== python3 installer/hardware/hardware.py laptop report
+{
+  "R5-2-001": {
+    "kind": "policy",
+    "items": [
+      "Проверять интерфейсы перед настройкой; отсутствующую функцию не имитировать."
+    ]
+  },
+  "R5-2-002": {
+    "kind": "check",
+    "items": [
+      "/sys/class/backlight и brightnessctl"
+    ]
+  },
+  "R5-2-003": {
+    "kind": "check",
+    "items": [
+      "частота 165 Гц в /sys/class/drm/*/modes"
+    ]
+  },
+  "R5-2-004": {
+    "kind": "policy",
+    "items": [
+      "масштабирование COSMIC/Wayland"
+    ]
+  },
+  "R5-2-005": {
+    "kind": "check",
+    "items": [
+      "клавиши Fn: evtest/udev на GA63H"
+    ]
+  },
+  "R5-2-006": {
+    "kind": "check",
+    "items": [
+      "громкость через pactl/amixer"
+    ]
+  },
+  "R5-2-007": {
+    "kind": "check",
+    "items": [
+      "микрофон mute через pactl/amixer"
+    ]
+  },
+  "R5-2-008": {
+    "kind": "check",
+    "items": [
+      "libinput list-devices и жесты COSMIC"
+    ]
+  },
+  "R5-2-009": {
+    "kind": "check",
+    "items": [
+      "RGB-подсветка: только документированный интерфейс, без произвольной записи в EC"
+    ]
+  },
+  "R5-2-010": {
+    "kind": "check",
+    "items": [
+      "внешние дисплеи: drm connectors и nwg-displays"
+    ]
+  },
+  "R5-2-011": {
+    "kind": "check",
+    "items": [
+      "USB4/USB-C DisplayPort: lspci и drm connectors"
+    ]
+  },
+  "R5-2-012": {
+    "kind": "check",
+    "items": [
+      "Ethernet: ip link и NetworkManager"
+    ]
+  },
+  "R5-2-013": {
+    "kind": "check",
+    "items": [
+      "Wi-Fi/Bluetooth: nmcli и bluetoothctl"
+    ]
+  },
+  "R5-2-014": {
+    "kind": "check",
+    "items": [
+      "веб-камера: v4l2-ctl --list-devices"
+    ]
+  },
+  "R5-2-015": {
+    "kind": "check",
+    "items": [
+      "встроенные динамики: pactl и PipeWire"
+    ]
+  },
+  "R5-2-016": {
+    "kind": "check",
+    "items": [
+      "наушники: jack/pipewire"
+    ]
+  },
+  "R5-2-017": {
+    "kind": "check",
+    "items": [
+      "закрытие крышки: logind HandleLidSwitch"
+    ]
+  },
+  "R5-2-018": {
+    "kind": "hardware",
+    "items": [
+      "сон и пробуждение: не менее 20 циклов на GA63H"
+    ]
+  },
+  "R5-2-019": {
+    "kind": "package",
+    "items": [
+      "power-profiles-daemon"
+    ]
+  },
+  "R5-2-020": {
+    "kind": "check",
+    "items": [
+      "ограничение заряда: /sys/class/power_supply/BAT*/charge_control_end_threshold"
+    ]
+  },
+  "R5-2-021": {
+    "kind": "check",
+    "items": [
+      "охлаждение: /sys/class/thermal и вентиляторы"
+    ]
+  },
+  "R5-2-022": {
+    "kind": "research",
+    "items": [
+      "GiMate: исследовать актуальные WMI-драйверы GIGABYTE"
+    ]
+  },
+  "R5-2-023": {
+    "kind": "policy",
+    "items": [
+      "Не писать в Embedded Controller; сторонние модули только после проверки совместимости, аудита и отката."
+    ]
+  },
+  "R5-2-024": {
+    "kind": "policy",
+    "items": [
+      "Не имитировать поддержку аппаратной функции."
+    ]
+  }
+}
+
+=== python3 installer/hardware/hardware.py laptop packages
+power-profiles-daemon
+
+=== /proc/bus/input/devices
+I: Bus=0019 Vendor=0000 Product=0001 Version=0000
+N: Name="Power Button"
+P: Phys=PNP0C0C/button/input0
+S: Sysfs=/devices/platform/PNP0C0C:00/input/input0
+U: Uniq=
+H: Handlers=kbd event0 
+B: PROP=0
+B: EV=3
+B: KEY=8000 10000000000000 0
+
+I: Bus=0019 Vendor=0000 Product=0005 Version=0000
+N: Name="Lid Switch"
+P: Phys=PNP0C0D/button/input0
+S: Sysfs=/devices/pci0000:00/0000:00:14.3/PNP0C0D:00/input/input1
+U: Uniq=
+H: Handlers=event1 
+B: PROP=0
+B: EV=21
+B: SW=1
+
+I: Bus=0011 Vendor=0001 Product=0001 Version=ab83
+N: Name="AT Translated Set 2 keyboard"
+P: Phys=isa0060/serio0/input0
+S: Sysfs=/devices/platform/i8042/serio0/input/input2
+U: Uniq=
+H: Handlers=sysrq kbd leds event2 
+B: PROP=0
+B: EV=120013
+B: KEY=402000007 ff803078f800d001 feffffdfffcfffff fffffffffffffffe
+B: MSC=10
+B: LED=7
+
+I: Bus=0019 Vendor=0000 Product=0006 Version=0000
+N: Name="Video Bus"
+P: Phys=LNXVIDEO/video/input0
+S: Sysfs=/devices/pci0000:00/0000:00:01.1/acpi.video_bus.0/input/input3
+U: Uniq=
+H: Handlers=kbd event3 
+B: PROP=0
+B: EV=3
+B: KEY=3e000b00000000 0 0 0
+
+I: Bus=0019 Vendor=0000 Product=0006 Version=0000
+N: Name="Video Bus"
+P: Phys=LNXVIDEO/video/input0
+S: Sysfs=/devices/pci0000:00/0000:00:08.1/acpi.video_bus.1/input/input4
+U: Uniq=
+H: Handlers=kbd event4 
+B: PROP=0
+B: EV=3
+B: KEY=3e000b00000000 0 0 0
+
+I: Bus=0003 Vendor=0414 Product=8104 Version=0111
+N: Name="GIGABYTE USB-HID Keyboard"
+P: Phys=usb-0000:65:00.3-4/input0
+S: Sysfs=/devices/pci0000:00/0000:00:08.1/0000:65:00.3/usb1/1-4/1-4:1.0/0003:0414:8104.0001/input/input5
+U: Uniq=AP0000000003
+H: Handlers=sysrq kbd leds event5 
+B: PROP=0
+B: EV=120013
+B: KEY=1000000000007 ff9f207ac14057ff febeffdfffefffff fffffffffffffffe
+B: MSC=10
+B: LED=7
+
+I: Bus=0003 Vendor=0414 Product=8104 Version=0111
+N: Name="GIGABYTE USB-HID Keyboard Mouse"
+P: Phys=usb-0000:65:00.3-4/input2
+S: Sysfs=/devices/pci0000:00/0000:00:08.1/0000:65:00.3/usb1/1-4/1-4:1.2/0003:0414:8104.0003/input/input6
+U: Uniq=AP0000000003
+H: Handlers=event6 js0 mouse0 
+B: PROP=0
+B: EV=1f
+B: KEY=1f0000 0 0 0 0
+B: REL=1943
+B: ABS=3
+B: MSC=10
+
+I: Bus=0003 Vendor=0414 Product=8104 Version=0111
+N: Name="GIGABYTE USB-HID Keyboard Consumer Control"
+P: Phys=usb-0000:65:00.3-4/input2
+S: Sysfs=/devices/pci0000:00/0000:00:08.1/0000:65:00.3/usb1/1-4/1-4:1.2/0003:0414:8104.0003/input/input7
+U: Uniq=AP0000000003
+H: Handlers=kbd event7 
+B: PROP=0
+B: EV=1f
+B: KEY=3f00733fff 0 0 483ffff17aff32d bfd4444600000000 1 130ff38b17d000 677bfad9415fed 19ed68000004400 10000002
+B: REL=1040
+B: ABS=100000000
+B: MSC=10
+
+I: Bus=0003 Vendor=0414 Product=8104 Version=0111
+N: Name="GIGABYTE USB-HID Keyboard"
+P: Phys=usb-0000:65:00.3-4/input2
+S: Sysfs=/devices/pci0000:00/0000:00:08.1/0000:65:00.3/usb1/1-4/1-4:1.2/0003:0414:8104.0003/input/input8
+U: Uniq=AP0000000003
+H: Handlers=event8 
+B: PROP=0
+B: EV=9
+B: ABS=10000000000
+
+I: Bus=0003 Vendor=0414 Product=8104 Version=0111
+N: Name="GIGABYTE USB-HID Keyboard"
+P: Phys=usb-0000:65:00.3-4/input2
+S: Sysfs=/devices/pci0000:00/0000:00:08.1/0000:65:00.3/usb1/1-4/1-4:1.2/0003:0414:8104.0003/input/input9
+U: Uniq=AP0000000003
+H: Handlers=sysrq kbd event9 
+B: PROP=0
+B: EV=100013
+B: KEY=1000000000007 ff980000000007ff febeffdfffefffff fffffffffffffffe
+B: MSC=10
+
+I: Bus=0003 Vendor=0414 Product=8104 Version=0111
+N: Name="GIGABYTE USB-HID Keyboard Wireless Radio Control"
+P: Phys=usb-0000:65:00.3-4/input2
+S: Sysfs=/devices/pci0000:00/0000:00:08.1/0000:65:00.3/usb1/1-4/1-4:1.2/0003:0414:8104.0003/input/input10
+U: Uniq=AP0000000003
+H: Handlers=kbd event10 rfkill 
+B: PROP=0
+B: EV=13
+B: KEY=80000000000000 0 0 0
+B: MSC=10
+
+I: Bus=0010 Vendor=001f Product=0001 Version=0100
+N: Name="PC Speaker"
+P: Phys=isa0061/input0
+S: Sysfs=/devices/platform/pcspkr/input/input11
+U: Uniq=
+H: Handlers=kbd event11 
+B: PROP=0
+B: EV=40001
+B: SND=6
+
+I: Bus=0018 Vendor=04f3 Product=3337 Version=0100
+N: Name="ELAN0A05:00 04F3:3337 Mouse"
+P: Phys=i2c-ELAN0A05:00
+S: Sysfs=/devices/platform/AMDI0010:03/i2c-2/i2c-ELAN0A05:00/0018:04F3:3337.0006/input/input15
+U: Uniq=
+H: Handlers=event12 mouse1 
+B: PROP=0
+B: EV=17
+B: KEY=30000 0 0 0 0
+B: REL=3
+B: MSC=10
+
+I: Bus=0018 Vendor=04f3 Product=3337 Version=0100
+N: Name="ELAN0A05:00 04F3:3337 Touchpad"
+P: Phys=i2c-ELAN0A05:00
+S: Sysfs=/devices/platform/AMDI0010:03/i2c-2/i2c-ELAN0A05:00/0018:04F3:3337.0006/input/input17
+U: Uniq=
+H: Handlers=event13 mouse2 
+B: PROP=5
+B: EV=1b
+B: KEY=e520 10000 0 0 0 0
+B: ABS=2e0800000000003
+B: MSC=20
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="HD-Audio Generic HDMI/DP,pcm=3"
+P: Phys=ALSA
+S: Sysfs=/devices/pci0000:00/0000:00:08.1/0000:65:00.1/sound/card1/input18
+U: Uniq=
+H: Handlers=event14 
+B: PROP=0
+B: EV=21
+B: SW=140
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="HD-Audio Generic HDMI/DP,pcm=7"
+P: Phys=ALSA
+S: Sysfs=/devices/pci0000:00/0000:00:08.1/0000:65:00.1/sound/card1/input19
+U: Uniq=
+H: Handlers=event15 
+B: PROP=0
+B: EV=21
+B: SW=140
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="HD-Audio Generic HDMI/DP,pcm=8"
+P: Phys=ALSA
+S: Sysfs=/devices/pci0000:00/0000:00:08.1/0000:65:00.1/sound/card1/input20
+U: Uniq=
+H: Handlers=event16 
+B: PROP=0
+B: EV=21
+B: SW=140
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="HD-Audio Generic HDMI/DP,pcm=9"
+P: Phys=ALSA
+S: Sysfs=/devices/pci0000:00/0000:00:08.1/0000:65:00.1/sound/card1/input21
+U: Uniq=
+H: Handlers=event17 
+B: PROP=0
+B: EV=21
+B: SW=140
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="HDA NVidia HDMI/DP,pcm=3"
+P: Phys=ALSA
+S: Sysfs=/devices/pci0000:00/0000:00:01.1/0000:01:00.1/sound/card0/input22
+U: Uniq=
+H: Handlers=event18 
+B: PROP=0
+B: EV=21
+B: SW=140
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="HDA NVidia HDMI/DP,pcm=7"
+P: Phys=ALSA
+S: Sysfs=/devices/pci0000:00/0000:00:01.1/0000:01:00.1/sound/card0/input23
+U: Uniq=
+H: Handlers=event19 
+B: PROP=0
+B: EV=21
+B: SW=140
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="HDA NVidia HDMI/DP,pcm=8"
+P: Phys=ALSA
+S: Sysfs=/devices/pci0000:00/0000:00:01.1/0000:01:00.1/sound/card0/input24
+U: Uniq=
+H: Handlers=event20 
+B: PROP=0
+B: EV=21
+B: SW=140
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="HDA NVidia HDMI/DP,pcm=9"
+P: Phys=ALSA
+S: Sysfs=/devices/pci0000:00/0000:00:01.1/0000:01:00.1/sound/card0/input25
+U: Uniq=
+H: Handlers=event21 
+B: PROP=0
+B: EV=21
+B: SW=140
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="HD-Audio Generic Headphone"
+P: Phys=ALSA
+S: Sysfs=/devices/pci0000:00/0000:00:08.1/0000:65:00.6/sound/card2/input26
+U: Uniq=
+H: Handlers=event22 
+B: PROP=0
+B: EV=21
+B: SW=4
+
+
+=== input device names
+/sys/class/input/input0/name: Power Button
+/sys/class/input/input10/name: GIGABYTE USB-HID Keyboard Wireless Radio Control
+/sys/class/input/input11/name: PC Speaker
+/sys/class/input/input15/name: ELAN0A05:00 04F3:3337 Mouse
+/sys/class/input/input17/name: ELAN0A05:00 04F3:3337 Touchpad
+/sys/class/input/input18/name: HD-Audio Generic HDMI/DP,pcm=3
+/sys/class/input/input19/name: HD-Audio Generic HDMI/DP,pcm=7
+/sys/class/input/input1/name: Lid Switch
+/sys/class/input/input20/name: HD-Audio Generic HDMI/DP,pcm=8
+/sys/class/input/input21/name: HD-Audio Generic HDMI/DP,pcm=9
+/sys/class/input/input22/name: HDA NVidia HDMI/DP,pcm=3
+/sys/class/input/input23/name: HDA NVidia HDMI/DP,pcm=7
+/sys/class/input/input24/name: HDA NVidia HDMI/DP,pcm=8
+/sys/class/input/input25/name: HDA NVidia HDMI/DP,pcm=9
+/sys/class/input/input26/name: HD-Audio Generic Headphone
+/sys/class/input/input2/name: AT Translated Set 2 keyboard
+/sys/class/input/input3/name: Video Bus
+/sys/class/input/input4/name: Video Bus
+/sys/class/input/input5/name: GIGABYTE USB-HID Keyboard
+/sys/class/input/input6/name: GIGABYTE USB-HID Keyboard Mouse
+/sys/class/input/input7/name: GIGABYTE USB-HID Keyboard Consumer Control
+/sys/class/input/input8/name: GIGABYTE USB-HID Keyboard
+/sys/class/input/input9/name: GIGABYTE USB-HID Keyboard
+
+=== /proc/asound/cards
+ 0 [NVidia         ]: HDA-Intel - HDA NVidia
+                      HDA NVidia at 0xdc080000 irq 114
+ 1 [Generic        ]: HDA-Intel - HD-Audio Generic
+                      HD-Audio Generic at 0xdc7c8000 irq 116
+ 2 [Generic_1      ]: HDA-Intel - HD-Audio Generic
+                      HD-Audio Generic at 0xdc7c0000 irq 117
+ 3 [acp63          ]: acp63 - acp63
+                      GIGABYTE-GIGABYTEGAMINGA163VH-_CF
+
+=== pactl list sinks short
+56	alsa_output.pci-0000_65_00.6.HiFi__Speaker__sink	PipeWire	s32le 2ch 48000Hz	SUSPENDED
+
+=== pactl list sources short
+56	alsa_output.pci-0000_65_00.6.HiFi__Speaker__sink.monitor	PipeWire	s32le 2ch 48000Hz	SUSPENDED
+57	alsa_input.pci-0000_65_00.6.HiFi__Mic1__source	PipeWire	s32le 2ch 48000Hz	SUSPENDED
+
+=== pactl get-source-mute default
+Mute: no
+
+=== amixer scontrols
+Simple mixer control 'IEC958',0
+Simple mixer control 'IEC958',1
+Simple mixer control 'IEC958',2
+Simple mixer control 'IEC958',3
+
+=== power_supply
+--- /sys/class/power_supply/ACAD
+type=Mains
+online=1
+--- /sys/class/power_supply/BAT1
+type=Battery
+status=Charging
+capacity=53
+capacity_level=Normal
+cycle_count=142
+present=1
+voltage_now=16533000
+charge_full=4569000
+charge_full_design=4890000
+--- /sys/class/power_supply/ucsi-source-psy-USBC000:001
+type=USB
+status=Discharging
+online=0
+voltage_now=0
+
+=== charge control (thresholds)
+
+=== thermal zones
+/sys/class/thermal/thermal_zone0: type=acpitz temp=48000
+
+=== cooling devices
+/sys/class/thermal/cooling_device0: type=Processor max_state=3 cur_state=0
+/sys/class/thermal/cooling_device1: type=Processor max_state=3 cur_state=0
+/sys/class/thermal/cooling_device10: type=Processor max_state=3 cur_state=0
+/sys/class/thermal/cooling_device11: type=Processor max_state=3 cur_state=0
+/sys/class/thermal/cooling_device12: type=Processor max_state=3 cur_state=0
+/sys/class/thermal/cooling_device13: type=Processor max_state=3 cur_state=0
+/sys/class/thermal/cooling_device14: type=Processor max_state=3 cur_state=0
+/sys/class/thermal/cooling_device15: type=Processor max_state=3 cur_state=0
+/sys/class/thermal/cooling_device2: type=Processor max_state=3 cur_state=0
+/sys/class/thermal/cooling_device3: type=Processor max_state=3 cur_state=0
+/sys/class/thermal/cooling_device4: type=Processor max_state=3 cur_state=0
+/sys/class/thermal/cooling_device5: type=Processor max_state=3 cur_state=0
+/sys/class/thermal/cooling_device6: type=Processor max_state=3 cur_state=0
+/sys/class/thermal/cooling_device7: type=Processor max_state=3 cur_state=0
+/sys/class/thermal/cooling_device8: type=Processor max_state=3 cur_state=0
+/sys/class/thermal/cooling_device9: type=Processor max_state=3 cur_state=0
+
+=== WMI devices
+ABBC0F6C-8EA1-11D1-00A0-C90629100000-0
+ABBC0F6F-8EA1-11D1-00A0-C90629100000-1
+ABBC0F72-8EA1-11D1-00A0-C90629100000-3
+ABBC0F75-8EA1-11D1-00A0-C90629100000-2
+asus_wmi              126976  0
+sparse_keymap          12288  1 asus_wmi
+rfkill                 45056  7 rtw89_core,asus_wmi,bluetooth,cfg80211
+video                  81920  2 asus_wmi,amdgpu
+wmi                    45056  2 video,asus_wmi
+
+=== leds
+/sys/class/leds/enp2s0-0::lan: brightness=0 max=255
+/sys/class/leds/enp2s0-1::lan: brightness=0 max=255
+/sys/class/leds/enp2s0-2::lan: brightness=0 max=255
+/sys/class/leds/input2::capslock: brightness=0 max=1
+/sys/class/leds/input2::numlock: brightness=0 max=1
+/sys/class/leds/input2::scrolllock: brightness=0 max=1
+/sys/class/leds/input5::capslock: brightness=0 max=1
+/sys/class/leds/input5::numlock: brightness=0 max=1
+/sys/class/leds/input5::scrolllock: brightness=0 max=1
+/sys/class/leds/rtw89-phy0: brightness=0 max=1
+
+=== lid
+state:      open
+
+=== thunderbolt/usb4
+0-0
+domain0
+
+=== rfkill
+0: hci0: Bluetooth
+	Soft blocked: no
+	Hard blocked: no
+1: phy0: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+
+=== lsusb
+
+=== bluetoothctl show
+
+=== video devices
+/dev/video0
+/dev/video1
+/dev/video2
+/dev/video3

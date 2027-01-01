@@ -12,6 +12,8 @@ migration-preview.json
 *.vhdx
 *.pkg.tar.zst
 *.pkg.tar.xz
+pkg/
+src/
 ruryos-release-*.zip
 .env
 

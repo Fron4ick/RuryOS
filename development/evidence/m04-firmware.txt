@@ -1,0 +1,146 @@
+# M04-T03 Прошивки — evidence
+# Дата: 2027-01-01 17:30:16 +0300
+
+=== python3 installer/hardware/hardware.py firmware check
+{"profile": "firmware", "packages": ["amd-ucode", "fwupd", "linux-firmware"], "missing": ["amd-ucode", "fwupd"], "complete": false, "manual_requirements": ["R5-3-003"]}
+
+=== python3 installer/hardware/hardware.py firmware report
+{
+  "R5-3-001": {
+    "kind": "package",
+    "items": [
+      "linux-firmware",
+      "amd-ucode"
+    ]
+  },
+  "R5-3-002": {
+    "kind": "package",
+    "items": [
+      "fwupd"
+    ]
+  },
+  "R5-3-003": {
+    "kind": "policy",
+    "items": [
+      "BIOS обновляется вручную по официальной инструкции GIGABYTE; fwupd не обновляет BIOS автоматически."
+    ]
+  }
+}
+
+=== python3 installer/hardware/hardware.py firmware packages
+amd-ucode fwupd linux-firmware
+
+=== fwupdmgr --version
+bash: строка 12: fwupdmgr: command not found
+
+=== timeout 20 fwupdmgr get-devices
+timeout: не удалось выполнить команду «fwupdmgr»: Нет такого файла или каталога
+
+=== EFI runtime
+config_table
+efivars
+esrt
+fw_platform_size
+fw_vendor
+runtime
+runtime-map
+systab
+
+=== mokutil --sb-state
+
+=== efivars SecureBoot
+/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c
+ 06 00 00 00 00
+
+
+=== firmware packages
+linux-firmware 1:20261224-3
+linux-firmware-amdgpu 1:20261224-3
+limine 12.12.0-1
+
+=== amdgpu firmware files
+dcn_3_1_4_dmcub.bin.zst
+dcn_3_1_5_dmcub.bin.zst
+dcn_3_1_6_dmcub.bin.zst
+gc_11_0_3_imu.bin.zst
+gc_11_0_3_me.bin.zst
+gc_11_0_3_mec.bin.zst
+gc_11_0_3_mes1.bin.zst
+gc_11_0_3_mes_2.bin.zst
+gc_11_0_3_pfp.bin.zst
+gc_11_0_3_rlc.bin.zst
+psp_13_0_0_sos.bin.zst
+psp_13_0_0_sos_kicker.bin.zst
+psp_13_0_0_ta.bin.zst
+psp_13_0_0_ta_kicker.bin.zst
+psp_13_0_10_sos.bin.zst
+psp_13_0_10_ta.bin.zst
+psp_13_0_11_ta.bin.zst
+psp_13_0_11_toc.bin.zst
+psp_13_0_12_sos.bin.zst
+psp_13_0_12_ta.bin.zst
+
+=== amdgpu firmware count
+743
+
+=== dmesg firmware/amdgpu
+
+=== journalctl boot firmware
+янв 01 17:05:15 ruryos kernel: microcode: Current revision: 0x0a70520a
+янв 01 17:05:15 ruryos kernel: amdgpu: vga_switcheroo: detected switching method \_SB_.PCI0.GP17.VGA_.ATPX handle
+янв 01 17:05:15 ruryos kernel: amdgpu: ATPX version 1, functions 0x00000001
+янв 01 17:05:15 ruryos kernel: amdgpu: ATPX Hybrid Graphics
+янв 01 17:05:15 ruryos kernel: amdgpu: Virtual CRAT table created for CPU
+янв 01 17:05:15 ruryos kernel: amdgpu: Topology: Add CPU node
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: enabling device (0006 -> 0007)
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: initializing kernel modesetting (IP DISCOVERY 0x1002:0x1900 0x1458:0x6012 0xB6).
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: register mmio base: 0xDC700000
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: register mmio size: 524288
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: detected ip block number 0 <common_v1_0_0> (soc21_common)
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: detected ip block number 1 <gmc_v11_0_0> (gmc_v11_0)
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: detected ip block number 2 <ih_v6_0_0> (ih_v6_0)
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: detected ip block number 3 <psp_v13_0_4> (psp)
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: detected ip block number 4 <smu_v13_0_0> (smu)
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: detected ip block number 5 <dce_v1_0_0> (dm)
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: detected ip block number 6 <gfx_v11_0_0> (gfx_v11_0)
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: detected ip block number 7 <sdma_v6_0_0> (sdma_v6_0)
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: detected ip block number 8 <vcn_v4_0_0> (vcn_v4_0)
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: detected ip block number 9 <jpeg_v4_0_0> (jpeg_v4_0)
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: detected ip block number 10 <mes_v11_0_0> (mes_v11_0)
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: Fetched VBIOS from VFCT
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: [drm] ATOM BIOS: 113-PHXGENERIC-001, build: 00148215, ver: 022.012.000.029.000001, 2025/04/18
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: AMD-Vi: PerfOpt armed on IOMMU0
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: vgaarb: deactivate vga console
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: Trusted Memory Zone (TMZ) feature enabled
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: vm size is 262144 GB, 4 levels, block size is 9-bit, fragment size is 9-bit
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: VRAM: 512M 0x0000008000000000 - 0x000000801FFFFFFF (512M used)
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: GART: 512M 0x00007FFF00000000 - 0x00007FFF1FFFFFFF
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: [drm] Detected VRAM RAM=512M, BAR=512M
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: [drm] RAM width 128bits DDR5
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0:  512M of VRAM memory ready
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0:  15668M of GTT memory ready.
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: [drm] GART: num cpu pages 131072, num gpu pages 131072
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: [drm] PCIE GART of 512M enabled (table at 0x0000008000900000).
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: [drm] Loading DMUB firmware via PSP: version=0x08006500
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: [VCN instance 0] Found VCN firmware Version ENC: 1.24 DEC: 9 VEP: 0 Revision: 55
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: MES: vmid_mask_mmhub 0x0000ff00, vmid_mask_gfxhub 0x0000ff00
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: MES: gfx_hqd_mask 0x00000002, compute_hqd_mask 0x0000000c, sdma_hqd_mask 0x000000fc
+янв 01 17:05:15 ruryos kernel: amdgpu 0000:65:00.0: reserve 0x4000000 from 0x8018000000 for PSP TMR
+
+=== SMBIOS system info
+GIGABYTE
+GIGABYTE GAMING A16 3VH
+-CF
+American Megatrends International, LLC.
+FB09
+05/25/2026
+
+=== ESRT entries
+итого 0
+drwxr-xr-x 3 root root 0 янв  1 17:13 .
+drwxr-xr-x 3 root root 0 янв  1 17:13 ..
+drwxr-xr-x 2 root root 0 янв  1 17:13 entry0
+/sys/firmware/efi/esrt/entries/entry0/: fw_class= version= status=
+
+=== TPM
+tpm0
