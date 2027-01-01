@@ -100,7 +100,7 @@ def substitute_placeholder(cmdline, luks_uuid):
     return cmdline
 
 
-def probe_luks_uuid(root, mounts_path="/proc/mounts", run=None):
+def probe_luks_uuid(root, mounts_path="/proc/mounts", sys_path="/sys/block", run=None):
     """UUID LUKS-раздела, на котором смонтирован корень, или None."""
     def tool(argv):
         if run is not None:
@@ -126,6 +126,20 @@ def probe_luks_uuid(root, mounts_path="/proc/mounts", run=None):
     if device is None:
         return None
     backing = tool(["lsblk", "-no", "PKNAME", device])
+    if not backing:
+        # lsblk не всегда отдаёт PKNAME для dm-устройств; смотрим slaves в sysfs.
+        dm_name = device.rsplit("/", 1)[-1]
+        for dm in sorted(Path(sys_path).glob("dm-*")):
+            try:
+                name = (dm / "dm" / "name").read_text(encoding="utf-8").strip()
+            except OSError:
+                continue
+            if name != dm_name:
+                continue
+            slaves = sorted((dm / "slaves").glob("*"))
+            if slaves:
+                backing = slaves[0].name
+                break
     if not backing:
         return None
     return tool(["blkid", "-s", "UUID", "-o", "value", "/dev/" + backing]) or None

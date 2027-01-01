@@ -48,6 +48,21 @@ class PlaceholderTests(unittest.TestCase):
         self.assertEqual(calls[0][:3], ["lsblk", "-no", "PKNAME"])
         self.assertEqual(calls[1][:4], ["blkid", "-s", "UUID", "-o"])
 
+    def test_probe_luks_uuid_sysfs_fallback(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        mounts = Path(tmp.name) / "mounts"
+        mounts.write_text("/dev/mapper/cryptroot / btrfs rw 0 0\n", encoding="utf-8")
+        dm = Path(tmp.name) / "sys/block/dm-0"
+        (dm / "dm").mkdir(parents=True)
+        (dm / "dm/name").write_text("cryptroot", encoding="utf-8")
+        (dm / "slaves").mkdir()
+        (dm / "slaves/vda2").touch()
+        uuid = sync.probe_luks_uuid("/", mounts_path=str(mounts),
+                                    sys_path=str(Path(tmp.name) / "sys/block"),
+                                    run=lambda argv: None if argv[0] == "lsblk" else "abcd-1234")
+        self.assertEqual(uuid, "abcd-1234")
+
     def test_probe_luks_uuid_no_mapper_returns_none(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
