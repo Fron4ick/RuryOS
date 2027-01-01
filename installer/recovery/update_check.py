@@ -77,6 +77,12 @@ def entries(text):
                     raise ValueError
                 active = sections[key] = {}
         elif active is not None:
+            if line.startswith("# vmlinuz-hash:"):
+                active["path_hash"] = line.partition(":")[2].strip()
+                continue
+            if line.startswith("# initramfs-hash:"):
+                active["module_path_hash"] = line.partition(":")[2].strip()
+                continue
             key, _, value = line.partition(":")
             if key in ("path", "protocol", "module_path"):
                 if key in active:
@@ -88,8 +94,10 @@ def entries(text):
 def bootable(boot, kernel, entry, installed_image):
     if entry.get("protocol") != "linux" or installed_image is None:
         return False
-    for key, filename in (("path", "vmlinuz"), ("module_path", "initramfs")):
-        path, _, expected = entry.get(key, "").partition("#")
+    for key, filename, hash_key in (("path", "vmlinuz", "path_hash"),
+                                    ("module_path", "initramfs", "module_path_hash")):
+        path, _, legacy = entry.get(key, "").partition("#")
+        expected = entry.get(hash_key) or legacy
         if not re.fullmatch(r"boot\(\):/[a-zA-Z0-9_-]+/" + kernel + "/" + filename, path):
             return False
         image = boot / path.removeprefix("boot():/")

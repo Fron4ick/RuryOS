@@ -23,12 +23,14 @@ class UpdateChecks(unittest.TestCase):
             self.write(f"usr/lib/modules/{release}/modules.dep", "test")
             self.write(f"usr/lib/modules/{release}/vmlinuz", "vmlinuz" + package)
             self.menu += f"  //{package}\n  protocol: linux\n"
-            for field, file in (("module_path", "initramfs"), ("path", "vmlinuz")):
+            for field, file, hash_key in (("module_path", "initramfs", "# initramfs-hash:"),
+                                          ("path", "vmlinuz", "# vmlinuz-hash:")):
                 data = file + package
                 hash_ = hashlib.blake2b(data.encode()).hexdigest()
                 path = f"private-ID/{package}/{file}"
                 self.write("boot/" + path, data)
-                self.menu += f"  {field}: boot():/{path}#{hash_}\n"
+                self.menu += f"  {hash_key} {hash_}\n"
+                self.menu += f"  {field}: boot():/{path}\n"
         self.write("boot/limine.conf", self.menu)
         self.calls = []
         self.pending = ""

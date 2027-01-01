@@ -119,11 +119,13 @@ class ConventionTests(SyncFixtures):
             vmlinuz = self.root / "usr/lib/modules" / RELEASES[kernel] / "vmlinuz"
             initramfs = self.boot / ("initramfs-" + kernel + ".img")
             self.assertEqual(section["path"],
-                             "boot():/abc123/" + kernel + "/vmlinuz#"
-                             + hashlib.blake2b(vmlinuz.read_bytes()).hexdigest())
+                             "boot():/abc123/" + kernel + "/vmlinuz")
             self.assertEqual(section["module_path"],
-                             "boot():/abc123/" + kernel + "/initramfs#"
-                             + hashlib.blake2b(initramfs.read_bytes()).hexdigest())
+                             "boot():/abc123/" + kernel + "/initramfs")
+            self.assertEqual(section["path_hash"],
+                             hashlib.blake2b(vmlinuz.read_bytes()).hexdigest())
+            self.assertEqual(section["module_path_hash"],
+                             hashlib.blake2b(initramfs.read_bytes()).hexdigest())
             self.assertIn("rd.luks.name=11111111-1111-1111-1111-111111111111=cryptroot",
                           menu)
 
@@ -142,7 +144,7 @@ class ConventionTests(SyncFixtures):
         self.assertIn("  ///3\n", menu)
         self.assertIn("    ////linux-cachyos\n", menu)
         self.assertIn("    ////linux-cachyos-lts\n", menu)
-        self.assertIn("boot():/abc123/snapshots/3/linux-cachyos/vmlinuz#", menu)
+        self.assertIn("boot():/abc123/snapshots/3/linux-cachyos/vmlinuz\n", menu)
         self.assertIn("rootflags=subvol=/@snapshots/3/snapshot", menu)
         self.assertNotIn("///9", menu)
         sections = update_check.entries(menu)
@@ -202,7 +204,7 @@ class FallbackTests(SyncFixtures):
     def test_missing_machine_id_uses_private_id(self):
         (self.root / "etc/machine-id").unlink()
         menu = self.report()["menu"]
-        self.assertIn("boot():/private-ID/linux-cachyos/vmlinuz#", menu)
+        self.assertIn("boot():/private-ID/linux-cachyos/vmlinuz\n", menu)
         self.assertEqual(self.report()["boot_dir"], "private-ID")
 
     def test_cmdline_append_form(self):
