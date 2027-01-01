@@ -189,7 +189,8 @@ def snapshot_entry_text(number, kernel, boot_dir_name, vmlinuz_hash, initramfs_h
 def menu_text(kernel_blocks=(), snapshot_blocks=(), *, timeout=10,
               remember_last_entry=False, os_title="CachyOS", boot_dir_name="private-ID"):
     """Assemble the complete limine.conf in the RuryOS convention."""
-    lines = ["# Limine boot loader configuration (RuryOS)", "timeout: " + str(timeout)]
+    lines = ["# Limine boot loader configuration (RuryOS)", "timeout: " + str(timeout),
+             "default_entry: " + os_title + "/" + KERNELS[0]]
     if remember_last_entry:
         lines.append("remember_last_entry: yes")
     lines.append("")
@@ -300,6 +301,12 @@ def sync(root, boot, *, cmdline=None, machine_id=None, write=False, luks_uuid=No
         finally:
             temporary.unlink(missing_ok=True)
         written.append(str(config))
+        # Копия по fallback-пути UEFI: Limine ищет /EFI/BOOT/limine.conf,
+        # когда не может определить своё загрузочное устройство.
+        fallback = boot / "EFI" / "BOOT" / "limine.conf"
+        fallback.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(config, fallback)
+        written.append(str(fallback))
     return {"menu": text, "boot_dir": name, "entries": entries,
             "snapshots": snapshots, "written": written}
 

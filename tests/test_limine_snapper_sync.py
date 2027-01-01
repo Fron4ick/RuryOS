@@ -138,6 +138,14 @@ class ConventionTests(SyncFixtures):
             self.assertTrue(update_check.bootable(self.boot, kernel, section, installed),
                             kernel)
 
+    def test_write_creates_efi_boot_fallback(self):
+        sync.sync(self.root, self.boot, write=True)
+        fallback = self.boot / "EFI" / "BOOT" / "limine.conf"
+        self.assertTrue(fallback.is_file())
+        self.assertEqual(fallback.read_text(encoding="utf-8"),
+                         (self.boot / "limine.conf").read_text(encoding="utf-8"))
+        self.assertIn("default_entry: CachyOS/linux-cachyos", fallback.read_text(encoding="utf-8"))
+
     def test_snapshot_entries_nested_one_level_deeper(self):
         menu = self.report()["menu"]
         self.assertIn("  //Snapshots\n", menu)
@@ -242,6 +250,7 @@ class TextHelperTests(unittest.TestCase):
         text = sync.menu_text((), (), boot_dir_name="x1")
         self.assertTrue(text.startswith("# Limine boot loader configuration"))
         self.assertIn("timeout: 10\n", text)
+        self.assertIn("default_entry: CachyOS/linux-cachyos\n", text)
         self.assertIn("/CachyOS\n", text)
         self.assertIn("  comment: machine-id=x1\n", text)
         block = sync.entry_text("linux-cachyos", "x1", "a" * 128, "b" * 128, "quiet")
