@@ -162,8 +162,8 @@ def entry_text(kernel, boot_dir_name, vmlinuz_hash, initramfs_hash, cmdline, ind
     """
     return "\n".join([
         indent + "//" + kernel,
-        indent + "  # vmlinuz-hash: " + vmlinuz_hash,
-        indent + "  # initramfs-hash: " + initramfs_hash,
+        indent + "  comment: vmlinuz-hash=" + vmlinuz_hash,
+        indent + "  comment: initramfs-hash=" + initramfs_hash,
         indent + "  protocol: linux",
         indent + "  path: boot():/" + boot_dir_name + "/" + kernel + "/vmlinuz",
         indent + "  module_path: boot():/" + boot_dir_name + "/" + kernel + "/initramfs",
@@ -177,8 +177,8 @@ def snapshot_entry_text(number, kernel, boot_dir_name, vmlinuz_hash, initramfs_h
     return "\n".join([
         indent + "///" + str(number),
         indent * 2 + "////" + kernel,
-        indent * 2 + "  # vmlinuz-hash: " + vmlinuz_hash,
-        indent * 2 + "  # initramfs-hash: " + initramfs_hash,
+        indent * 2 + "  comment: vmlinuz-hash=" + vmlinuz_hash,
+        indent * 2 + "  comment: initramfs-hash=" + initramfs_hash,
         indent * 2 + "  protocol: linux",
         indent * 2 + "  path: boot():/" + boot_dir_name + "/snapshots/" + str(number) + "/" + kernel + "/vmlinuz",
         indent * 2 + "  module_path: boot():/" + boot_dir_name + "/snapshots/" + str(number) + "/" + kernel + "/initramfs",

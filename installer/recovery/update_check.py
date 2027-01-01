@@ -77,6 +77,12 @@ def entries(text):
                     raise ValueError
                 active = sections[key] = {}
         elif active is not None:
+            if line.startswith("comment: vmlinuz-hash="):
+                active["path_hash"] = line.partition("=")[2].strip()
+                continue
+            if line.startswith("comment: initramfs-hash="):
+                active["module_path_hash"] = line.partition("=")[2].strip()
+                continue
             if line.startswith("# vmlinuz-hash:"):
                 active["path_hash"] = line.partition(":")[2].strip()
                 continue
