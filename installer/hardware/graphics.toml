@@ -6,7 +6,7 @@ schema = 1
 [requirements]
 "R5-1-001" = {kind = "policy", items = ["Все пункты R5-1-002…R5-1-018 проверяются по отдельности."]}
 "R5-1-002" = {kind = "kernel", items = ["amdgpu"]}
-"R5-1-003" = {kind = "package", items = ["mesa", "vulkan-radeon", "libva-mesa-driver"]}
+"R5-1-003" = {kind = "package", items = ["mesa", "vulkan-radeon"]}
 "R5-1-004" = {kind = "package", items = ["vulkan-icd-loader"]}
 "R5-1-005" = {kind = "package", items = ["nvidia-open-dkms"]}
 "R5-1-006" = {kind = "package", items = ["nvidia-utils", "lib32-nvidia-utils"]}

@@ -27,6 +27,7 @@ import catalog
 import help as help_text
 import highlight
 import i18n
+import laptop
 import nav
 import shortcut
 import welcome
@@ -151,7 +152,7 @@ class Panel:
         for name in nav.SECTIONS:
             b = button(i18n.tr(name, self.lang), lambda n=name: self.go(n))
             side.append(b)
-            icons = ["computer-symbolic", "utilities-system-monitor-symbolic", "speedometer-symbolic", "emblem-system-symbolic",
+            icons = ["computer-symbolic", "computer-symbolic", "utilities-system-monitor-symbolic", "speedometer-symbolic", "emblem-system-symbolic",
                      "view-grid-symbolic", "package-x-generic-symbolic", "applications-development-symbolic", "utilities-terminal-symbolic", "preferences-system-symbolic", "input-keyboard-symbolic", "system-run-symbolic", "document-revert-symbolic",
                      "drive-harddisk-symbolic", "emblem-documents-symbolic", "applications-multimedia-symbolic", "applications-science-symbolic", "help-browser-symbolic"]
             content = box()
@@ -177,10 +178,14 @@ class Panel:
         self.search.set_size_request(290, -1)
         self.search.connect("search-changed", lambda _: self.render())
         bar.append(self.search)
-        bar.append(button(i18n.tr("Язык", self.lang), self.toggle_language))
-        bar.append(button(i18n.tr("Тема", self.lang), self.toggle_theme))
-        bar.append(button(i18n.tr("Назад", self.lang), self.go_back))
-        bar.append(button(i18n.tr("Справка", self.lang), self.show_help))
+        self.lang_button = button(i18n.tr("Язык", self.lang), self.toggle_language)
+        bar.append(self.lang_button)
+        self.theme_button = button(i18n.tr("Тема", self.lang), self.toggle_theme)
+        bar.append(self.theme_button)
+        self.back_button = button(i18n.tr("Назад", self.lang), self.go_back)
+        bar.append(self.back_button)
+        self.help_button = button(i18n.tr("Справка", self.lang), self.show_help)
+        bar.append(self.help_button)
         page.append(bar)
         scroll = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
         self.body = box(True, 7)
@@ -261,7 +266,25 @@ class Panel:
 
     def toggle_language(self):
         self.lang = "en" if self.lang == "ru" else "ru"
+        self.relabel()
         self.render()
+
+    def relabel(self):
+        """Обновить подписи навигации и шапки под текущий язык (§14.3)."""
+        for name, b in self.buttons.items():
+            content = b.get_child()
+            if content is not None:
+                ch = content.get_first_child()
+                while ch is not None:
+                    if isinstance(ch, Gtk.Label):
+                        ch.set_text(i18n.tr(name, self.lang))
+                    ch = ch.get_next_sibling()
+        self.refresh_button.set_label(i18n.tr("Обновить данные", self.lang))
+        self.lang_button.set_label(i18n.tr("Язык", self.lang))
+        self.theme_button.set_label(i18n.tr("Тема", self.lang))
+        self.back_button.set_label(i18n.tr("Назад", self.lang))
+        self.help_button.set_label(i18n.tr("Справка", self.lang))
+        self.search.set_placeholder_text(i18n.tr("Найти программу или пакет", self.lang))
 
     def close(self, *_):
         if self.timer:
@@ -1103,6 +1126,51 @@ class Panel:
         output.set_wrap(True)
         self.body.append(output)
 
+    def laptop_page(self):
+        """Раздел «Мой ноутбук» §14.4: оборудование, драйверы, ограничения."""
+        header = box()
+        header.add_css_class("section")
+        header.append(label(i18n.tr("Мой ноутбук", self.lang), "green", True))
+        header.append(label(i18n.tr("Оборудование, драйверы и ограничения §14.4.", self.lang), "muted"))
+        self.body.append(header)
+        data = laptop.report()
+
+        def row(title, value):
+            panel = box()
+            panel.add_css_class("card")
+            panel.append(label(i18n.tr(title, self.lang), "muted"))
+            panel.append(label(value, "mono"))
+            self.body.append(panel)
+
+        if data["model"]:
+            row("Модель", data["model"])
+        if data["cpu"]:
+            row("Процессор", data["cpu"])
+        if data["ram_gib"] is not None:
+            row("Память", str(data["ram_gib"]) + " ГиБ")
+        for name, driver in data["gpus"]:
+            row("Графика", name + " · драйвер " + driver)
+        for kind, temp in data["temperatures"]:
+            row("Температура", kind + " · " + str(temp) + " °C")
+        bat = data["battery"]
+        if bat:
+            parts = ["ёмкость " + str(bat["capacity"]) + "%", "статус " + str(bat["status"])]
+            if bat["cycles"]:
+                parts.append("циклов " + str(bat["cycles"]))
+            if bat["health"] is not None:
+                parts.append("здоровье " + str(bat["health"]) + "%")
+            row("Аккумулятор", " · ".join(parts))
+        for iface, driver, up in data["wifi"]:
+            row("Wi-Fi", iface + " · драйвер " + driver + " · " +
+                i18n.tr("подключено" if up else "не подключено", self.lang))
+        row("MUX", i18n.tr("не обнаружен" if not data["mux"]["detected"] else "обнаружен", self.lang))
+        notes = box()
+        notes.add_css_class("section")
+        notes.append(label(i18n.tr("Известные ограничения", self.lang), "warn", True))
+        self.body.append(notes)
+        for note in data["notes"]:
+            self.body.append(label("• " + note, "muted"))
+
     def disks_page(self):
         header = box()
         header.add_css_class("section")
@@ -1291,6 +1359,9 @@ class Panel:
             (b.add_css_class if key == page else b.remove_css_class)("active")
         if page == "Экспериментальные":
             self.experimental_page()
+            return
+        if page == "Мой ноутбук":
+            self.laptop_page()
             return
         if page == "Wiki":
             self.wiki_page()

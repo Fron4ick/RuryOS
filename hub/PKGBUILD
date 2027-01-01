@@ -1,6 +1,6 @@
 # Maintainer: RuryOS
 pkgname=fron-hub
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Fron Hub — центр управления рабочей станцией RuryOS"
 arch=('any')
@@ -24,6 +24,7 @@ package() {
   install -Dm644 accent.py "${pkgdir}/opt/fron/hub/accent.py"
   install -Dm644 perf.py "${pkgdir}/opt/fron/hub/perf.py"
   install -Dm644 highlight.py "${pkgdir}/opt/fron/hub/highlight.py"
+  install -Dm644 laptop.py "${pkgdir}/opt/fron/hub/laptop.py"
   install -Dm644 "$startdir/../installer/__init__.py" "${pkgdir}/opt/fron/installer/__init__.py"
   install -Dm644 "$startdir/../installer/reserve/reserve.py" "${pkgdir}/opt/fron/installer/reserve/reserve.py"
   install -Dm644 "$startdir/../installer/reserve/reserve.toml" "${pkgdir}/opt/fron/installer/reserve/reserve.toml"

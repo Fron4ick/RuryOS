@@ -44,7 +44,7 @@ python3 installer/preflight/install_plan.py audit-live/hardware-report.json dual
 
 ```sh
 # 6.1. Fron Hub (панель)
-sudo pacman -U packages/fron-hub-0.1.0-1-any.pkg.tar.zst
+sudo pacman -U packages/fron-hub-0.2.0-1-any.pkg.tar.zst
 
 # 6.2. fronctl (CLI) — см. cli/README.md
 sudo install -Dm755 cli/fronctl /usr/local/bin/fronctl

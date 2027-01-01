@@ -2,6 +2,20 @@
 
 
 TRANSLATIONS = {
+    # Мой ноутбук (§14.4)
+    "Мой ноутбук": "My laptop",
+    "Оборудование, драйверы и ограничения §14.4.": "Hardware, drivers and limitations §14.4.",
+    "Модель": "Model",
+    "Процессор": "Processor",
+    "Память": "Memory",
+    "Графика": "Graphics",
+    "Температура": "Temperature",
+    "Аккумулятор": "Battery",
+    "Известные ограничения": "Known limitations",
+    "не обнаружен": "not detected",
+    "обнаружен": "detected",
+    "подключено": "connected",
+    "не подключено": "disconnected",
     # multimedia categories and descriptions
     "Профили изображения": "Image profiles",
     "Скрипты": "Scripts",
