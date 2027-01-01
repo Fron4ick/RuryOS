@@ -1,0 +1,208 @@
+"""Tests for the RuryOS Limine menu synchronizer (doctor-compatible convention)."""
+
+import hashlib
+import io
+import subprocess
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+
+from installer.recovery import limine_snapper_sync as sync
+from installer.recovery import update_check
+
+
+RELEASES = {"linux-cachyos": "7.3.9-1-cachyos",
+            "linux-cachyos-lts": "6.18.68-1-cachyos-lts"}
+
+
+class SyncFixtures(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.boot = self.root / "boot"
+        self.boot.mkdir()
+        for kernel, release in RELEASES.items():
+            modules = self.root / "usr/lib/modules" / release
+            modules.mkdir(parents=True)
+            (modules / "pkgbase").write_text(kernel + "\n", encoding="utf-8")
+            (modules / "modules.dep").write_text("dep\n", encoding="utf-8")
+            (modules / "vmlinuz").write_bytes(("vmlinuz-" + kernel).encode())
+            (self.boot / ("initramfs-" + kernel + ".img")).write_bytes(
+                ("initramfs-" + kernel).encode())
+        (self.root / "etc").mkdir()
+        (self.root / "etc/machine-id").write_text("abc123\n", encoding="utf-8")
+        (self.root / "etc/default").mkdir()
+        (self.root / "etc/default/limine").write_text(
+            'KERNEL_CMDLINE[default]="rd.luks.name=11111111-1111-1111-1111-111111111111=cryptroot '
+            'root=/dev/mapper/cryptroot rw rootflags=subvol=/@ quiet"\n',
+            encoding="utf-8")
+        self.snapshot_root = self.root / ".snapshots" / "3" / "snapshot"
+        for kernel, release in RELEASES.items():
+            modules = self.snapshot_root / "usr/lib/modules" / release
+            modules.mkdir(parents=True)
+            (modules / "pkgbase").write_text(kernel + "\n", encoding="utf-8")
+            (modules / "modules.dep").write_text("dep\n", encoding="utf-8")
+            (modules / "vmlinuz").write_bytes(("snap-" + kernel).encode())
+        (self.snapshot_root / "info.xml").write_text("<snapshot/>", encoding="utf-8")
+        empty = self.root / ".snapshots" / "9" / "snapshot"
+        empty.mkdir(parents=True)
+        (empty / "info.xml").write_text("<snapshot/>", encoding="utf-8")
+
+    def report(self):
+        return sync.sync(self.root, self.boot)
+
+
+class ConventionTests(SyncFixtures):
+    def test_menu_has_doctor_convention_entries(self):
+        menu = self.report()["menu"]
+        sections = update_check.entries(menu)
+        self.assertEqual(set(sections), {"linux-cachyos", "linux-cachyos-lts"})
+        for kernel, section in sections.items():
+            self.assertEqual(section["protocol"], "linux")
+            vmlinuz = self.root / "usr/lib/modules" / RELEASES[kernel] / "vmlinuz"
+            initramfs = self.boot / ("initramfs-" + kernel + ".img")
+            self.assertEqual(section["path"],
+                             "boot():/abc123/" + kernel + "/vmlinuz#"
+                             + hashlib.blake2b(vmlinuz.read_bytes()).hexdigest())
+            self.assertEqual(section["module_path"],
+                             "boot():/abc123/" + kernel + "/initramfs#"
+                             + hashlib.blake2b(initramfs.read_bytes()).hexdigest())
+            self.assertIn("rd.luks.name=11111111-1111-1111-1111-111111111111=cryptroot",
+                          menu)
+
+    def test_update_check_bootable_accepts_menu(self):
+        report = sync.sync(self.root, self.boot, write=True)
+        menu = report["menu"]
+        sections = update_check.entries(menu)
+        for kernel, section in sections.items():
+            installed = self.root / "usr/lib/modules" / RELEASES[kernel] / "vmlinuz"
+            self.assertTrue(update_check.bootable(self.boot, kernel, section, installed),
+                            kernel)
+
+    def test_snapshot_entries_nested_one_level_deeper(self):
+        menu = self.report()["menu"]
+        self.assertIn("  //Snapshots\n", menu)
+        self.assertIn("  ///3\n", menu)
+        self.assertIn("    ////linux-cachyos\n", menu)
+        self.assertIn("    ////linux-cachyos-lts\n", menu)
+        self.assertIn("boot():/abc123/snapshots/3/linux-cachyos/vmlinuz#", menu)
+        self.assertIn("rootflags=subvol=/@snapshots/3/snapshot", menu)
+        self.assertNotIn("///9", menu)
+        sections = update_check.entries(menu)
+        self.assertEqual(set(sections), {"linux-cachyos", "linux-cachyos-lts"})
+
+    def test_snapshot_hashes_match_snapshot_images(self):
+        report = self.report()
+        snap = [s for s in report["snapshots"] if s["number"] == 3
+                and s["kernel"] == "linux-cachyos"][0]
+        image = (self.root / ".snapshots/3/snapshot/usr/lib/modules"
+                 / RELEASES["linux-cachyos"] / "vmlinuz")
+        self.assertEqual(snap["vmlinuz_hash"],
+                         hashlib.blake2b(image.read_bytes()).hexdigest())
+        self.assertIn(snap["vmlinuz_hash"], report["menu"])
+
+
+class DryRunTests(SyncFixtures):
+    def test_dry_run_writes_nothing(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            code = sync.main(["--root", str(self.root), "--boot", str(self.boot)])
+        self.assertEqual(code, 0)
+        self.assertIn("//linux-cachyos", output.getvalue())
+        self.assertFalse((self.boot / "limine.conf").exists())
+        self.assertFalse((self.boot / "abc123").exists())
+
+    def test_write_copies_images_and_conf(self):
+        report = sync.sync(self.root, self.boot, write=True)
+        conf = self.boot / "limine.conf"
+        self.assertTrue(conf.is_file())
+        self.assertEqual(conf.read_text(encoding="utf-8"), report["menu"])
+        for kernel in RELEASES:
+            vmlinuz = self.boot / "abc123" / kernel / "vmlinuz"
+            initramfs = self.boot / "abc123" / kernel / "initramfs"
+            self.assertTrue(vmlinuz.is_file())
+            self.assertTrue(initramfs.is_file())
+            self.assertEqual(vmlinuz.read_bytes(), ("vmlinuz-" + kernel).encode())
+            self.assertEqual(initramfs.read_bytes(), ("initramfs-" + kernel).encode())
+        snap = (self.boot / "abc123" / "snapshots" / "3"
+                / "linux-cachyos-lts" / "vmlinuz")
+        self.assertEqual(snap.read_bytes(), b"snap-linux-cachyos-lts")
+
+    def test_cli_write_flag(self):
+        code = sync.main(["--root", str(self.root), "--boot", str(self.boot), "--write"])
+        self.assertEqual(code, 0)
+        self.assertTrue((self.boot / "limine.conf").is_file())
+
+    def test_cli_help(self):
+        reply = subprocess.run([sys.executable, "-I", sync.__file__, "--help"],
+                               capture_output=True, text=True, timeout=60)
+        self.assertEqual(reply.returncode, 0)
+        self.assertIn("--write", reply.stdout)
+        self.assertIn("--root", reply.stdout)
+
+
+class FallbackTests(SyncFixtures):
+    def test_missing_machine_id_uses_private_id(self):
+        (self.root / "etc/machine-id").unlink()
+        menu = self.report()["menu"]
+        self.assertIn("boot():/private-ID/linux-cachyos/vmlinuz#", menu)
+        self.assertEqual(self.report()["boot_dir"], "private-ID")
+
+    def test_cmdline_append_form(self):
+        path = self.root / "etc/default/limine"
+        path.write_text('KERNEL_CMDLINE[default]+=rd.luks.name=11111111-1111-1111-1111-111111111111=cryptroot\n'
+                        'KERNEL_CMDLINE[default]+="rw rootflags=subvol=/@"\n', encoding="utf-8")
+        menu = self.report()["menu"]
+        self.assertIn("cmdline: rd.luks.name=11111111-1111-1111-1111-111111111111=cryptroot "
+                      "rw rootflags=subvol=/@", menu)
+
+    def test_missing_initramfs_skips_kernel(self):
+        (self.boot / "initramfs-linux-cachyos-lts.img").unlink()
+        report = self.report()
+        self.assertNotIn("//linux-cachyos-lts\n", report["menu"])
+        self.assertEqual([e["kernel"] for e in report["entries"]], ["linux-cachyos"])
+
+    def test_duplicate_kernel_versions_raise(self):
+        extra = self.root / "usr/lib/modules" / "6.18.99-1-cachyos"
+        extra.mkdir()
+        (extra / "pkgbase").write_text("linux-cachyos\n", encoding="utf-8")
+        (extra / "modules.dep").write_text("dep", encoding="utf-8")
+        (extra / "vmlinuz").write_bytes(b"other")
+        with self.assertRaises(ValueError):
+            self.report()
+
+
+class TextHelperTests(unittest.TestCase):
+    def test_snapshot_cmdline_replace_and_append(self):
+        self.assertEqual(sync.snapshot_cmdline("rootflags=subvol=/@ quiet rw", 5),
+                         "rootflags=subvol=/@snapshots/5/snapshot quiet rw")
+        self.assertEqual(sync.snapshot_cmdline("quiet rw", 7),
+                         "quiet rw rootflags=subvol=/@snapshots/7/snapshot")
+
+    def test_menu_text_structure(self):
+        text = sync.menu_text((), (), boot_dir_name="x1")
+        self.assertTrue(text.startswith("# Limine boot loader configuration"))
+        self.assertIn("timeout: 10\n", text)
+        self.assertIn("/CachyOS\n", text)
+        self.assertIn("  comment: machine-id=x1\n", text)
+        block = sync.entry_text("linux-cachyos", "x1", "a" * 128, "b" * 128, "quiet")
+        text = sync.menu_text((block,), (), boot_dir_name="x1")
+        self.assertIn("//linux-cachyos\n", text)
+        self.assertIn("  protocol: linux\n", text)
+
+    def test_default_cmdline_assign_replaces_append(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        path = root / "etc/default/limine"
+        path.parent.mkdir(parents=True)
+        path.write_text('KERNEL_CMDLINE[default]+=one\n'
+                        'KERNEL_CMDLINE[default]="two"\n', encoding="utf-8")
+        self.assertEqual(sync.default_cmdline(root), "two")
+
+
+if __name__ == "__main__":
+    unittest.main()
