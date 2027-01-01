@@ -17,6 +17,45 @@ RELEASES = {"linux-cachyos": "7.3.9-1-cachyos",
             "linux-cachyos-lts": "6.18.68-1-cachyos-lts"}
 
 
+class PlaceholderTests(unittest.TestCase):
+    def test_substitute_placeholder_replaces_token(self):
+        cmdline = "quiet rd.luks.name=<LUKS_UUID>=cryptroot root=/dev/mapper/cryptroot"
+        self.assertEqual(
+            sync.substitute_placeholder(cmdline, "abc-123"),
+            "quiet rd.luks.name=abc-123=cryptroot root=/dev/mapper/cryptroot")
+
+    def test_substitute_placeholder_without_token(self):
+        self.assertEqual(sync.substitute_placeholder("quiet root=/", "abc"), "quiet root=/")
+        self.assertEqual(sync.substitute_placeholder("quiet rd.luks.name=<LUKS_UUID>=x", None),
+                         "quiet rd.luks.name=<LUKS_UUID>=x")
+
+    def test_probe_luks_uuid_parses_mounts(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        mounts = Path(tmp.name) / "mounts"
+        mounts.write_text("/dev/mapper/cryptroot / btrfs rw,relatime 0 0\n",
+                          encoding="utf-8")
+        calls = []
+
+        def fake_run(argv):
+            calls.append(argv)
+            if argv[0] == "lsblk":
+                return "vda2"
+            return "1111-2222"
+
+        uuid = sync.probe_luks_uuid("/", mounts_path=str(mounts), run=fake_run)
+        self.assertEqual(uuid, "1111-2222")
+        self.assertEqual(calls[0][:3], ["lsblk", "-no", "PKNAME"])
+        self.assertEqual(calls[1][:4], ["blkid", "-s", "UUID", "-o"])
+
+    def test_probe_luks_uuid_no_mapper_returns_none(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        mounts = Path(tmp.name) / "mounts"
+        mounts.write_text("/dev/sda1 / btrfs rw 0 0\n", encoding="utf-8")
+        self.assertIsNone(sync.probe_luks_uuid("/", mounts_path=str(mounts), run=lambda argv: "x"))
+
+
 class SyncFixtures(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

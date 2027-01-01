@@ -24,6 +24,7 @@ import hashlib
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -90,6 +91,44 @@ def default_cmdline(root, fallback=""):
         else:
             values = [value]
     return " ".join(value for value in values if value) or fallback
+
+
+def substitute_placeholder(cmdline, luks_uuid):
+    """Подставить фактический UUID вместо плейсхолдера <LUKS_UUID> в cmdline."""
+    if luks_uuid and "<LUKS_UUID>" in cmdline:
+        return cmdline.replace("<LUKS_UUID>", luks_uuid)
+    return cmdline
+
+
+def probe_luks_uuid(root, mounts_path="/proc/mounts", run=None):
+    """UUID LUKS-раздела, на котором смонтирован корень, или None."""
+    def tool(argv):
+        if run is not None:
+            return run(argv)
+        try:
+            result = subprocess.run(argv, capture_output=True, text=True, timeout=15)
+            return result.stdout.strip() if result.returncode == 0 else None
+        except (OSError, subprocess.SubprocessError):
+            return None
+
+    target = str(Path(root).resolve())
+    device = None
+    try:
+        lines = Path(mounts_path).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return None
+    for line in lines:
+        parts = line.split()
+        if (len(parts) >= 2 and parts[1] == target
+                and parts[0].startswith("/dev/mapper/")):
+            device = parts[0]
+            break
+    if device is None:
+        return None
+    backing = tool(["lsblk", "-no", "PKNAME", device])
+    if not backing:
+        return None
+    return tool(["blkid", "-s", "UUID", "-o", "value", "/dev/" + backing]) or None
 
 
 def snapshot_cmdline(cmdline, number):
@@ -172,12 +211,15 @@ def snapshot_kernels(root):
     return result
 
 
-def sync(root, boot, *, cmdline=None, machine_id=None, write=False):
+def sync(root, boot, *, cmdline=None, machine_id=None, write=False, luks_uuid=None):
     """Discover kernels and snapshots, hash images and (re)generate the menu."""
     root = Path(root)
     boot = Path(boot)
     name = boot_dir(root, machine_id)
     base_cmdline = cmdline if cmdline is not None else default_cmdline(root)
+    if luks_uuid is None and "<LUKS_UUID>" in base_cmdline:
+        luks_uuid = probe_luks_uuid(root)
+    base_cmdline = substitute_placeholder(base_cmdline, luks_uuid)
     kernel_blocks = []
     snapshot_blocks = []
     copies = []
