@@ -1,4 +1,6 @@
-# Состояние RuryOS · 1 января 2027
+# Состояние RuryOS · 2 января 2027
+
+Сессия 108 · [Профили применены на GA63VH, живое меню Limine, fron-hub 0.2.0](development/sessions/20270102-1151-EKT-108-live-apply.md). Пакеты §5–§8/§12/§7.3 установлены на целевой машине (sudo владельца): NVIDIA 620.85.02 собрана под оба ядра (после перезагрузки), RADV + CUDA 13.5 проверены, zram 15 ГиБ zstd и power-profiles-daemon активны. Меню Limine живой системы перегенерировано (doctor: limine_linux-cachyos=true, limine_linux-cachyos-lts=true). fron-hub 0.2.0-1 установлен. Все 6 smoke-профилей зелёные, 564 теста. ACCEPTED: M04-T01/T03, M06-T01, M07-T01/T02/T04, M09-T02/T03/T06, M10-T01.
 
 Сессия 107 · [Реальное исполнение установщика в UEFI-VM](development/sessions/20270101-1905-EKT-107-vm-installer-run.md). Все 22 шага установки исполнены на одноразовом диске: разметка, LUKS2, Btrfs, pacstrap 753 пакета, locale/services/snapper/mkinitcpio/Limine. Исправлены Journal (str→Path) и автоподстановка LUKS-UUID (sysfs-фолбэк). 561 тест.
 

@@ -157,8 +157,25 @@ def audit(run=query, stat=None):
     if run("findmnt", "-no", "FSTYPE", "--mountpoint", "/") != "btrfs":
         raise ValueError
     fs = (stat or os.statvfs)("/")
-    config = settings(run(*SNAPPER, "get-config"))
-    snapshots = counts(run(*SNAPPER, "list", "--columns", "number,cleanup"))
+    raw_config = run(*SNAPPER, "get-config")
+    raw_snapshots = run(*SNAPPER, "list", "--columns", "number,cleanup")
+    if raw_config is None or raw_snapshots is None:
+        timers = {}
+        for name in TIMERS:
+            state = run("systemctl", "show", "--value", "--property=ActiveState", name)
+            if state not in ("active", "inactive", "failed", "activating", "deactivating"):
+                raise ValueError
+            timers[name] = state
+        findings = []
+        if raw_config is None:
+            findings.append("snapper_not_configured")
+        if raw_snapshots is None:
+            findings.append("snapshot_list_unavailable")
+        return {"mode": "audit", "snapshots": None, "timers": timers,
+                "qgroup": "unset", "findings": findings,
+                "action": "install_retention"}
+    config = settings(raw_config)
+    snapshots = counts(raw_snapshots)
     timers = {}
     for name in TIMERS:
         state = run("systemctl", "show", "--value", "--property=ActiveState", name)

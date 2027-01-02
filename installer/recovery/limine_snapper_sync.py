@@ -212,6 +212,8 @@ def snapshot_kernels(root):
     """Map snapshot number -> {kernel: release} from /.snapshots/*/snapshot."""
     result = {}
     base = root / ".snapshots"
+    if not base.is_dir():
+        return result
     for entry in sorted(base.iterdir()):
         if not entry.is_dir() or not re.fullmatch(r"[0-9]+", entry.name):
             continue

@@ -71,6 +71,27 @@ class SnapperPolicyTests(unittest.TestCase):
                      "--total-gib 64 --free-gib 65", "--total-gib 64 --free-gib 25 --used-gib 40"):
             self.assertIn("error", self.model("simulate " + size, 2))
 
+    def test_audit_without_snapper_reports_not_configured(self):
+        def run(*args):
+            if args == ("findmnt", "-no", "FSTYPE", "--mountpoint", "/"):
+                return "btrfs"
+            if args == (*policy.SNAPPER, "get-config"):
+                return None
+            if args == (*policy.SNAPPER, "list", "--columns", "number,cleanup"):
+                return None
+            if args[:-1] == ("systemctl", "show", "--value", "--property=ActiveState"):
+                return "active"
+            self.fail("unexpected command")
+
+        def stat(path):
+            self.assertEqual(path, "/")
+            return SimpleNamespace(f_blocks=100, f_frsize=1, f_bavail=44, f_bfree=80)
+        result = policy.audit(run, stat)
+        self.assertEqual(result["action"], "install_retention")
+        self.assertIn("snapper_not_configured", result["findings"])
+        self.assertIsNone(result["snapshots"])
+        self.assertEqual(result["qgroup"], "unset")
+
     def test_vm_template_excludes_current_and_manual_snapshots_from_managed_totals(self):
         self.config.update(TIMELINE_CREATE="no", TIMELINE_LIMIT_HOURLY="5", TIMELINE_LIMIT_DAILY="7")
         self.timers["snapper-timeline.timer"] = "inactive"

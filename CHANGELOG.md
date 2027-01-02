@@ -1,5 +1,9 @@
 # История изменений
 
+## 2027-01-02 · сессия 108 · профили применены на GA63VH, живое меню Limine, fron-hub 0.2.0
+
+Сессия 108 · [Дневник](development/sessions/20270102-1151-EKT-108-live-apply.md). С разрешения владельца на целевой машине pacman'ом установлены пакеты §5–§8, §12 и §7.3; NVIDIA 620.85.02 собрана DKMS под оба ядра (активируется после перезагрузки), RADV и CUDA 13.5 проверены вживую; zram 15 ГиБ zstd, power-profiles-daemon и таймеры активны. Меню Limine живой системы перегенерировано инструментом limine_snapper_sync (doctor: limine_linux-cachyos=true). fron-hub 0.2.0-1 установлен. Все 6 smoke-профилей зелёные (rust — добавлены компоненты rustfmt/clippy; storage — установлен lvm2); 564 теста. Исправлены два дефекта с тестами: отсутствующий /.snapshots в limine_snapper_sync; snapper_policy.audit без snapper. Принимает M04-T01/T03, M06-T01, M07-T01/T02/T04, M09-T02/T03/T06, M10-T01.
+
 ## 2027-01-01 · сессия 107 · реальное исполнение установщика в UEFI-VM
 
 Сессия 107 · [Дневник](development/sessions/20270101-1905-EKT-107-vm-installer-run.md). QEMU+KVM, live CachyOS 261123 (SHA-256 сверен): разметка, LUKS2, Btrfs, 10 подтомов, pacstrap 753 пакета, locale/services/snapper/mkinitcpio/Limine — все 22 шага исполнены. По пути исправлены: Journal (str→Path), автоподстановка LUKS-UUID с sysfs-фолбэком. Продвигает M03-T04/T05 до ACCEPTED.

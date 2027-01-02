@@ -123,13 +123,12 @@ evidence = ["development/test-reports/2026-12-08-install-journal.md", "developme
 [tasks.M04-T01]
 title = "Графическая подсистема"
 section = "5.1"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = ["M03-T01"]
 files = ["installer/hardware/hardware.py", "installer/hardware/graphics.toml", "installer/hardware/README.md", "tests/test_hardware_power.py"]
-evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md"]
-blocker = "GA63VH доступен: amdgpu/mesa работают; не установлены RADV, драйвер NVIDIA (nvidia-open-dkms/nvidia-utils), CUDA — нужен sudo владельца (команды в протоколе сессии 103)."
+evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md", "development/sessions/20270102-1151-EKT-108-live-apply.md"]
 
 [tasks.M04-T02]
 title = "Поддержка ноутбука"
@@ -139,70 +138,69 @@ weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/hardware/hardware.py", "installer/hardware/laptop.toml", "installer/hardware/README.md", "tests/test_hardware_power.py"]
-evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md"]
-blocker = "GA63VH: яркость/тачпад/звук/сеть/батарея подтверждены; 165 Гц не перечислен DRM-режимами (нужен разбор EDID с root); RGB-клавиатура и лимит заряда недоступны; сон не проверялся."
+evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md", "development/sessions/20270102-1151-EKT-108-live-apply.md"]
+blocker = "GA63VH: яркость/тачпад/звук/сеть/батарея подтверждены (сессии 103–108). Остаётся: разбор EDID 165 Гц с root, RGB-клавиатура и лимит заряда (нет утилит вендора), проверка сна/гибернации владельцем."
 
 [tasks.M04-T03]
 title = "Прошивки"
 section = "5.3"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/hardware/hardware.py", "installer/hardware/firmware.toml", "installer/hardware/README.md", "tests/test_hardware_power.py"]
-evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md"]
-blocker = "GA63VH: linux-firmware/amdgpu есть, amd-ucode и fwupd не установлены (нужен sudo); BIOS FB09, Secure Boot off, обновление BIOS вручную по политике R5-3-003."
+evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md", "development/sessions/20270102-1151-EKT-108-live-apply.md"]
 
 [tasks.M06-T01]
 title = "Производительность и энергопотребление"
 section = "6"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/power/power.py", "installer/power/power.toml", "installer/power/README.md", "tests/test_hardware_power.py"]
-evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md"]
-blocker = "amd-pstate-epp active (EPP balance_performance); профили не применялись (нет power-profiles-daemon), zram/fstrim/paccache отключены — нужен sudo владельца; температура 45–50 °C в покое."
+evidence = ["development/sessions/20261228-1552-EKT-58-hardware-power.md", "development/sessions/20270101-1735-EKT-103-hardware-evidence.md", "development/sessions/20270102-1151-EKT-108-live-apply.md"]
 
 [tasks.M07-T01]
 title = "Универсальная поддержка накопителей"
 section = "7"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/storage/README.md", "installer/storage/storage.py", "installer/storage/storage.toml", "tests/test_storage_formats.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md", "development/sessions/20270102-1151-EKT-108-live-apply.md"]
 
 [tasks.M07-T02]
 title = "Файловые системы"
 section = "7.1"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/storage/storage.toml", "installer/storage/storage.py", "installer/storage/README.md", "installer/devtools/toolkit.py", "tests/test_storage_formats.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md", "development/sessions/20270102-1151-EKT-108-live-apply.md"]
 
 [tasks.M07-T03]
 title = "Внешние устройства"
 section = "7.2"
 status = "IN_PROGRESS"
+blocker = "Пакеты установлены на целевой машине (gvfs-mtp, ifuse, gvfs-smb, nfs-utils). Приёмка требует прогона с реальным устройством: MTP-телефон, iPhone/ifuse, SMB-шара, NFS-экспорт — действие владельца."
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/storage/storage.toml", "installer/storage/storage.py", "installer/storage/README.md", "installer/devtools/toolkit.py", "tests/test_storage_formats.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md", "development/sessions/20270102-1151-EKT-108-live-apply.md"]
 
 [tasks.M07-T04]
 title = "Поддержка файловых форматов"
 section = "8"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/formats/formats.toml", "installer/formats/formats.py", "installer/formats/README.md", "tests/test_storage_formats.py"]
-evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
+evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md", "development/sessions/20261228-1535-EKT-56-vm-smoke.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md", "development/sessions/20270102-1151-EKT-108-live-apply.md"]
 
 [tasks.M07-T05]
 title = "Обязательный комплект пользовательских приложений"
@@ -217,13 +215,12 @@ evidence = ["development/sessions/20261213-2122-EKT-35-workstation.md", "develop
 [tasks.M10-T01]
 title = "Мультимедийная система и конфигурация mpv"
 section = "10"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/mpv/README.md", "installer/mpv/mpv.py"]
-evidence = ["development/sessions/20261228-1535-EKT-56-vm-smoke.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
-blocker = "smoke на целевом железе 3/4: не установлен yt-dlp (нужен sudo); конфигурация mpv в репозитории готова."
+evidence = ["development/sessions/20261228-1535-EKT-56-vm-smoke.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md", "development/sessions/20270102-1151-EKT-108-live-apply.md"]
 
 [tasks.M10-T02]
 title = "Компоненты"
@@ -298,24 +295,22 @@ evidence = ["development/sessions/20261220-1548-EKT-39-fron.md"]
 [tasks.M09-T02]
 title = "Python"
 section = "12.2"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/python.py", "installer/devtools/python.toml", "installer/devtools/python.md", "templates/python/smoke.py", "tests/test_python_env.py", "tests/test_python_templates.py"]
-evidence = ["development/sessions/20261230-0053-EKT-64-python-gui.md", "development/sessions/20270101-1745-EKT-104-visual-verification.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
-blocker = "Пользовательский uv установлен (работает), но smoke по дизайну проверяет системный PATH: нужен sudo pacman -S uv (команды в HANDOFF.md)."
+evidence = ["development/sessions/20261230-0053-EKT-64-python-gui.md", "development/sessions/20270101-1745-EKT-104-visual-verification.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md", "development/sessions/20270102-1151-EKT-108-live-apply.md"]
 
 [tasks.M09-T03]
 title = "Rust"
 section = "12.3"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/rust.py", "installer/devtools/rust.toml", "installer/devtools/rust.md", "templates/rust/smoke.py", "tests/test_rust_env.py", "tests/test_rust_templates.py"]
-evidence = ["development/sessions/20261230-0037-EKT-62-vm-verify.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
-blocker = "rustup/rust-analyzer/cargo-nextest/cargo-watch/cargo-audit/cargo-deny/sccache/mold установлены пользовательски (~/.cargo/bin); для приёмки нужен pacman-вариант с sudo (команды в HANDOFF.md)."
+evidence = ["development/sessions/20261230-0037-EKT-62-vm-verify.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md", "development/sessions/20270102-1151-EKT-108-live-apply.md"]
 
 [tasks.M09-T04]
 title = "C и C++"
@@ -340,13 +335,12 @@ evidence = ["development/sessions/20261228-0900-EKT-53-profiles-assistant.md"]
 [tasks.M09-T06]
 title = "JavaScript, TypeScript и веб-разработка"
 section = "12.6"
-status = "IN_PROGRESS"
+status = "ACCEPTED"
 weight = 3
 dimension = "implementation"
 depends = []
 files = ["installer/devtools/javascript.py", "installer/devtools/javascript.toml", "installer/devtools/javascript.md", "templates/javascript/smoke.py", "tests/test_javascript_env.py", "tests/test_javascript_templates.py"]
-evidence = ["development/sessions/20261230-0037-EKT-62-vm-verify.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md"]
-blocker = "pnpm/bun/typescript/biome/eslint/prettier/vite/playwright установлены пользовательски; для приёмки нужен pacman-вариант с sudo; chromium требует sudo (команды в HANDOFF.md)."
+evidence = ["development/sessions/20261230-0037-EKT-62-vm-verify.md", "development/sessions/20270101-1755-EKT-106-bench-neural.md", "development/sessions/20270102-1151-EKT-108-live-apply.md"]
 
 [tasks.M09-T07]
 title = "Java, Kotlin и Android"
@@ -601,21 +595,23 @@ evidence = ["development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md"]
 title = "Критерии приёмки"
 section = "24"
 status = "IN_PROGRESS"
+blocker = "R24 подтверждены сессиями 103–108 (установка воспроизводима, оба ядра, графика, ФС, mpv, среды, Fron Hub офлайн). Остаётся: восстановление системы из снимка Snapper (загрузка снимка из меню Limine), восстановление пользовательских данных, second/dual-режим установщика на втором диске."
 weight = 5
 dimension = "release"
 depends = ["M15-T01","M16-T01","M17-T01"]
 files = ["development/ACCEPTANCE.md"]
-evidence = ["development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md"]
+evidence = ["development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md", "development/sessions/20270102-1151-EKT-108-live-apply.md"]
 
 [tasks.M18-T02]
 title = "Итоговые материалы"
 section = "25"
 status = "IN_PROGRESS"
+blocker = "RELEASE-MATERIALS.md актуализирован: R25-014/016/017 VERIFIED (пакеты на GA63VH, бенчмарки, аппаратная совместимость). Остаётся: R25-011 сборка офлайн-Wiki, R25-015 отчёт о лицензиях, R25-018 git tag и контрольные суммы (push владельцем)."
 weight = 5
 dimension = "release"
 depends = ["M18-T01"]
 files = ["development/RELEASE-MATERIALS.md", "scripts/release/release_check.py"]
-evidence = ["development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md"]
+evidence = ["development/sessions/20261228-1548-EKT-57-ci-benchmark-release.md", "development/sessions/20270102-1151-EKT-108-live-apply.md"]
 
 [tasks.M00-T03]
 title = "Порядок выполнения работ"

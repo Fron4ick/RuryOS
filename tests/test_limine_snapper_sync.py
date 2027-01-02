@@ -240,6 +240,11 @@ class FallbackTests(SyncFixtures):
 
 
 class TextHelperTests(unittest.TestCase):
+    def test_snapshot_kernels_without_snapshots_dir_returns_empty(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.assertEqual(sync.snapshot_kernels(Path(tmp.name)), {})
+
     def test_snapshot_cmdline_replace_and_append(self):
         self.assertEqual(sync.snapshot_cmdline("rootflags=subvol=/@ quiet rw", 5),
                          "rootflags=subvol=/@snapshots/5/snapshot quiet rw")

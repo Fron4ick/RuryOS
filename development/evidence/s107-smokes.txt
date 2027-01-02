@@ -1,0 +1,17 @@
+=== python ===
+{"ok": true, "complete": 1, "total": 1, "incomplete": [], "missing": [], "missing_commands": [], "tools": ["ruff", "polars", "pyright", "pytest", "jupyterlab", "numpy", "matplotlib", "pandas", "scipy", "fastapi", "flask", "torch"], "manager": "uv", "checks": {"manager_self": "ok", "lint": "ok", "types": "ok", "tests": "ok", "notebook": "ok", "data": "ok", "web": "ok", "ml": "ok"}}
+
+=== rust ===
+{"ok": true, "complete": 8, "total": 8, "incomplete": [], "missing": [], "missing_commands": [], "toolchain": ["stable", "cargo", "rustfmt", "clippy"], "manager": "rustup", "checks": {"project": "ok", "toolchain": "ok", "analyzer": "ok", "nextest": "ok", "watch": "ok", "audit": "ok", "deny": "ok", "sccache": "ok", "mold": "ok"}}
+
+=== javascript ===
+{"ok": true, "complete": 9, "total": 9, "incomplete": [], "missing": [], "missing_commands": [], "tools": ["vite", "playwright"], "manager": "pnpm", "checks": {"runtime": "ok", "typescript": "ok", "biome": "ok", "eslint": "ok", "prettier": "ok", "chromium": "ok", "vite": "ok", "playwright": "ok"}}
+
+=== mpv ===
+{"ok": true, "complete": 4, "total": 4, "incomplete": [], "missing": [], "missing_commands": [], "config_errors": [], "smoke": "passed"}
+
+=== storage ===
+{"ok": true, "complete": 6, "total": 6, "incomplete": [], "missing": [], "missing_commands": [], "checks": {"versions": "ok"}}
+
+=== formats ===
+{"ok": true, "complete": 1, "total": 1, "incomplete": [], "missing": [], "missing_commands": [], "checks": {"versions": "ok"}}
